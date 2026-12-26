@@ -4,8 +4,8 @@ The two test paths answer different questions. The replay uses a real example pa
 
 * All 129 configurations have two successful [direct examples](examples.json). These are source checks with known inputs. A real question may not match an index's coverage.
 * Anjoman returned HTTP 200 for 70 of the 129 paths. This is a transport check only. One of the 70, er-krona, conflicts with active registration 6638 and is excluded from the candidate shortlist.
-* Eight paths were checked individually. For the other 121, [14 diagnostic manifests](preflight/index.json) preserve the per-endpoint parameter declarations. Group tests do not verify each separate registration, intent extraction or answer quality. No group is a proposed registration.
-* The 59 non-200 probes need individual review. For example, the sandbox rejected a ticker probe while the live LTC-USD replay on Coinbase returned an amount. Treat a 403 as a reason to hold deployment, and a 429 as a reason to pause. No credentials are used. There is no payment or activation claim here.
+* The initial run checked eight paths individually and the other 121 through [14 diagnostic manifests](preflight/index.json). The tables below preserve that run. Each manifest groups requests for testing only.
+* The [standalone follow-up](#standalone-follow-up) checked 109 candidate YAML files individually. The dashboard marked all 109 ready to register. Of these, 69 returned HTTP 200. The other 40 rejected the guessed input but returned the requested field in a separate live replay with a third input. Registration and scoring are separate steps.
 
 ## Reproduce
 
@@ -149,3 +149,52 @@ Service | HTTP | Probe | Direct check
 [Wikidata entity resolution](miners/wikidata-terms/miner.yaml) | 403 | [group-14.yaml](preflight/group-14.yaml) | `python check.py wikidata-terms`
 [World Wide Web Consortium groups](miners/working-groups/miner.yaml) | 404 | [group-14.yaml](preflight/group-14.yaml) | `python check.py working-groups`
 [OpenAlex scholarly works](miners/works-lens/miner.yaml) | 429 | individual | `python check.py works-lens`
+
+## Standalone follow-up
+
+On 26 December the 69 entries in the first table each returned HTTP 200 with their own YAML. For the 40 below, the second column shows the standalone sandbox response. The command in the third column uses a different, valid input. All 40 returned HTTP 200 and at least one nonempty target field on this run. Results can vary over time. For example, the RFC lookup returned the title of RFC 9000 and the Seattle tide station lookup returned its station name.
+
+Use the [configuration digest](examples.json) to match each run to the original file. Check the exact result against the source link printed by the command. A nonempty search result alone cannot establish relevance.
+
+Service | Sandbox HTTP | Third live input
+---|---:|---
+[Aviation Weather Center observations](miners/aviation-observations/miner.yaml) | 400 | `python check.py aviation-observations "KLAX"`
+[Bitstamp USD trades](miners/bitstamp-usd/miner.yaml) | 404 | `python check.py bitstamp-usd "ltc"`
+[Homebrew formula metadata](miners/brew-formulas/miner.yaml) | 404 | `python check.py brew-formulas "bat"`
+[Norway transit geocoder](miners/bus-stops/miner.yaml) | 400 | `python check.py bus-stops "Oslo"`
+[Coinbase dollar spot](miners/coinbase-spot/miner.yaml) | 400 | `python check.py coinbase-spot "LTC"`
+[Packagist PHP project search](miners/composer-index/miner.yaml) | 400 | `python check.py composer-index "guzzle"`
+[Conda package catalog](miners/conda-projects/miner.yaml) | 404 | `python check.py conda-projects "attrs"`
+[US government spending agencies](miners/federal-agencies/miner.yaml) | 404 | `python check.py federal-agencies "075"`
+[Flathub desktop packages](miners/flatpak-apps/miner.yaml) | 422 | `python check.py flatpak-apps "org.videolan.VLC"`
+[French company registry](miners/fr-register/miner.yaml) | 400 | `python check.py fr-register "Airbus"`
+[CoinGecko symbol prices](miners/gecko-symbol/miner.yaml) | 422 | `python check.py gecko-symbol "ltc"`
+[Gemini dollar quote](miners/gemini-spot/miner.yaml) | 404 | `python check.py gemini-spot "ltc"`
+[Open-Meteo place resolution](miners/geocoded-places/miner.yaml) | 400 | `python check.py geocoded-places "Melbourne"`
+[GitHub project discovery](miners/github-projects/miner.yaml) | 422 | `python check.py github-projects "numpy"`
+[RFC Editor publication facts](miners/ietf-rfc/miner.yaml) | 404 | `python check.py ietf-rfc "rfc9000"`
+[jsDelivr package resolution](miners/jsdelivr-release/miner.yaml) | 404 | `python check.py jsdelivr-release "preact"`
+[Library of Congress subjects](miners/language-catalog/miner.yaml) | 404 | `python check.py language-catalog "Geometry"`
+[NOAA tide station reference](miners/marine-observations/miner.yaml) | 404 | `python check.py marine-observations "9447130"`
+[MDN documentation search](miners/mdn-web/miner.yaml) | 400 | `python check.py mdn-web "flexbox"`
+[Europe PMC article lookup](miners/med-index/miner.yaml) | 400 | `python check.py med-index "retinal imaging"`
+[JPL small body designations](miners/minor-bodies/miner.yaml) | 400 | `python check.py minor-bodies "Pallas"`
+[Microsoft Learn reference search](miners/ms-learn/miner.yaml) | 400 | `python check.py ms-learn "azure"`
+[NASA media library](miners/nasa-library/miner.yaml) | 400 | `python check.py nasa-library "Voyager"`
+[Kartverket place name registry](miners/norway-places/miner.yaml) | 400 | `python check.py norway-places "Stavanger"`
+[npm package search](miners/npm-search/miner.yaml) | 400 | `python check.py npm-search "svelte"`
+[DOAJ open journal articles](miners/oa-journals/miner.yaml) | 400 | `python check.py oa-journals "astronomy"`
+[NOAA marine data index](miners/ocean-datasets/miner.yaml) | 404 | `python check.py ocean-datasets "temperature"`
+[International boundary data](miners/osm-boundaries/miner.yaml) | 404 | `python check.py osm-boundaries "NZL"`
+[Photon place search](miners/osm-place/miner.yaml) | 400 | `python check.py osm-place "Helsinki"`
+[CoinPaprika asset metrics](miners/paprika-market/miner.yaml) | 404 | `python check.py paprika-market "ltc-litecoin"`
+[PyPI project metadata](miners/python-distribution/miner.yaml) | 404 | `python check.py python-distribution "six"`
+[CRAN package metadata](miners/r-cran/miner.yaml) | 404 | `python check.py r-cran "tidyr"`
+[RubyGems package search](miners/ruby-gems/miner.yaml) | 400 | `python check.py ruby-gems "rails"`
+[Stack Overflow question search](miners/stack-questions/miner.yaml) | 400 | `python check.py stack-questions "dataframe"`
+[TimeAPI time zone check](miners/time-zones/miner.yaml) | 400 | `python check.py time-zones "Asia/Singapore"`
+[UK postcode geography](miners/uk-postcodes/miner.yaml) | 404 | `python check.py uk-postcodes "EC1A1BB"`
+[GeoNames reference via Zippopotam](miners/us-zip/miner.yaml) | 404 | `python check.py us-zip "60601"`
+[W3C recommendations](miners/w3c-spec/miner.yaml) | 404 | `python check.py w3c-spec "webxr"`
+[USGS gauge metadata](miners/water-gauges/miner.yaml) | 404 | `python check.py water-gauges "01491000"`
+[World Wide Web Consortium groups](miners/working-groups/miner.yaml) | 404 | `python check.py working-groups "html"`
