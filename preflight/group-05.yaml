@@ -1,0 +1,217 @@
+version: '1'
+kind: miner
+slug: field-preflight-05
+name: Field Services connectivity test 05
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://flathub.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /flatpak-apps
+  external_path: /api/v2/appstream/{lookup}
+  method: GET
+  description: Retrieve application metadata by exact Flathub application ID.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Retrieve application metadata by exact Flathub
+          application ID. Use the format <value> as in org.gimp.GIMP.
+        intents:
+        - '*'
+  endpoint_base_url: https://flathub.org
+- path: /fr-register
+  external_path: /search
+  method: GET
+  description: Match French legal names to SIREN identifiers, administrative state and registered office.
+  intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract the company legal name without instructions. Verify the requested jurisdiction
+          when reading results.
+        intents:
+        - '*'
+      - name: per_page
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://recherche-entreprises.api.gouv.fr
+- path: /france-datasets
+  external_path: /api/1/datasets/
+  method: GET
+  description: Search French open datasets, preferably using French topic terms.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Search French open datasets, preferably
+          using French topic terms. Use the format <value> as in transport.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://www.data.gouv.fr
+- path: /french-communes
+  external_path: /communes
+  method: GET
+  description: Identify French communes, INSEE codes, departments and published population. Match an exact
+    spelling before considering prefix matches.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: nom
+        type: string
+        description: Extract only the requested lookup value. Identify French communes, INSEE codes, departments
+          and published population. Match an exact spelling before considering prefix matches. Use the
+          format <value> as in Paris.
+        intents:
+        - '*'
+      - name: fields
+        type: string
+        description: Fixed upstream value nom,code,population,codeDepartement.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://geo.api.gouv.fr
+- path: /gd-assets
+  external_path: /asset-library/api/asset
+  method: GET
+  description: Identify Godot development tools by keyword. Link IDs at https://godotengine.org/asset-library/asset/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: filter
+        type: string
+        description: Extract only the requested lookup value. Identify Godot development tools by keyword.
+          Link IDs at https://godotengine.org/asset-library/asset/. Use the format <value> as in camera.
+        intents:
+        - '*'
+      - name: max_results
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://godotengine.org
+- path: /gecko-symbol
+  external_path: /api/v3/simple/price
+  method: GET
+  description: Use the most prominent CoinGecko symbol match. Tickers can be ambiguous.
+  intents:
+  - CRYPTO_PRICE_USD
+  params:
+    query:
+      required:
+      - name: symbols
+        type: string
+        description: Extract only the requested lookup value. Use the most prominent CoinGecko symbol
+          match. Tickers can be ambiguous. Use the format lowercase as in btc.
+        intents:
+        - '*'
+      - name: vs_currencies
+        type: string
+        description: Fixed upstream value usd.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.coingecko.com
+- path: /gemini-spot
+  external_path: /v1/pubticker/{lookup}
+  method: GET
+  description: Get the last trade on the Gemini USD market with a lower-case ticker.
+  intents:
+  - CRYPTO_PRICE_USD
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Get the last trade on the Gemini USD market
+          with a lower-case ticker. Use the format lowercaseusd as in btcusd.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.gemini.com
+- path: /geocoded-places
+  external_path: /v1/search
+  method: GET
+  description: Resolve town and city name ambiguities using coordinates, administrative region and country.
+    Refer to GeoNames IDs.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: name
+        type: string
+        description: Extract only the requested lookup value. Resolve town and city name ambiguities using
+          coordinates, administrative region and country. Refer to GeoNames IDs. Use the format <value>
+          as in Brisbane.
+        intents:
+        - '*'
+      - name: count
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: language
+        type: string
+        description: Fixed upstream value en.
+        intents:
+        - '*'
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+  endpoint_base_url: https://geocoding-api.open-meteo.com
+- path: /german-cities
+  external_path: /api/3/action/package_search
+  method: GET
+  description: Find Berlin open data resources using German keywords. Include the dataset page. Link names
+    under https://daten.berlin.de/datensaetze/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find Berlin open data resources using German
+          keywords. Include the dataset page. Link names under https://daten.berlin.de/datensaetze/. Use
+          the format <value> as in Verkehr.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://datenregister.berlin.de
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+  - WEB_SEARCH_GENERAL
+  - CRYPTO_PRICE_USD

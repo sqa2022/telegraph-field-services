@@ -28,6 +28,7 @@ endpoints:
   description: Daily Canadian dollar rate in the open currency-api USD table. Daily snapshot.
   intents:
   - FX_NOW_CAD
+  params: {}
 semantics:
   supported_intents:
   - FX_NOW_CAD

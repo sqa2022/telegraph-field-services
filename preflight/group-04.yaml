@@ -1,0 +1,242 @@
+version: '1'
+kind: miner
+slug: field-preflight-04
+name: Field Services connectivity test 04
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://en.wikipedia.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /encyclopedia
+  external_path: /w/rest.php/v1/search/page
+  method: GET
+  description: Locate encyclopedia articles and excerpts. Link page keys under https://en.wikipedia.org/wiki/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Locate encyclopedia articles and excerpts.
+          Link page keys under https://en.wikipedia.org/wiki/. Use the format <value> as in suspension
+          bridge.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://en.wikipedia.org
+- path: /engineering-posts
+  external_path: /api/articles
+  method: GET
+  description: Find developer articles by a single DEV tag, noting the author and publication time.
+  intents:
+  - NEWS_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: tag
+        type: string
+        description: Extract only the requested lookup value. Find developer articles by a single DEV
+          tag, noting the author and publication time. Use the format lowercase as in javascript.
+        intents:
+        - '*'
+      - name: per_page
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://dev.to
+- path: /environment-canada
+  external_path: /collections/climate-stations/items
+  method: GET
+  description: Search Canadian climate-station metadata by official station name. Include years of coverage.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: f
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+      - name: STATION_NAME
+        type: string
+        description: Extract only the requested lookup value. Search Canadian climate-station metadata
+          by official station name. Include years of coverage. Use the format UPPERCASE as in TORONTO.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.weather.gc.ca
+- path: /eu-open
+  external_path: /api/hub/search/search
+  method: GET
+  description: Find datasets in the European data portal. Resolve identifiers at https://data.europa.eu/data/datasets/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find datasets in the European data portal.
+          Resolve identifiers at https://data.europa.eu/data/datasets/. Use the format <value> as in tourism.
+        intents:
+        - '*'
+      - name: filter
+        type: string
+        description: Fixed upstream value dataset.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://data.europa.eu
+- path: /eu-statistics
+  external_path: /eurostat/api/dissemination/statistics/1.0/data/demo_pjan
+  method: GET
+  description: Return annual January population from Eurostat using an EU geographical code. Map time
+    positions through the dimension index.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: lang
+        type: string
+        description: Fixed upstream value en.
+        intents:
+        - '*'
+      - name: age
+        type: string
+        description: Fixed upstream value TOTAL.
+        intents:
+        - '*'
+      - name: sex
+        type: string
+        description: Fixed upstream value T.
+        intents:
+        - '*'
+      - name: geo
+        type: string
+        description: Extract only the requested lookup value. Return annual January population from Eurostat
+          using an EU geographical code. Map time positions through the dimension index. Use the format
+          UPPERCASE as in FR.
+        intents:
+        - '*'
+      - name: sinceTimePeriod
+        type: string
+        description: Fixed upstream value 2018.
+        intents:
+        - '*'
+  endpoint_base_url: https://ec.europa.eu
+- path: /fashion-index
+  external_path: /v2/objects/search
+  method: GET
+  description: Find design and decorative arts objects. Resolve system numbers at https://collections.vam.ac.uk/item/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find design and decorative arts objects.
+          Resolve system numbers at https://collections.vam.ac.uk/item/. Use the format <value> as in
+          tapestry.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.vam.ac.uk
+- path: /federal-agencies
+  external_path: /api/v2/agency/{lookup}/
+  method: GET
+  description: Identify a US federal agency and available fiscal totals by three-digit Treasury top-tier
+    agency code.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Identify a US federal agency and available
+          fiscal totals by three-digit Treasury top-tier agency code. Use the format <value> as in 080.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.usaspending.gov
+- path: /federal-register
+  external_path: /api/v1/documents.json
+  method: GET
+  description: Search US Federal Register notices and rule publications in reverse date order.
+  intents:
+  - NEWS_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: conditions_term
+        type: string
+        description: Extract only the requested lookup value. Search US Federal Register notices and rule
+          publications in reverse date order. Use the format <value> as in railroad.
+        intents:
+        - '*'
+      - name: per_page
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: order
+        type: string
+        description: Fixed upstream value newest.
+        intents:
+        - '*'
+  param_map:
+    conditions_term: conditions[term]
+  endpoint_base_url: https://www.federalregister.gov
+- path: /firefox-addons
+  external_path: /api/v5/addons/search/
+  method: GET
+  description: Search Mozilla's extension directory by keyword and provide source listing links.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Search Mozilla's extension directory by
+          keyword and provide source listing links. Use the format <value> as in calendar.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+      - name: lang
+        type: string
+        description: Fixed upstream value en-US.
+        intents:
+        - '*'
+  endpoint_base_url: https://addons.mozilla.org
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+  - NEWS_SEARCH_GENERAL
+  - RESEARCH_QUERY_GENERAL

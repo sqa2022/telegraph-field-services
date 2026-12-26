@@ -1,0 +1,235 @@
+version: '1'
+kind: miner
+slug: field-preflight-08
+name: Field Services connectivity test 08
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://api.tfl.gov.uk
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /london-stops
+  external_path: /StopPoint/Search/{lookup}
+  method: GET
+  description: Identify London transport stops and modes by stop name.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Identify London transport stops and modes
+          by stop name. Use the format <value> as in Waterloo.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: maxResults
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.tfl.gov.uk
+- path: /marine-observations
+  external_path: /mdapi/prod/webapi/stations/{lookup}
+  method: GET
+  description: Identify a NOAA water level station by station number, location and sensor metadata.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Identify a NOAA water level station by station
+          number, location and sensor metadata. Use the format <value>.json as in 8518750.json.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.tidesandcurrents.noaa.gov
+- path: /mdn-web
+  external_path: /api/v1/search
+  method: GET
+  description: Find web platform documentation and resolve paths against https://developer.mozilla.org.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find web platform documentation and resolve
+          paths against https://developer.mozilla.org. Use the format <value> as in canvas.
+        intents:
+        - '*'
+      - name: locale
+        type: string
+        description: Fixed upstream value en-US.
+        intents:
+        - '*'
+      - name: size
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://developer.mozilla.org
+- path: /med-index
+  external_path: /europepmc/webservices/rest/search
+  method: GET
+  description: Search indexed literature on healthcare engineering and imaging.
+  intents:
+  - ACADEMIC_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Search indexed literature on healthcare
+          engineering and imaging. Use the format <value> as in digital twin.
+        intents:
+        - '*'
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+      - name: pageSize
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: resultType
+        type: string
+        description: Fixed upstream value lite.
+        intents:
+        - '*'
+  endpoint_base_url: https://www.ebi.ac.uk
+- path: /minor-bodies
+  external_path: /sbdb.api
+  method: GET
+  description: Look up an asteroid or comet by designation. Report canonical name, orbit class and JPL
+    SPK identifier.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: sstr
+        type: string
+        description: Extract only the requested lookup value. Look up an asteroid or comet by designation.
+          Report canonical name, orbit class and JPL SPK identifier. Use the format <value> as in Ceres.
+        intents:
+        - '*'
+  endpoint_base_url: https://ssd-api.jpl.nasa.gov
+- path: /modrinth-projects
+  external_path: /v2/search
+  method: GET
+  description: Find software project pages by name on Modrinth. Use project_type and slug to resolve the
+    corresponding page.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Find software project pages by name on Modrinth.
+          Use project_type and slug to resolve the corresponding page. Use the format <value> as in sodium.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.modrinth.com
+- path: /ms-learn
+  external_path: /api/search
+  method: GET
+  description: Find links to Microsoft Learn technical documentation on the requested topic.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Find links to Microsoft Learn technical
+          documentation on the requested topic. Use the format <value> as in dotnet.
+        intents:
+        - '*'
+      - name: locale
+        type: string
+        description: Fixed upstream value en-us.
+        intents:
+        - '*'
+      - name: top
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  param_map:
+    top: $top
+  endpoint_base_url: https://learn.microsoft.com
+- path: /music-metadata
+  external_path: /ws/2/artist/
+  method: GET
+  description: Resolve composer identities using MusicBrainz artist metadata, disambiguation and MBID.
+    Link IDs under https://musicbrainz.org/artist/.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Resolve composer identities using MusicBrainz
+          artist metadata, disambiguation and MBID. Link IDs under https://musicbrainz.org/artist/. Use
+          the format <value> as in Vivaldi.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+      - name: fmt
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+  endpoint_base_url: https://musicbrainz.org
+- path: /nasa-library
+  external_path: /search
+  method: GET
+  description: Locate NASA media metadata by mission or target. Link at https://images.nasa.gov/details/
+    followed by the NASA ID.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Locate NASA media metadata by mission or
+          target. Link at https://images.nasa.gov/details/ followed by the NASA ID. Use the format <value>
+          as in Cassini.
+        intents:
+        - '*'
+      - name: media_type
+        type: string
+        description: Fixed upstream value image.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://images-api.nasa.gov
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+  - WEB_SEARCH_GENERAL
+  - ACADEMIC_SEARCH_GENERAL

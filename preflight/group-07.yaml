@@ -1,0 +1,205 @@
+version: '1'
+kind: miner
+slug: field-preflight-07
+name: Field Services connectivity test 07
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://www.imf.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /imf-economy
+  external_path: /external/datamapper/api/v1/NGDP_RPCH/{lookup}
+  method: GET
+  description: Retrieve historic IMF real GDP growth by three-letter economy code, 2019 to 2023.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Retrieve historic IMF real GDP growth by
+          three-letter economy code, 2019 to 2023. Use the format UPPERCASE as in JPN.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: periods
+        type: string
+        description: Fixed upstream value 2019,2020,2021,2022,2023.
+        intents:
+        - '*'
+  endpoint_base_url: https://www.imf.org
+- path: /indicator-definitions
+  external_path: /v2/indicator/{lookup}
+  method: GET
+  description: Find the precise World Bank indicator definition, data source and units from an indicator
+    code.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Find the precise World Bank indicator definition,
+          data source and units from an indicator code. Use the format UPPERCASE as in FP.CPI.TOTL.ZG.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.worldbank.org
+- path: /irish-open
+  external_path: /api/3/action/package_search
+  method: GET
+  description: Find Irish public datasets and resolve names at https://data.gov.ie/dataset/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find Irish public datasets and resolve names
+          at https://data.gov.ie/dataset/. Use the format <value> as in forestry.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://data.gov.ie
+- path: /italy-open
+  external_path: /opendata/api/3/action/package_search
+  method: GET
+  description: Find Italian government open datasets by Italian keyword. Use the catalogue record name
+    and publisher.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find Italian government open datasets by
+          Italian keyword. Use the catalogue record name and publisher. Use the format <value> as in trasporti.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://www.dati.gov.it
+- path: /js-cdn
+  external_path: /libraries
+  method: GET
+  description: Search for browser libraries and identify the current CDN artifact URL.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Search for browser libraries and identify
+          the current CDN artifact URL. Use the format <value> as in d3.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.cdnjs.com
+- path: /jsdelivr-release
+  external_path: /v1/package/npm/{lookup}
+  method: GET
+  description: Verify an exact npm package's distribution tags against the CDN metadata catalogue.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Verify an exact npm package's distribution
+          tags against the CDN metadata catalogue. Use the format <value> as in svelte.
+        intents:
+        - '*'
+  endpoint_base_url: https://data.jsdelivr.com
+- path: /kraken-book
+  external_path: /0/public/Ticker
+  method: GET
+  description: Find the USD pair in Kraken's single-symbol ticker and read its last trade.
+  intents:
+  - CRYPTO_PRICE_USD
+  params:
+    query:
+      required:
+      - name: pair
+        type: string
+        description: Uppercase ticker followed immediately by USD, for example BTCUSD or ETHUSD.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.kraken.com
+- path: /language-catalog
+  external_path: /authorities/subjects/suggest2/
+  method: GET
+  description: Find matching Library of Congress subject headings with their authoritative URIs.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find matching Library of Congress subject
+          headings with their authoritative URIs. Use the format <value> as in Cartography.
+        intents:
+        - '*'
+      - name: count
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://id.loc.gov
+- path: /librivox-books
+  external_path: /api/feed/audiobooks
+  method: GET
+  description: Find public domain audiobook catalogue records by title with edition and catalogue URL.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: title
+        type: string
+        description: Extract only the requested lookup value. Find public domain audiobook catalogue records
+          by title with edition and catalogue URL. Use the format <value> as in Odyssey.
+        intents:
+        - '*'
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://librivox.org
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+  - WEB_SEARCH_GENERAL
+  - CRYPTO_PRICE_USD

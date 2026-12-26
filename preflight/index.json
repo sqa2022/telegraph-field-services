@@ -1,0 +1,207 @@
+[
+  {
+    "file": "group-01.yaml",
+    "sha256": "df08140421b7f792a6b21ac6baddb3ada4b5397a9f20d3c578a191ecb3d95271",
+    "paths": [
+      "/arch-packages",
+      "/aviation-observations",
+      "/bank-poland",
+      "/bitfinex-usd",
+      "/bitso-book",
+      "/bitstamp-usd",
+      "/books-shelf",
+      "/brasil-places",
+      "/brew-formulas"
+    ]
+  },
+  {
+    "file": "group-02.yaml",
+    "sha256": "020498ced1bc2d953548b79e0bbe892e78b0a87dcf12b91779c8a9bb3bac49aa",
+    "paths": [
+      "/bus-stops",
+      "/canada-datasets",
+      "/chicago-art",
+      "/city-celsius",
+      "/cleveland-art",
+      "/coinlore-ticker",
+      "/commons-assets",
+      "/composer-index",
+      "/conda-projects"
+    ]
+  },
+  {
+    "file": "group-03.yaml",
+    "sha256": "320d7f65dda828c27452d1f7abd3c0c3cf66001e53a60823219bcad58a32e529",
+    "paths": [
+      "/dart-pub",
+      "/data-queensland",
+      "/debian-versions",
+      "/dictionary-meanings",
+      "/docker-packages",
+      "/earth-data-geo",
+      "/earth-images",
+      "/education-directory",
+      "/elixir-index"
+    ]
+  },
+  {
+    "file": "group-04.yaml",
+    "sha256": "5482754f8cd9b46c6bb68708106a0f17a34f1bd2cb5d7393dfc1876b00d3f31e",
+    "paths": [
+      "/encyclopedia",
+      "/engineering-posts",
+      "/environment-canada",
+      "/eu-open",
+      "/eu-statistics",
+      "/fashion-index",
+      "/federal-agencies",
+      "/federal-register",
+      "/firefox-addons"
+    ]
+  },
+  {
+    "file": "group-05.yaml",
+    "sha256": "80d7c7a89ba930409a209083c25e73b0629f3cbda6b2067c7cac380fce62ddd2",
+    "paths": [
+      "/flatpak-apps",
+      "/fr-register",
+      "/france-datasets",
+      "/french-communes",
+      "/gd-assets",
+      "/gecko-symbol",
+      "/gemini-spot",
+      "/geocoded-places",
+      "/german-cities"
+    ]
+  },
+  {
+    "file": "group-06.yaml",
+    "sha256": "0ab708ed435a0a20c27727e787357cb7b138ac6bf8a987045f2834bdff56a12b",
+    "paths": [
+      "/github-projects",
+      "/gitlab-projects",
+      "/gov-lei",
+      "/hal-reports",
+      "/hdx-environment",
+      "/hface-datasets",
+      "/hn-stories",
+      "/ietf-docs",
+      "/ietf-rfc"
+    ]
+  },
+  {
+    "file": "group-07.yaml",
+    "sha256": "fdc9af149f4679f102caf1571521e69947e0a1893b2a785bdcb579b0089fd269",
+    "paths": [
+      "/imf-economy",
+      "/indicator-definitions",
+      "/irish-open",
+      "/italy-open",
+      "/js-cdn",
+      "/jsdelivr-release",
+      "/kraken-book",
+      "/language-catalog",
+      "/librivox-books"
+    ]
+  },
+  {
+    "file": "group-08.yaml",
+    "sha256": "3747419993f4689ba61c2fe705440d7c2d0e277c0606db2827961a3f2cbac03c",
+    "paths": [
+      "/london-stops",
+      "/marine-observations",
+      "/mdn-web",
+      "/med-index",
+      "/minor-bodies",
+      "/modrinth-projects",
+      "/ms-learn",
+      "/music-metadata",
+      "/nasa-library"
+    ]
+  },
+  {
+    "file": "group-09.yaml",
+    "sha256": "1dd48fd0acb452d4c3bbc7c34efdb10d69cb58b6cbcf79fd1a298b03907d7885",
+    "paths": [
+      "/nasa-reports",
+      "/norway-places",
+      "/norway-register",
+      "/npm-search",
+      "/nsw-records",
+      "/nuget-index",
+      "/ny-fed",
+      "/nyc-trees",
+      "/oa-journals"
+    ]
+  },
+  {
+    "file": "group-10.yaml",
+    "sha256": "fa1dc968fef7af266e33ab3f504ca538f0c3a775e1563db847d302419da6b6bf",
+    "paths": [
+      "/ocean-datasets",
+      "/open-food",
+      "/open-funders",
+      "/open-images",
+      "/openreview-papers",
+      "/openvsx-tools",
+      "/osm-boundaries",
+      "/osm-place",
+      "/podcast-catalog"
+    ]
+  },
+  {
+    "file": "group-11.yaml",
+    "sha256": "409bf2baa1ff61c1f8c3f7a22af4d76b85cb459760cf6f7f53aa7ed7b429007b",
+    "paths": [
+      "/preprints-osf",
+      "/public-holidays",
+      "/publisher-directory",
+      "/python-distribution",
+      "/quake-research",
+      "/r-cran",
+      "/related-terms",
+      "/research-archive",
+      "/ruby-gems"
+    ]
+  },
+  {
+    "file": "group-12.yaml",
+    "sha256": "f0b1386268f5da92e502fe0e14c39d4dcd552dd96484f3957649051580b4a606",
+    "paths": [
+      "/rust-crates",
+      "/scotland-catalog",
+      "/socrata-catalog",
+      "/stack-questions",
+      "/station-lookup",
+      "/swiss-datasets",
+      "/swiss-stations",
+      "/time-zones",
+      "/treasury-data"
+    ]
+  },
+  {
+    "file": "group-13.yaml",
+    "sha256": "918c3dbd197084ef9b51ef4f4dceb70db95d7fc673ca5f2ebe5c0cb57dee7d38",
+    "paths": [
+      "/uk-datasets",
+      "/uk-postcodes",
+      "/university-index",
+      "/us-zip",
+      "/usgs-quake",
+      "/vat-euro",
+      "/w3c-spec",
+      "/water-gauges",
+      "/wikibooks-guides"
+    ]
+  },
+  {
+    "file": "group-14.yaml",
+    "sha256": "3af4a408f5c9f68eb496725dcec6b65c669bf050eba8c3741b99a8a428d551ed",
+    "paths": [
+      "/wikidata-terms",
+      "/hface-models",
+      "/world-population",
+      "/working-groups"
+    ]
+  }
+]

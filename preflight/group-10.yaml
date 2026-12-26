@@ -1,0 +1,219 @@
+version: '1'
+kind: miner
+slug: field-preflight-10
+name: Field Services connectivity test 10
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://coastwatch.pfeg.noaa.gov
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /ocean-datasets
+  external_path: /erddap/search/index.json
+  method: GET
+  description: Search ERDDAP for public ocean monitoring datasets. Use columnNames to interpret the result
+    table.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: page
+        type: string
+        description: Fixed upstream value 1.
+        intents:
+        - '*'
+      - name: itemsPerPage
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: searchFor
+        type: string
+        description: Extract only the requested lookup value. Search ERDDAP for public ocean monitoring
+          datasets. Use columnNames to interpret the result table. Use the format <value> as in salinity.
+        intents:
+        - '*'
+  endpoint_base_url: https://coastwatch.pfeg.noaa.gov
+- path: /open-food
+  external_path: /api/v2/product/{lookup}
+  method: GET
+  description: Identify a consumer food label by barcode using Open Food Facts with ODbL attribution.
+    No health or authenticity determination.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Identify a consumer food label by barcode
+          using Open Food Facts with ODbL attribution. No health or authenticity determination. Use the
+          format <value>.json as in 3017620422003.json.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: fields
+        type: string
+        description: Fixed upstream value product_name,brands,quantity,code.
+        intents:
+        - '*'
+  endpoint_base_url: https://world.openfoodfacts.org
+- path: /open-funders
+  external_path: /funders
+  method: GET
+  description: Disambiguate funding bodies using exact Crossref funder registry names and identifiers.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Disambiguate funding bodies using exact
+          Crossref funder registry names and identifiers. Use the format <value> as in National Science
+          Foundation.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.crossref.org
+- path: /open-images
+  external_path: /v1/images/
+  method: GET
+  description: Find openly licensed image source pages with license metadata.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find openly licensed image source pages
+          with license metadata. Use the format <value> as in viaduct.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.openverse.org
+- path: /openreview-papers
+  external_path: /notes/search
+  method: GET
+  description: Find OpenReview submissions or replies by keyword. Label replies separately and include
+    the forum ID. Submission does not imply acceptance.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: term
+        type: string
+        description: Extract only the requested lookup value. Find OpenReview submissions or replies by
+          keyword. Label replies separately and include the forum ID. Submission does not imply acceptance.
+          Use the format <value> as in transformer.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://api2.openreview.net
+- path: /openvsx-tools
+  external_path: /api/-/search
+  method: GET
+  description: Find editor extensions and publisher identifiers on Open VSX.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Find editor extensions and publisher identifiers
+          on Open VSX. Use the format <value> as in latex.
+        intents:
+        - '*'
+      - name: size
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://open-vsx.org
+- path: /osm-boundaries
+  external_path: /api/current/gbOpen/{lookup}/ADM1/
+  method: GET
+  description: Find the source, license and download link for ADM1 boundaries using an ISO3 code.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Find the source, license and download link
+          for ADM1 boundaries using an ISO3 code. Use the format UPPERCASE as in CAN.
+        intents:
+        - '*'
+  endpoint_base_url: https://www.geoboundaries.org
+- path: /osm-place
+  external_path: /api/
+  method: GET
+  description: Find map features by place name using OpenStreetMap data. Give OSM type and feature id
+    with attribution. Credit OpenStreetMap contributors under ODbL.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find map features by place name using OpenStreetMap
+          data. Give OSM type and feature id with attribution. Credit OpenStreetMap contributors under
+          ODbL. Use the format <value> as in Brisbane.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://photon.komoot.io
+- path: /podcast-catalog
+  external_path: /search
+  method: GET
+  description: Find podcasts on a given topic and link to the Apple Podcasts show page.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: term
+        type: string
+        description: Extract only the requested lookup value. Find podcasts on a given topic and link
+          to the Apple Podcasts show page. Use the format <value> as in geography.
+        intents:
+        - '*'
+      - name: entity
+        type: string
+        description: Fixed upstream value podcast.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://itunes.apple.com
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+  - RESEARCH_QUERY_GENERAL

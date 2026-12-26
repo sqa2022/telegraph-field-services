@@ -1,0 +1,191 @@
+version: '1'
+kind: miner
+slug: field-preflight-01
+name: Field Services connectivity test 01
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://archlinux.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /arch-packages
+  external_path: /packages/search/json/
+  method: GET
+  description: Find Arch Linux packages, repositories and upstream links.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find Arch Linux packages, repositories and
+          upstream links. Use the format <value> as in inkscape.
+        intents:
+        - '*'
+  endpoint_base_url: https://archlinux.org
+- path: /aviation-observations
+  external_path: /api/data/metar
+  method: GET
+  description: Retrieve the latest reported METAR for an exact four-letter station code for historical
+    or research reference.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: ids
+        type: string
+        description: Extract only the requested lookup value. Retrieve the latest reported METAR for an
+          exact four-letter station code for historical or research reference. Use the format UPPERCASE
+          as in KJFK.
+        intents:
+        - '*'
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+  endpoint_base_url: https://aviationweather.gov
+- path: /bank-poland
+  external_path: /api/exchangerates/rates/a/{lookup}/
+  method: GET
+  description: Look up the NBP daily PLN reference fixing for a specified currency code. Return the publication
+    date and PLN per unit.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Look up the NBP daily PLN reference fixing
+          for a specified currency code. Return the publication date and PLN per unit. Use the format
+          lowercase as in usd.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.nbp.pl
+- path: /bitfinex-usd
+  external_path: /v2/ticker/{lookup}
+  method: GET
+  description: Read LAST_PRICE at index six in a Bitfinex trading-pair ticker for a USD market.
+  intents:
+  - CRYPTO_PRICE_USD
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Read LAST_PRICE at index six in a Bitfinex
+          trading-pair ticker for a USD market. Use the format tUPPERCASEUSD as in tBTCUSD.
+        intents:
+        - '*'
+  endpoint_base_url: https://api-pub.bitfinex.com
+- path: /bitso-book
+  external_path: /v3/ticker/
+  method: GET
+  description: Report Bitso's last trade on an actual USD book.
+  intents:
+  - CRYPTO_PRICE_USD
+  params:
+    query:
+      required:
+      - name: book
+        type: string
+        description: Extract only the requested lookup value. Report Bitso's last trade on an actual USD
+          book. Use the format lowercase_usd as in btc_usd.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.bitso.com
+- path: /bitstamp-usd
+  external_path: /api/v2/ticker/{lookup}/
+  method: GET
+  description: Last USD trade for a Bitstamp-listed asset.
+  intents:
+  - CRYPTO_PRICE_USD
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Last USD trade for a Bitstamp-listed asset.
+          Use the format lowercaseusd as in btcusd.
+        intents:
+        - '*'
+  endpoint_base_url: https://www.bitstamp.net
+- path: /books-shelf
+  external_path: /search.json
+  method: GET
+  description: Resolve book titles and original publication years. Link keys relative to https://openlibrary.org.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Resolve book titles and original publication
+          years. Link keys relative to https://openlibrary.org. Use the format <value> as in urban planning.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: fields
+        type: string
+        description: Fixed upstream value title,author_name,first_publish_year,key,isbn.
+        intents:
+        - '*'
+      - name: language
+        type: string
+        description: Fixed upstream value eng.
+        intents:
+        - '*'
+  endpoint_base_url: https://openlibrary.org
+- path: /brasil-places
+  external_path: /api/v1/localidades/municipios/{lookup}
+  method: GET
+  description: Look up municipality name and containing region by numeric IBGE code.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Look up municipality name and containing
+          region by numeric IBGE code. Use the format <value> as in 3550308.
+        intents:
+        - '*'
+  endpoint_base_url: https://servicodados.ibge.gov.br
+- path: /brew-formulas
+  external_path: /api/formula/{lookup}
+  method: GET
+  description: Look up a Homebrew formula by exact name for its stable release, license and project homepage.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Look up a Homebrew formula by exact name
+          for its stable release, license and project homepage. Use the format lowercase.json as in jq.json.
+        intents:
+        - '*'
+  endpoint_base_url: https://formulae.brew.sh
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+  - RESEARCH_QUERY_GENERAL
+  - CRYPTO_PRICE_USD

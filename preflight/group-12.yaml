@@ -1,0 +1,213 @@
+version: '1'
+kind: miner
+slug: field-preflight-12
+name: Field Services connectivity test 12
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://crates.io
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /rust-crates
+  external_path: /api/v1/crates
+  method: GET
+  description: Find published Rust crates. Resolve IDs under https://crates.io/crates/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find published Rust crates. Resolve IDs
+          under https://crates.io/crates/. Use the format <value> as in csv.
+        intents:
+        - '*'
+      - name: per_page
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://crates.io
+- path: /scotland-catalog
+  external_path: /api/3/action/package_search
+  method: GET
+  description: Locate aggregate Scottish public-sector data by keyword. Resolve names at https://www.opendata.nhs.scot/dataset/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Locate aggregate Scottish public-sector
+          data by keyword. Resolve names at https://www.opendata.nhs.scot/dataset/. Use the format <value>
+          as in buildings.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://www.opendata.nhs.scot
+- path: /socrata-catalog
+  external_path: /api/catalog/v1
+  method: GET
+  description: Find municipal data published through the Socrata network, with the publisher domain and
+    source permalink.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find municipal data published through the
+          Socrata network, with the publisher domain and source permalink. Use the format <value> as in
+          parking.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.us.socrata.com
+- path: /stack-questions
+  external_path: /2.3/search
+  method: GET
+  description: Find community programming questions by title with vote-ranked links. Preserve source attribution.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: site
+        type: string
+        description: Fixed upstream value stackoverflow.
+        intents:
+        - '*'
+      - name: intitle
+        type: string
+        description: Extract only the requested lookup value. Find community programming questions by
+          title with vote-ranked links. Preserve source attribution. Use the format <value> as in pandas.
+        intents:
+        - '*'
+      - name: pagesize
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: sort
+        type: string
+        description: Fixed upstream value votes.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.stackexchange.com
+- path: /station-lookup
+  external_path: /api/explore/v2.1/catalog/datasets/liste-des-gares/records
+  method: GET
+  description: Look up French railway station names, UIC identifiers and type by commune.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: refine
+        type: string
+        description: Extract only the requested lookup value. Look up French railway station names, UIC
+          identifiers and type by commune. Use the format commune:<value> as in commune:LYON.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://data.sncf.com
+- path: /swiss-datasets
+  external_path: /api/3/action/package_search
+  method: GET
+  description: Find Swiss data catalog records. Resolve names at https://opendata.swiss/en/dataset/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find Swiss data catalog records. Resolve
+          names at https://opendata.swiss/en/dataset/. Use the format <value> as in transport.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://ckan.opendata.swiss
+- path: /swiss-stations
+  external_path: /v1/locations
+  method: GET
+  description: Resolve Swiss public transport stop names to station identifiers and coordinates.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Resolve Swiss public transport stop names
+          to station identifiers and coordinates. Use the format <value> as in Zurich.
+        intents:
+        - '*'
+      - name: type
+        type: string
+        description: Fixed upstream value station.
+        intents:
+        - '*'
+  endpoint_base_url: https://transport.opendata.ch
+- path: /time-zones
+  external_path: /api/time/current/zone
+  method: GET
+  description: Check a current local time for a supplied IANA zone name including the region and city.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: timeZone
+        type: string
+        description: Return a valid IANA zone identifier such as Europe/Paris. Preserve the slash and
+          capitalization.
+        intents:
+        - '*'
+  endpoint_base_url: https://timeapi.io
+- path: /treasury-data
+  external_path: /services/api/fiscal_service/v2/accounting/od/debt_to_penny
+  method: GET
+  description: Look up outstanding US federal debt in dollars for one published business date, YYYY-MM-DD.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: filter
+        type: string
+        description: Produce record_date:eq:YYYY-MM-DD for the requested business date.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 1.
+        intents:
+        - '*'
+  param_map:
+    page_size: page[size]
+  endpoint_base_url: https://api.fiscaldata.treasury.gov
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+  - RESEARCH_QUERY_GENERAL

@@ -1,0 +1,192 @@
+version: '1'
+kind: miner
+slug: field-preflight-13
+name: Field Services connectivity test 13
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://ckan.publishing.service.gov.uk
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /uk-datasets
+  external_path: /api/3/action/package_search
+  method: GET
+  description: Find UK government open datasets. Link dataset slugs at https://data.gov.uk/dataset/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find UK government open datasets. Link dataset
+          slugs at https://data.gov.uk/dataset/. Use the format <value> as in water.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://ckan.publishing.service.gov.uk
+- path: /uk-postcodes
+  external_path: /postcodes/{lookup}
+  method: GET
+  description: Resolve a UK postcode to administrative district, region and statistical codes. Give the
+    postcode, not a door address.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Resolve a UK postcode to administrative
+          district, region and statistical codes. Give the postcode, not a door address. Use the format
+          <value> as in SW1A1AA.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.postcodes.io
+- path: /university-index
+  external_path: /v2/organizations
+  method: GET
+  description: Resolve institutional names, alternative names and locations into ROR organisation IDs.
+    Prefer the ror_display name and preserve acronyms as aliases.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Resolve institutional names, alternative
+          names and locations into ROR organisation IDs. Prefer the ror_display name and preserve acronyms
+          as aliases. Use the format <value> as in ETH Zurich.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.ror.org
+- path: /us-zip
+  external_path: /us/{lookup}
+  method: GET
+  description: Look up a US ZIP code as a five-digit string. Report locality and state with approximate
+    locality coordinates.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Look up a US ZIP code as a five-digit string.
+          Report locality and state with approximate locality coordinates. Use the format <value> as in
+          10001.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.zippopotam.us
+- path: /usgs-quake
+  external_path: /fdsnws/event/1/query
+  method: GET
+  description: Resolve a seismic event by exact USGS ID, magnitude and UTC time using the preferred record.
+  intents:
+  - EVENT_OUTCOME_RESOLUTION_GENERAL
+  params:
+    query:
+      required:
+      - name: format
+        type: string
+        description: Fixed upstream value geojson.
+        intents:
+        - '*'
+      - name: eventid
+        type: string
+        description: Use only the explicit USGS event ID, such as us1000gcii. Leave absent if unavailable.
+        intents:
+        - '*'
+  endpoint_base_url: https://earthquake.usgs.gov
+- path: /vat-euro
+  external_path: /rates
+  method: GET
+  description: Latest VATcomply reference rate for USD to EUR.
+  intents:
+  - FX_NOW_EUR
+  params:
+    query:
+      required:
+      - name: base
+        type: string
+        description: Fixed upstream value USD.
+        intents:
+        - '*'
+      - name: symbols
+        type: string
+        description: Fixed upstream value EUR.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.vatcomply.com
+- path: /w3c-spec
+  external_path: /specifications/{lookup}
+  method: GET
+  description: Look up W3C specifications by short name. Report the title and shortlink.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Look up W3C specifications by short name.
+          Report the title and shortlink. Use the format lowercase as in css-grid-1.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.w3.org
+- path: /water-gauges
+  external_path: /ogcapi/v0/collections/monitoring-locations/items/{lookup}
+  method: GET
+  description: Resolve a USGS gauge number to a named monitoring location and elevation reference.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Resolve a USGS gauge number to a named monitoring
+          location and elevation reference. Use the format USGS-<value> as in USGS-01646500.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: f
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.waterdata.usgs.gov
+- path: /wikibooks-guides
+  external_path: /w/rest.php/v1/search/page
+  method: GET
+  description: Locate textbook chapters. Resolve keys against https://en.wikibooks.org/wiki/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Locate textbook chapters. Resolve keys against
+          https://en.wikibooks.org/wiki/. Use the format <value> as in calculus.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://en.wikibooks.org
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+  - RESEARCH_QUERY_GENERAL
+  - EVENT_OUTCOME_RESOLUTION_GENERAL
+  - FX_NOW_EUR

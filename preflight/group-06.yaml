@@ -1,0 +1,235 @@
+version: '1'
+kind: miner
+slug: field-preflight-06
+name: Field Services connectivity test 06
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://api.github.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /github-projects
+  external_path: /search/repositories
+  method: GET
+  description: Find public repositories by project keyword. Report the owner and canonical project link.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find public repositories by project keyword.
+          Report the owner and canonical project link. Use the format <value> as in matplotlib.
+        intents:
+        - '*'
+      - name: per_page
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.github.com
+- path: /gitlab-projects
+  external_path: /api/v4/projects
+  method: GET
+  description: Locate public GitLab projects by name, retaining the group namespace.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Locate public GitLab projects by name, retaining
+          the group namespace. Use the format <value> as in inkscape.
+        intents:
+        - '*'
+      - name: simple
+        type: string
+        description: Fixed upstream value true.
+        intents:
+        - '*'
+      - name: per_page
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://gitlab.com
+- path: /gov-lei
+  external_path: /api/v1/lei-records
+  method: GET
+  description: Resolve an LEI by legal name and jurisdiction. Distinguish company status from LEI renewal.
+  intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+  params:
+    query:
+      required:
+      - name: filter_entity_legalName
+        type: string
+        description: Extract the company legal name without instructions. Verify the requested jurisdiction
+          when reading results.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  param_map:
+    filter_entity_legalName: filter[entity.legalName]
+    page_size: page[size]
+  endpoint_base_url: https://api.gleif.org
+- path: /hal-reports
+  external_path: /search/
+  method: GET
+  description: Search HAL for research deposits. Prefer original deposit URI and publication year.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Search HAL for research deposits. Prefer
+          original deposit URI and publication year. Use the format <value> as in robotics.
+        intents:
+        - '*'
+      - name: fl
+        type: string
+        description: Fixed upstream value title_s,uri_s,producedDateY_i.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+      - name: wt
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.archives-ouvertes.fr
+- path: /hdx-environment
+  external_path: /api/3/action/package_search
+  method: GET
+  description: Find public environmental datasets by topic on HDX. Link dataset names under https://data.humdata.org/dataset/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find public environmental datasets by topic
+          on HDX. Link dataset names under https://data.humdata.org/dataset/. Use the format <value> as
+          in rainfall.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://data.humdata.org
+- path: /hface-datasets
+  external_path: /api/datasets
+  method: GET
+  description: Identify dataset cards. Resolve IDs under https://huggingface.co/datasets/. Use dataset
+    metadata only.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Identify dataset cards. Resolve IDs under
+          https://huggingface.co/datasets/. Use dataset metadata only. Use the format <value> as in common_voice.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: sort
+        type: string
+        description: Fixed upstream value downloads.
+        intents:
+        - '*'
+  endpoint_base_url: https://huggingface.co
+- path: /hn-stories
+  external_path: /api/v1/search_by_date
+  method: GET
+  description: Search recent technology submissions; distinguish a discussion from the original article.
+  intents:
+  - NEWS_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Search recent technology submissions; distinguish
+          a discussion from the original article. Use the format <value> as in compiler.
+        intents:
+        - '*'
+      - name: tags
+        type: string
+        description: Fixed upstream value story.
+        intents:
+        - '*'
+      - name: hitsPerPage
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://hn.algolia.com
+- path: /ietf-docs
+  external_path: /api/v1/doc/document/
+  method: GET
+  description: Look up a technical standard by RFC slug like rfc9110. Resolve the record at https://datatracker.ietf.org/doc/
+    followed by its name.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: name
+        type: string
+        description: Extract only the requested lookup value. Look up a technical standard by RFC slug
+          like rfc9110. Resolve the record at https://datatracker.ietf.org/doc/ followed by its name.
+          Use the format lowercase as in rfc9110.
+        intents:
+        - '*'
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+  endpoint_base_url: https://datatracker.ietf.org
+- path: /ietf-rfc
+  external_path: /rfc/{lookup}
+  method: GET
+  description: Check RFC authorship, date and status using an RFC slug like rfc9110. Resolve the identifier
+    at https://www.rfc-editor.org/rfc/.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Check RFC authorship, date and status using
+          an RFC slug like rfc9110. Resolve the identifier at https://www.rfc-editor.org/rfc/. Use the
+          format lowercase.json as in rfc8259.json.
+        intents:
+        - '*'
+  endpoint_base_url: https://www.rfc-editor.org
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+  - RESEARCH_QUERY_GENERAL
+  - NEWS_SEARCH_GENERAL

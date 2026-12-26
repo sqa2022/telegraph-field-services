@@ -1,0 +1,203 @@
+version: '1'
+kind: miner
+slug: field-preflight-11
+name: Field Services connectivity test 11
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://api.osf.io
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /preprints-osf
+  external_path: /v2/preprints/
+  method: GET
+  description: Locate preprint records by a short phrase from their title.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: filter_title
+        type: string
+        description: Extract only the requested lookup value. Locate preprint records by a short phrase
+          from their title. Use the format <value> as in learning.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  param_map:
+    filter_title: filter[title]
+    page_size: page[size]
+  endpoint_base_url: https://api.osf.io
+- path: /public-holidays
+  external_path: /api/v3/NextPublicHolidays/{lookup}
+  method: GET
+  description: Find upcoming public holidays for an ISO2 country. Check global flag and subdivisions before
+    claiming nationwide closure.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Find upcoming public holidays for an ISO2
+          country. Check global flag and subdivisions before claiming nationwide closure. Use the format
+          UPPERCASE as in CA.
+        intents:
+        - '*'
+  endpoint_base_url: https://date.nager.at
+- path: /publisher-directory
+  external_path: /publishers
+  method: GET
+  description: Resolve academic publishing organisations and parent entities using OpenAlex publisher
+    IDs.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Resolve academic publishing organisations
+          and parent entities using OpenAlex publisher IDs. Use the format <value> as in Springer.
+        intents:
+        - '*'
+      - name: per_page
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.openalex.org
+- path: /python-distribution
+  external_path: /pypi/{lookup}/json
+  method: GET
+  description: Verify current Python package metadata from a single PyPI project name. Include Python
+    version requirements and license fields.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Verify current Python package metadata from
+          a single PyPI project name. Include Python version requirements and license fields. Use the
+          format <value> as in tomli.
+        intents:
+        - '*'
+  endpoint_base_url: https://pypi.org
+- path: /quake-research
+  external_path: /fdsnws/event/1/query
+  method: GET
+  description: Find recent EMSC events above a specified minimum magnitude, retaining times, regions and
+    catalogue keys.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+      - name: minmag
+        type: string
+        description: Extract only the requested lookup value. Find recent EMSC events above a specified
+          minimum magnitude, retaining times, regions and catalogue keys. Use the format <value> as in
+          5.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://www.seismicportal.eu
+- path: /r-cran
+  external_path: /{lookup}
+  method: GET
+  description: Resolve R package metadata from CRAN database using the case-sensitive package name. Cite
+    https://cran.r-project.org/package= followed by its name.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Resolve R package metadata from CRAN database
+          using the case-sensitive package name. Cite https://cran.r-project.org/package= followed by
+          its name. Use the format <value> as in ggplot2.
+        intents:
+        - '*'
+  endpoint_base_url: https://crandb.r-pkg.org
+- path: /related-terms
+  external_path: /words
+  method: GET
+  description: Find closely related English terms ranked by Datamuse. Scores indicate ordering only. Cite
+    the query URL.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: ml
+        type: string
+        description: Extract only the requested lookup value. Find closely related English terms ranked
+          by Datamuse. Scores indicate ordering only. Cite the query URL. Use the format <value> as in
+          ocean.
+        intents:
+        - '*'
+      - name: max
+        type: string
+        description: Fixed upstream value 6.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.datamuse.com
+- path: /research-archive
+  external_path: /api/records
+  method: GET
+  description: Look for deposited research software, reports and datasets with versioned records.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Look for deposited research software, reports
+          and datasets with versioned records. Use the format <value> as in photogrammetry.
+        intents:
+        - '*'
+      - name: size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://zenodo.org
+- path: /ruby-gems
+  external_path: /api/v1/search.json
+  method: GET
+  description: Search the Ruby package directory and report project locations and versions.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Search the Ruby package directory and report
+          project locations and versions. Use the format <value> as in puma.
+        intents:
+        - '*'
+  endpoint_base_url: https://rubygems.org
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+  - WEB_SEARCH_GENERAL

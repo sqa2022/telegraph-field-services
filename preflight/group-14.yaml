@@ -1,0 +1,121 @@
+version: '1'
+kind: miner
+slug: field-preflight-14
+name: Field Services connectivity test 14
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://www.wikidata.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /wikidata-terms
+  external_path: /w/api.php
+  method: GET
+  description: Disambiguate entity names using descriptions and Wikidata concept links.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: action
+        type: string
+        description: Fixed upstream value wbsearchentities.
+        intents:
+        - '*'
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Disambiguate entity names using descriptions
+          and Wikidata concept links. Use the format <value> as in Mercury.
+        intents:
+        - '*'
+      - name: language
+        type: string
+        description: Fixed upstream value en.
+        intents:
+        - '*'
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://www.wikidata.org
+- path: /hface-models
+  external_path: /api/models
+  method: GET
+  description: Find model cards by keyword. Link IDs at https://huggingface.co/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Find model cards by keyword. Link IDs at
+          https://huggingface.co/. Use the format <value> as in sentence-transformers.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: sort
+        type: string
+        description: Fixed upstream value downloads.
+        intents:
+        - '*'
+  endpoint_base_url: https://huggingface.co
+- path: /world-population
+  external_path: /v2/country/{lookup}/indicator/SP.POP.TOTL
+  method: GET
+  description: Retrieve recent World Bank annual population counts with years for an ISO3 country code.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Retrieve recent World Bank annual population
+          counts with years for an ISO3 country code. Use the format UPPERCASE as in JPN.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+      - name: per_page
+        type: string
+        description: Fixed upstream value 8.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.worldbank.org
+- path: /working-groups
+  external_path: /groups/wg/{lookup}
+  method: GET
+  description: Find the status, home page and charter of a W3C working group using its group shortname.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Find the status, home page and charter of
+          a W3C working group using its group shortname. Use the format lowercase as in css.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.w3.org
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+  - WEB_SEARCH_GENERAL

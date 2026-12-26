@@ -1,0 +1,196 @@
+version: '1'
+kind: miner
+slug: field-preflight-03
+name: Field Services connectivity test 03
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://pub.dev
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /dart-pub
+  external_path: /api/search
+  method: GET
+  description: Find packages for Dart or Flutter. Link names at https://pub.dev/packages/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find packages for Dart or Flutter. Link
+          names at https://pub.dev/packages/. Use the format <value> as in animation.
+        intents:
+        - '*'
+  endpoint_base_url: https://pub.dev
+- path: /data-queensland
+  external_path: /api/3/action/package_search
+  method: GET
+  description: Find official Queensland datasets. Link names under https://www.data.qld.gov.au/dataset/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find official Queensland datasets. Link
+          names under https://www.data.qld.gov.au/dataset/. Use the format <value> as in marine.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://www.data.qld.gov.au
+- path: /debian-versions
+  external_path: /api/src/{lookup}/
+  method: GET
+  description: Look up Debian source package versions by exact source name and cite the Debian Sources
+    record.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Look up Debian source package versions by
+          exact source name and cite the Debian Sources record. Use the format <value> as in sed.
+        intents:
+        - '*'
+  endpoint_base_url: https://sources.debian.org
+- path: /dictionary-meanings
+  external_path: /api/v2/entries/en/{lookup}
+  method: GET
+  description: Return definitions and parts of speech for a single English word. Credit the source URLs
+    and license.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Return definitions and parts of speech for
+          a single English word. Credit the source URLs and license. Use the format <value> as in harbour.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.dictionaryapi.dev
+- path: /docker-packages
+  external_path: /v2/search/repositories/
+  method: GET
+  description: Find public container images. Link official repositories at https://hub.docker.com/_/ and
+    namespaced repositories at https://hub.docker.com/r/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Find public container images. Link official
+          repositories at https://hub.docker.com/_/ and namespaced repositories at https://hub.docker.com/r/.
+          Use the format <value> as in redis.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://hub.docker.com
+- path: /earth-data-geo
+  external_path: /pubs-services/publication/
+  method: GET
+  description: Search USGS publication metadata and series by topic. Use indexId after https://pubs.usgs.gov/publication/.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Search USGS publication metadata and series
+          by topic. Use indexId after https://pubs.usgs.gov/publication/. Use the format <value> as in
+          landslides.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+      - name: mimeType
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+  endpoint_base_url: https://pubs.usgs.gov
+- path: /earth-images
+  external_path: /search/collections.json
+  method: GET
+  description: Search NASA Earthdata for remote sensing collections. Resolve concept IDs at https://cmr.earthdata.nasa.gov/search/concepts/
+    and append .json.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: keyword
+        type: string
+        description: Extract only the requested lookup value. Search NASA Earthdata for remote sensing
+          collections. Resolve concept IDs at https://cmr.earthdata.nasa.gov/search/concepts/ and append
+          .json. Use the format <value> as in land surface temperature.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://cmr.earthdata.nasa.gov
+- path: /education-directory
+  external_path: /api/v1/college-university/ipeds/directory/2022/
+  method: GET
+  description: Locate a college in the 2022 IPEDS directory by numeric US federal UNITID.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: unitid
+        type: string
+        description: Extract only the requested lookup value. Locate a college in the 2022 IPEDS directory
+          by numeric US federal UNITID. Use the format <value> as in 166027.
+        intents:
+        - '*'
+  endpoint_base_url: https://educationdata.urban.org
+- path: /elixir-index
+  external_path: /api/packages
+  method: GET
+  description: Find Erlang and Elixir packages by keyword, ordered by downloads.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Find Erlang and Elixir packages by keyword,
+          ordered by downloads. Use the format <value> as in ecto.
+        intents:
+        - '*'
+      - name: sort
+        type: string
+        description: Fixed upstream value downloads.
+        intents:
+        - '*'
+  endpoint_base_url: https://hex.pm
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+  - RESEARCH_QUERY_GENERAL

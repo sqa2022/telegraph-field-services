@@ -1,0 +1,206 @@
+version: '1'
+kind: miner
+slug: field-preflight-02
+name: Field Services connectivity test 02
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://api.entur.io
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /bus-stops
+  external_path: /geocoder/v1/autocomplete
+  method: GET
+  description: Find named Norwegian public transportation stops and their national identifiers.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: text
+        type: string
+        description: Extract only the requested lookup value. Find named Norwegian public transportation
+          stops and their national identifiers. Use the format <value> as in Bergen.
+        intents:
+        - '*'
+      - name: size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.entur.io
+- path: /canada-datasets
+  external_path: /data/api/3/action/package_search
+  method: GET
+  description: Find Canadian government datasets. Link IDs at https://open.canada.ca/data/en/dataset/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find Canadian government datasets. Link
+          IDs at https://open.canada.ca/data/en/dataset/. Use the format <value> as in forestry.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://open.canada.ca
+- path: /chicago-art
+  external_path: /api/v1/artworks/search
+  method: GET
+  description: Find artworks by title or artist. Link to https://www.artic.edu/artworks/ followed by the
+    record ID.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find artworks by title or artist. Link to
+          https://www.artic.edu/artworks/ followed by the record ID. Use the format <value> as in Monet.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: fields
+        type: string
+        description: Fixed upstream value id,title,artist_display,date_display.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.artic.edu
+- path: /city-celsius
+  external_path: /{lookup}
+  method: GET
+  description: Report current temperature in Celsius for a named place using the resolved location.
+  intents:
+  - WEATHER_CHECK_TEMPERATURE
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Report current temperature in Celsius for
+          a named place using the resolved location. Use the format <value> as in Lisbon.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: format
+        type: string
+        description: Fixed upstream value j1.
+        intents:
+        - '*'
+  endpoint_base_url: https://wttr.in
+- path: /cleveland-art
+  external_path: /api/artworks/
+  method: GET
+  description: Research museum records by material, artist or subject, noting uncertain attribution.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Research museum records by material, artist
+          or subject, noting uncertain attribution. Use the format <value> as in landscape.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://openaccess-api.clevelandart.org
+- path: /coinlore-ticker
+  external_path: /api/ticker/
+  method: GET
+  description: Find the asset with an explicit CoinLore numeric ticker ID. Return name, USD market cap
+    and reported volume.
+  intents:
+  - FINANCIAL_DATA_GENERAL
+  params:
+    query:
+      required:
+      - name: id
+        type: string
+        description: Extract only the requested lookup value. Find the asset with an explicit CoinLore
+          numeric ticker ID. Return name, USD market cap and reported volume. Use the format <value> as
+          in 90.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.coinlore.net
+- path: /commons-assets
+  external_path: /w/rest.php/v1/search/page
+  method: GET
+  description: Find Wikimedia Commons media file pages. Link page keys under https://commons.wikimedia.org/wiki/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find Wikimedia Commons media file pages.
+          Link page keys under https://commons.wikimedia.org/wiki/. Use the format <value> as in viaduct.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://commons.wikimedia.org
+- path: /composer-index
+  external_path: /search.json
+  method: GET
+  description: Find PHP Composer packages and show their publisher and project page.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find PHP Composer packages and show their
+          publisher and project page. Use the format <value> as in monolog.
+        intents:
+        - '*'
+      - name: per_page
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://packagist.org
+- path: /conda-projects
+  external_path: /package/conda-forge/{lookup}
+  method: GET
+  description: Check the latest version published to conda-forge by package name.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Check the latest version published to conda-forge
+          by package name. Use the format lowercase as in tomli.
+        intents:
+        - '*'
+  endpoint_base_url: https://api.anaconda.org
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+  - WEB_SEARCH_GENERAL
+  - WEATHER_CHECK_TEMPERATURE
+  - FINANCIAL_DATA_GENERAL

@@ -1,0 +1,217 @@
+version: '1'
+kind: miner
+slug: field-preflight-09
+name: Field Services connectivity test 09
+protocol: generic
+description: Inspect independently hosted public sources in the Anjoman endpoint sandbox. Diagnostic manifest
+  only.
+base_url: https://ntrs.nasa.gov
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+endpoints:
+- path: /nasa-reports
+  external_path: /api/citations/search
+  method: GET
+  description: Find NASA technical reports by topic. Resolve citation IDs under https://ntrs.nasa.gov/citations/.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find NASA technical reports by topic. Resolve
+          citation IDs under https://ntrs.nasa.gov/citations/. Use the format <value> as in aerodynamics.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  param_map:
+    page_size: page.size
+  endpoint_base_url: https://ntrs.nasa.gov
+- path: /norway-places
+  external_path: /stedsnavn/v1/navn
+  method: GET
+  description: Search Norway's central place-name registry. Include official spelling and geographical
+    type.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: sok
+        type: string
+        description: Extract only the requested lookup value. Search Norway's central place-name registry.
+          Include official spelling and geographical type. Use the format <value> as in Trondheim.
+        intents:
+        - '*'
+      - name: treffPerSide
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://ws.geonorge.no
+- path: /norway-register
+  external_path: /enhetsregisteret/api/enheter
+  method: GET
+  description: Search the Norwegian register by company name and verify organisation number, status and
+    address. Reject club and subsidiary matches when the parent is requested.
+  intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+  params:
+    query:
+      required:
+      - name: navn
+        type: string
+        description: Extract the company legal name without instructions. Verify the requested jurisdiction
+          when reading results.
+        intents:
+        - '*'
+      - name: size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://data.brreg.no
+- path: /npm-search
+  external_path: /-/v1/search
+  method: GET
+  description: Find npm modules by keyword and report the version and package link.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: text
+        type: string
+        description: Extract only the requested lookup value. Find npm modules by keyword and report the
+          version and package link. Use the format <value> as in lit.
+        intents:
+        - '*'
+      - name: size
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://registry.npmjs.org
+- path: /nsw-records
+  external_path: /data/api/3/action/package_search
+  method: GET
+  description: Find New South Wales open-data resources. Link names under https://data.nsw.gov.au/data/dataset/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find New South Wales open-data resources.
+          Link names under https://data.nsw.gov.au/data/dataset/. Use the format <value> as in road.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+  endpoint_base_url: https://data.nsw.gov.au
+- path: /nuget-index
+  external_path: /query
+  method: GET
+  description: Find stable .NET packages and resolve IDs under https://www.nuget.org/packages/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find stable .NET packages and resolve IDs
+          under https://www.nuget.org/packages/. Use the format <value> as in NUnit.
+        intents:
+        - '*'
+      - name: take
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+      - name: prerelease
+        type: string
+        description: Fixed upstream value false.
+        intents:
+        - '*'
+  endpoint_base_url: https://azuresearch-usnc.nuget.org
+- path: /ny-fed
+  external_path: /api/rates/secured/sofr/last/{lookup}
+  method: GET
+  description: Read the most recent published SOFR percentages and observation dates. Input the requested
+    count from 1 to 10.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Number of daily observations from 1 to 10, followed by .json. One observation is
+          1.json.
+        intents:
+        - '*'
+  endpoint_base_url: https://markets.newyorkfed.org
+- path: /nyc-trees
+  external_path: /resource/uvpi-gqnh.json
+  method: GET
+  description: Look up a small sample of the 2015 New York City street tree census by ZIP code. Give species
+    and recorded health with tree ID.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: zipcode
+        type: string
+        description: Extract only the requested lookup value. Look up a small sample of the 2015 New York
+          City street tree census by ZIP code. Give species and recorded health with tree ID. Use the
+          format <value> as in 10001.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  param_map:
+    limit: $limit
+  endpoint_base_url: https://data.cityofnewyork.us
+- path: /oa-journals
+  external_path: /api/search/articles/{lookup}
+  method: GET
+  description: Find open access journal articles. Search by topic terms.
+  intents:
+  - ACADEMIC_SEARCH_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Find open access journal articles. Search
+          by topic terms. Use the format <value> as in solar.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: pageSize
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  endpoint_base_url: https://doaj.org
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+  - WEB_SEARCH_GENERAL
+  - ACADEMIC_SEARCH_GENERAL
