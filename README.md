@@ -1,6 +1,6 @@
 # Field Services for Telegraph
 
-Look up a water gauge, check the legal name behind a registry entry or recover the DOI of a paper. Every integration is a standalone, keyless GET mapping. Download just its `miner.yaml` to inspect it. [Jump to the inventory](#inventory).
+Look up a water gauge, check the legal name behind a registry entry or recover the DOI of a paper. Every integration is a standalone, keyless GET mapping. Download just its `miner.yaml` to inspect it. [Jump to the inventory](#inventory) · [Sandbox results for all 129 paths](CHECKS.md).
 
 ## Two-minute demo
 
