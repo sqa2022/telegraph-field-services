@@ -194,3 +194,97 @@ semantics:
   supported_intents:
   - WEB_SEARCH_GENERAL
   - RESEARCH_QUERY_GENERAL
+input_schema:
+  type: object
+  properties:
+    q:
+      type: string
+    rows:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    lookup:
+      type: string
+    query:
+      type: string
+      example: redis
+      minLength: 1
+      maxLength: 256
+    page_size:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    mimeType:
+      type: string
+      default: json
+      enum:
+      - json
+    keyword:
+      type: string
+      example: land surface temperature
+      minLength: 1
+      maxLength: 256
+    unitid:
+      type: string
+      example: '166027'
+      minLength: 1
+      maxLength: 256
+      pattern: ^[0-9]{6}$
+    search:
+      type: string
+      example: ecto
+      minLength: 1
+      maxLength: 256
+    sort:
+      type: string
+      default: downloads
+      enum:
+      - downloads
+output_schema:
+  type: object
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /dart-pub
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Find packages for Dart or Flutter. Link names at
+          https://pub.dev/packages/. Use the format <value> as in animation.
+    output:
+      answer:
+        path: packages
+        how: Find packages for Dart or Flutter. Link names at https://pub.dev/packages/. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use package and package from the same record. State when
+          no record matches.
+      brief:
+        path: packages
+        how: Summarize the matching package in one sentence of up to 80 characters.
+      sources:
+        path: packages
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is package. Find packages for Dart or Flutter. Link names at https://pub.dev/packages/.
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /debian-versions
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Look up Debian source package versions by exact
+          source name and cite the Debian Sources record. Use the format <value> as in sed.
+    output:
+      answer:
+        path: versions
+        how: Look up Debian source package versions by exact source name and cite the Debian Sources record.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first
+          hit. Include the relevant value, units and date where present. Use version and suites.0 from
+          the same record. State when no record matches.
+      brief:
+        path: versions
+        how: Summarize the matching version in one sentence of up to 80 characters.
+      sources:
+        path: versions
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is suites.0. Look up Debian source package versions by exact source name and cite the Debian
+          Sources record.

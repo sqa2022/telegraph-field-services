@@ -119,3 +119,103 @@ semantics:
   supported_intents:
   - RESEARCH_QUERY_GENERAL
   - WEB_SEARCH_GENERAL
+input_schema:
+  type: object
+  properties:
+    action:
+      type: string
+      default: wbsearchentities
+      enum:
+      - wbsearchentities
+    search:
+      type: string
+    language:
+      type: string
+      default: en
+      enum:
+      - en
+    format:
+      type: string
+      default: json
+      enum:
+      - json
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    sort:
+      type: string
+      default: downloads
+      enum:
+      - downloads
+    lookup:
+      type: string
+    per_page:
+      type: string
+      default: '8'
+      enum:
+      - '8'
+output_schema:
+  type: object
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /wikidata-terms
+    input:
+      action:
+        from: const
+        value: wbsearchentities
+      search:
+        from: question
+        how: Extract only the requested lookup value. Disambiguate entity names using descriptions and
+          Wikidata concept links. Use the format <value> as in Mercury.
+      language:
+        from: const
+        value: en
+      format:
+        from: const
+        value: json
+      limit:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: search
+        how: Disambiguate entity names using descriptions and Wikidata concept links. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use label and concepturi from the same record. State when
+          no record matches.
+      brief:
+        path: search
+        how: Summarize the matching label in one sentence of up to 80 characters.
+      sources:
+        path: search
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is concepturi. Disambiguate entity names using descriptions and Wikidata concept links.
+  WEB_SEARCH_GENERAL:
+    endpoint: /hface-models
+    input:
+      search:
+        from: query
+        how: Extract only the requested lookup value. Find model cards by keyword. Link IDs at https://huggingface.co/.
+          Use the format <value> as in sentence-transformers.
+      limit:
+        from: const
+        value: '5'
+      sort:
+        from: const
+        value: downloads
+    output:
+      answer:
+        path: '*'
+        how: Find model cards by keyword. Link IDs at https://huggingface.co/. Match the requested entity
+          before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use id and id from the same record. State when no record
+          matches.
+      brief:
+        path: '*'
+        how: Summarize the matching id in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is id. Find model cards by keyword. Link IDs at https://huggingface.co/.

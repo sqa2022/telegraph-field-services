@@ -233,3 +233,208 @@ semantics:
   - CORPORATE_REGISTRY_LOOKUP_GENERAL
   - RESEARCH_QUERY_GENERAL
   - NEWS_SEARCH_GENERAL
+input_schema:
+  type: object
+  properties:
+    q:
+      type: string
+    per_page:
+      type: string
+    search:
+      type: string
+    simple:
+      type: string
+      default: 'true'
+      enum:
+      - 'true'
+    filter_entity_legalName:
+      type: string
+      example: Apple
+      minLength: 1
+      maxLength: 256
+    page_size:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    fl:
+      type: string
+      default: title_s,uri_s,producedDateY_i
+      enum:
+      - title_s,uri_s,producedDateY_i
+    rows:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    wt:
+      type: string
+      default: json
+      enum:
+      - json
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    sort:
+      type: string
+      default: downloads
+      enum:
+      - downloads
+    query:
+      type: string
+      example: compiler
+      minLength: 1
+      maxLength: 256
+    tags:
+      type: string
+      default: story
+      enum:
+      - story
+    hitsPerPage:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    name:
+      type: string
+      example: rfc9110
+      minLength: 1
+      maxLength: 256
+      pattern: ^rfc[0-9]+$
+    format:
+      type: string
+      default: json
+      enum:
+      - json
+    lookup:
+      type: string
+      example: rfc8259.json
+      minLength: 1
+      maxLength: 256
+      pattern: ^rfc[0-9]+\.json$
+output_schema:
+  type: object
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /github-projects
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Find public repositories by project keyword. Report
+          the owner and canonical project link. Use the format <value> as in matplotlib.
+      per_page:
+        from: const
+        value: '4'
+    output:
+      answer:
+        path: items
+        how: Find public repositories by project keyword. Report the owner and canonical project link.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first
+          hit. Include the relevant value, units and date where present. Use full_name and html_url from
+          the same record. State when no record matches.
+      brief:
+        path: items
+        how: Summarize the matching full_name in one sentence of up to 80 characters.
+      sources:
+        path: items
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is html_url. Find public repositories by project keyword. Report the owner and canonical project
+          link.
+  CORPORATE_REGISTRY_LOOKUP_GENERAL:
+    endpoint: /gov-lei
+    input:
+      filter_entity_legalName:
+        from: company
+        how: Extract the company legal name without instructions. Verify the requested jurisdiction when
+          reading results.
+      page_size:
+        from: const
+        value: '4'
+    output:
+      legal_name:
+        path: data
+        how: Match the official name and jurisdiction. Read fields in attributes.entity, using entity.status
+          for activity, not the renewal date of the LEI. Use legalName.name from the same record. Omit
+          if ambiguous.
+      registration_id:
+        path: data
+        how: Match the official name and jurisdiction. Read fields in attributes.entity, using entity.status
+          for activity, not the renewal date of the LEI. Use id (LEI) from the same record. Omit if ambiguous.
+      active:
+        path: data
+        how: Match the official name and jurisdiction. Read fields in attributes.entity, using entity.status
+          for activity, not the renewal date of the LEI. Use status from the same record. Omit if ambiguous.
+      jurisdiction:
+        path: data
+        how: Match the official name and jurisdiction. Read fields in attributes.entity, using entity.status
+          for activity, not the renewal date of the LEI. Use jurisdiction from the same record. Omit if
+          ambiguous.
+      registered_address:
+        path: data
+        how: Match the official name and jurisdiction. Read fields in attributes.entity, using entity.status
+          for activity, not the renewal date of the LEI. Use legalAddress from the same record. Omit if
+          ambiguous.
+      incorporated:
+        path: data
+        how: Match the official name and jurisdiction. Read fields in attributes.entity, using entity.status
+          for activity, not the renewal date of the LEI. Use creationDate from the same record. Omit if
+          ambiguous.
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /hal-reports
+    input:
+      q:
+        from: question
+        how: Extract only the requested lookup value. Search HAL for research deposits. Prefer original
+          deposit URI and publication year. Use the format <value> as in robotics.
+      fl:
+        from: const
+        value: title_s,uri_s,producedDateY_i
+      rows:
+        from: const
+        value: '4'
+      wt:
+        from: const
+        value: json
+    output:
+      answer:
+        path: response.docs
+        how: Search HAL for research deposits. Prefer original deposit URI and publication year. Match
+          the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use title_s.0 and uri_s from the same
+          record. State when no record matches.
+      brief:
+        path: response.docs
+        how: Summarize the matching title_s.0 in one sentence of up to 80 characters.
+      sources:
+        path: response.docs
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is uri_s. Search HAL for research deposits. Prefer original deposit URI and publication year.
+  NEWS_SEARCH_GENERAL:
+    endpoint: /hn-stories
+    input:
+      query:
+        from: query
+        how: Extract only the requested lookup value. Search recent technology submissions; distinguish
+          a discussion from the original article. Use the format <value> as in compiler.
+      tags:
+        from: const
+        value: story
+      hitsPerPage:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: hits
+        how: Search recent technology submissions; distinguish a discussion from the original article.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first
+          hit. Include the relevant value, units and date where present. Use title and url from the same
+          record. State when no record matches.
+      brief:
+        path: hits
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: hits
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is url. Search recent technology submissions; distinguish a discussion from the original article.

@@ -1,7 +1,7 @@
 [
   {
     "file": "group-01.yaml",
-    "sha256": "df08140421b7f792a6b21ac6baddb3ada4b5397a9f20d3c578a191ecb3d95271",
+    "sha256": "cd8afc5b2eb8806683b4502a529dd60d987caca0eb6601cdc4d94357c024e103",
     "paths": [
       "/arch-packages",
       "/aviation-observations",
@@ -16,7 +16,7 @@
   },
   {
     "file": "group-02.yaml",
-    "sha256": "020498ced1bc2d953548b79e0bbe892e78b0a87dcf12b91779c8a9bb3bac49aa",
+    "sha256": "544d94dea6871d95ac773fd7e73826b13ed6f9fca5ff085d71ef494587745e9f",
     "paths": [
       "/bus-stops",
       "/canada-datasets",
@@ -31,7 +31,7 @@
   },
   {
     "file": "group-03.yaml",
-    "sha256": "320d7f65dda828c27452d1f7abd3c0c3cf66001e53a60823219bcad58a32e529",
+    "sha256": "e19fb597b874c05306a3833641448d1b12c55b26a1f34bfc4b9ccdc42c2c2523",
     "paths": [
       "/dart-pub",
       "/data-queensland",
@@ -46,7 +46,7 @@
   },
   {
     "file": "group-04.yaml",
-    "sha256": "5482754f8cd9b46c6bb68708106a0f17a34f1bd2cb5d7393dfc1876b00d3f31e",
+    "sha256": "997ae8407f176d9c1c2a8305af8e45d925f5cecf1e1fc5d01839e6bdcdf3d42a",
     "paths": [
       "/encyclopedia",
       "/engineering-posts",
@@ -61,7 +61,7 @@
   },
   {
     "file": "group-05.yaml",
-    "sha256": "80d7c7a89ba930409a209083c25e73b0629f3cbda6b2067c7cac380fce62ddd2",
+    "sha256": "21b9ed80a82f967790e6b7c88110022fe57f374810b03bb955057a42baadc3e8",
     "paths": [
       "/flatpak-apps",
       "/fr-register",
@@ -76,7 +76,7 @@
   },
   {
     "file": "group-06.yaml",
-    "sha256": "0ab708ed435a0a20c27727e787357cb7b138ac6bf8a987045f2834bdff56a12b",
+    "sha256": "08e7f8e0e29c3e36bf3bfe464c4e836fb30d8f1b857d362f8eb7477f5140f442",
     "paths": [
       "/github-projects",
       "/gitlab-projects",
@@ -91,7 +91,7 @@
   },
   {
     "file": "group-07.yaml",
-    "sha256": "fdc9af149f4679f102caf1571521e69947e0a1893b2a785bdcb579b0089fd269",
+    "sha256": "3e2058fbe631fbf57b53b498afc53331ca78a60442ce23942c94b23ee6c8b5ab",
     "paths": [
       "/imf-economy",
       "/indicator-definitions",
@@ -106,7 +106,7 @@
   },
   {
     "file": "group-08.yaml",
-    "sha256": "3747419993f4689ba61c2fe705440d7c2d0e277c0606db2827961a3f2cbac03c",
+    "sha256": "7aa9cfe552a5c0e2a41cf48852f88c59cadffbd23516186863edb5e2b2c68019",
     "paths": [
       "/london-stops",
       "/marine-observations",
@@ -121,7 +121,7 @@
   },
   {
     "file": "group-09.yaml",
-    "sha256": "1dd48fd0acb452d4c3bbc7c34efdb10d69cb58b6cbcf79fd1a298b03907d7885",
+    "sha256": "83218875b0329187fe7a029326842945b12013b3cdf4e20e4cc4c2491d02cf15",
     "paths": [
       "/nasa-reports",
       "/norway-places",
@@ -136,7 +136,7 @@
   },
   {
     "file": "group-10.yaml",
-    "sha256": "fa1dc968fef7af266e33ab3f504ca538f0c3a775e1563db847d302419da6b6bf",
+    "sha256": "970cbbbb7961d30bab2624d5013d9e9d70caa08df12dace425e5d3bfe3642589",
     "paths": [
       "/ocean-datasets",
       "/open-food",
@@ -151,7 +151,7 @@
   },
   {
     "file": "group-11.yaml",
-    "sha256": "409bf2baa1ff61c1f8c3f7a22af4d76b85cb459760cf6f7f53aa7ed7b429007b",
+    "sha256": "dbad65ae3c4cf76ff49054331e3b88e8381f36f3cdbc53cb0b7d7a8ca60b9568",
     "paths": [
       "/preprints-osf",
       "/public-holidays",
@@ -166,7 +166,7 @@
   },
   {
     "file": "group-12.yaml",
-    "sha256": "f0b1386268f5da92e502fe0e14c39d4dcd552dd96484f3957649051580b4a606",
+    "sha256": "0774df71c02576209ab4a9cd7b3f368fd39bc46858378077ba1891086e191772",
     "paths": [
       "/rust-crates",
       "/scotland-catalog",
@@ -181,7 +181,7 @@
   },
   {
     "file": "group-13.yaml",
-    "sha256": "918c3dbd197084ef9b51ef4f4dceb70db95d7fc673ca5f2ebe5c0cb57dee7d38",
+    "sha256": "941cdefa5b08f121170c374bf3466d9ccab3fc913c66cfabb33969e2c5c2462d",
     "paths": [
       "/uk-datasets",
       "/uk-postcodes",
@@ -196,7 +196,7 @@
   },
   {
     "file": "group-14.yaml",
-    "sha256": "3af4a408f5c9f68eb496725dcec6b65c669bf050eba8c3741b99a8a428d551ed",
+    "sha256": "6246dbc68df496b72c62b85c8bf599253b7b70861e3deb4f2a23deef23dcf15c",
     "paths": [
       "/wikidata-terms",
       "/hface-models",

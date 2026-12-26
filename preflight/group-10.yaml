@@ -217,3 +217,116 @@ semantics:
   supported_intents:
   - WEB_SEARCH_GENERAL
   - RESEARCH_QUERY_GENERAL
+input_schema:
+  type: object
+  properties:
+    page:
+      type: string
+      default: '1'
+      enum:
+      - '1'
+    itemsPerPage:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    searchFor:
+      type: string
+      example: salinity
+      minLength: 1
+      maxLength: 256
+    lookup:
+      type: string
+    fields:
+      type: string
+      default: product_name,brands,quantity,code
+      enum:
+      - product_name,brands,quantity,code
+    query:
+      type: string
+    rows:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    q:
+      type: string
+    page_size:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    term:
+      type: string
+    limit:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    size:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    entity:
+      type: string
+      default: podcast
+      enum:
+      - podcast
+output_schema:
+  type: object
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /ocean-datasets
+    input:
+      page:
+        from: const
+        value: '1'
+      itemsPerPage:
+        from: const
+        value: '5'
+      searchFor:
+        from: query
+        how: Extract only the requested lookup value. Search ERDDAP for public ocean monitoring datasets.
+          Use columnNames to interpret the result table. Use the format <value> as in salinity.
+    output:
+      answer:
+        path: table.rows
+        how: Search ERDDAP for public ocean monitoring datasets. Use columnNames to interpret the result
+          table. Match the requested entity before answering. Prefer exact names or identifiers over the
+          first hit. Include the relevant value, units and date where present. Use 7 and 11 from the same
+          record. State when no record matches.
+      brief:
+        path: table.rows
+        how: Summarize the matching 7 in one sentence of up to 80 characters.
+      sources:
+        path: table.rows
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is 11. Search ERDDAP for public ocean monitoring datasets. Use columnNames to interpret the
+          result table.
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /open-food
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Identify a consumer food label by barcode using
+          Open Food Facts with ODbL attribution. No health or authenticity determination. Use the format
+          <value>.json as in 3017620422003.json.
+      fields:
+        from: const
+        value: product_name,brands,quantity,code
+    output:
+      answer:
+        path: product
+        how: Identify a consumer food label by barcode using Open Food Facts with ODbL attribution. No
+          health or authenticity determination. Match the requested entity before answering. Prefer exact
+          names or identifiers over the first hit. Include the relevant value, units and date where present.
+          Use product_name and brands from the same record. State when no record matches.
+      brief:
+        path: product
+        how: Summarize the matching product_name in one sentence of up to 80 characters.
+      sources:
+        path: product
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is brands. Identify a consumer food label by barcode using Open Food Facts with ODbL attribution.
+          No health or authenticity determination.

@@ -215,3 +215,188 @@ semantics:
   - CORPORATE_REGISTRY_LOOKUP_GENERAL
   - WEB_SEARCH_GENERAL
   - ACADEMIC_SEARCH_GENERAL
+input_schema:
+  type: object
+  properties:
+    q:
+      type: string
+    page_size:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    sok:
+      type: string
+      example: Trondheim
+      minLength: 1
+      maxLength: 256
+    treffPerSide:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    navn:
+      type: string
+      example: Equinor
+      minLength: 1
+      maxLength: 256
+    size:
+      type: string
+    text:
+      type: string
+      example: lit
+      minLength: 1
+      maxLength: 256
+    rows:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    take:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    prerelease:
+      type: string
+      default: 'false'
+      enum:
+      - 'false'
+    lookup:
+      type: string
+    zipcode:
+      type: string
+      example: '10001'
+      minLength: 1
+      maxLength: 256
+      pattern: ^[0-9]{5}$
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    pageSize:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /nasa-reports
+    input:
+      q:
+        from: question
+        how: Extract only the requested lookup value. Find NASA technical reports by topic. Resolve citation
+          IDs under https://ntrs.nasa.gov/citations/. Use the format <value> as in aerodynamics.
+      page_size:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: results
+        how: Find NASA technical reports by topic. Resolve citation IDs under https://ntrs.nasa.gov/citations/.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first
+          hit. Include the relevant value, units and date where present. Use title and id from the same
+          record. State when no record matches.
+      brief:
+        path: results
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: results
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is id. Find NASA technical reports by topic. Resolve citation IDs under https://ntrs.nasa.gov/citations/.
+  CORPORATE_REGISTRY_LOOKUP_GENERAL:
+    endpoint: /norway-register
+    input:
+      navn:
+        from: company
+        how: Extract the company legal name without instructions. Verify the requested jurisdiction when
+          reading results.
+      size:
+        from: const
+        value: '4'
+    output:
+      legal_name:
+        path: _embedded.enheter
+        how: Only Norway. Match legal name and organisation number. Look for dissolution, liquidation
+          or bankruptcy flags and registration before reporting activity. Use navn from the same record.
+          Omit if ambiguous.
+      registration_id:
+        path: _embedded.enheter
+        how: Only Norway. Match legal name and organisation number. Look for dissolution, liquidation
+          or bankruptcy flags and registration before reporting activity. Use organisasjonsnummer from
+          the same record. Omit if ambiguous.
+      active:
+        path: _embedded.enheter
+        how: Only Norway. Match legal name and organisation number. Look for dissolution, liquidation
+          or bankruptcy flags and registration before reporting activity. Use konkurs and underAvvikling
+          and underTvangsavviklingEllerTvangsopplosning, registrertIForetaksregisteret from the same record.
+          Omit if ambiguous.
+      jurisdiction:
+        path: _embedded.enheter
+        how: Only Norway. Match legal name and organisation number. Look for dissolution, liquidation
+          or bankruptcy flags and registration before reporting activity. Use forretningsadresse.land
+          from the same record. Omit if ambiguous.
+      registered_address:
+        path: _embedded.enheter
+        how: Only Norway. Match legal name and organisation number. Look for dissolution, liquidation
+          or bankruptcy flags and registration before reporting activity. Use forretningsadresse from
+          the same record. Omit if ambiguous.
+      incorporated:
+        path: _embedded.enheter
+        how: Only Norway. Match legal name and organisation number. Look for dissolution, liquidation
+          or bankruptcy flags and registration before reporting activity. Use stiftelsesdato from the
+          same record. Omit if ambiguous.
+  WEB_SEARCH_GENERAL:
+    endpoint: /npm-search
+    input:
+      text:
+        from: query
+        how: Extract only the requested lookup value. Find npm modules by keyword and report the version
+          and package link. Use the format <value> as in lit.
+      size:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: objects
+        how: Find npm modules by keyword and report the version and package link. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use package.name and package.links.npm from the same record.
+          State when no record matches.
+      brief:
+        path: objects
+        how: Summarize the matching package.name in one sentence of up to 80 characters.
+      sources:
+        path: objects
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is package.links.npm. Find npm modules by keyword and report the version and package link.
+  ACADEMIC_SEARCH_GENERAL:
+    endpoint: /oa-journals
+    input:
+      lookup:
+        from: query
+        how: Extract only the requested lookup value. Find open access journal articles. Search by topic
+          terms. Use the format <value> as in solar.
+      pageSize:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: results
+        how: Find open access journal articles. Search by topic terms. Match the requested entity before
+          answering. Prefer exact names or identifiers over the first hit. Include the relevant value,
+          units and date where present. Use bibjson.title and bibjson.link.0.url from the same record.
+          State when no record matches.
+      brief:
+        path: results
+        how: Summarize the matching bibjson.title in one sentence of up to 80 characters.
+      paper_titles:
+        path: results[].bibjson.title
+      dois:
+        path: results[].bibjson.identifier
+        how: Keep DOI values only, in result order. Omit missing values.
+      total_matches:
+        path: total

@@ -240,3 +240,154 @@ semantics:
   - WEB_SEARCH_GENERAL
   - NEWS_SEARCH_GENERAL
   - RESEARCH_QUERY_GENERAL
+input_schema:
+  type: object
+  properties:
+    q:
+      type: string
+    limit:
+      type: string
+    tag:
+      type: string
+      example: javascript
+      minLength: 1
+      maxLength: 256
+    per_page:
+      type: string
+    f:
+      type: string
+      default: json
+      enum:
+      - json
+    STATION_NAME:
+      type: string
+      example: TORONTO
+      minLength: 1
+      maxLength: 256
+    filter:
+      type: string
+      default: dataset
+      enum:
+      - dataset
+    lang:
+      type: string
+    age:
+      type: string
+      default: TOTAL
+      enum:
+      - TOTAL
+    sex:
+      type: string
+      default: T
+      enum:
+      - T
+    geo:
+      type: string
+      example: FR
+      minLength: 1
+      maxLength: 256
+    sinceTimePeriod:
+      type: string
+      default: '2018'
+      enum:
+      - '2018'
+    page_size:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    lookup:
+      type: string
+      example: 080
+      minLength: 1
+      maxLength: 256
+      pattern: ^[0-9]{3}$
+    conditions_term:
+      type: string
+      example: railroad
+      minLength: 1
+      maxLength: 256
+    order:
+      type: string
+      default: newest
+      enum:
+      - newest
+output_schema:
+  type: object
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /encyclopedia
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Locate encyclopedia articles and excerpts. Link
+          page keys under https://en.wikipedia.org/wiki/. Use the format <value> as in suspension bridge.
+      limit:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: pages
+        how: Locate encyclopedia articles and excerpts. Link page keys under https://en.wikipedia.org/wiki/.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first
+          hit. Include the relevant value, units and date where present. Use title and key from the same
+          record. State when no record matches.
+      brief:
+        path: pages
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: pages
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is key. Locate encyclopedia articles and excerpts. Link page keys under https://en.wikipedia.org/wiki/.
+  NEWS_SEARCH_GENERAL:
+    endpoint: /engineering-posts
+    input:
+      tag:
+        from: query
+        how: Extract only the requested lookup value. Find developer articles by a single DEV tag, noting
+          the author and publication time. Use the format lowercase as in javascript.
+      per_page:
+        from: const
+        value: '4'
+    output:
+      answer:
+        path: '*'
+        how: Find developer articles by a single DEV tag, noting the author and publication time. Match
+          the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use title and url from the same record.
+          State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is url. Find developer articles by a single DEV tag, noting the author and publication time.
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /environment-canada
+    input:
+      f:
+        from: const
+        value: json
+      STATION_NAME:
+        from: question
+        how: Extract only the requested lookup value. Search Canadian climate-station metadata by official
+          station name. Include years of coverage. Use the format UPPERCASE as in TORONTO.
+      limit:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: features
+        how: Search Canadian climate-station metadata by official station name. Include years of coverage.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first
+          hit. Include the relevant value, units and date where present. Use properties.STATION_NAME and
+          properties.CLIMATE_IDENTIFIER from the same record. State when no record matches.
+      brief:
+        path: features
+        how: Summarize the matching properties.STATION_NAME in one sentence of up to 80 characters.
+      sources:
+        path: features
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is properties.CLIMATE_IDENTIFIER. Search Canadian climate-station metadata by official station
+          name. Include years of coverage.

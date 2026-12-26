@@ -233,3 +233,160 @@ semantics:
   - RESEARCH_QUERY_GENERAL
   - WEB_SEARCH_GENERAL
   - ACADEMIC_SEARCH_GENERAL
+input_schema:
+  type: object
+  properties:
+    lookup:
+      type: string
+    maxResults:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    q:
+      type: string
+    locale:
+      type: string
+    size:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    query:
+      type: string
+    format:
+      type: string
+      default: json
+      enum:
+      - json
+    pageSize:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    resultType:
+      type: string
+      default: lite
+      enum:
+      - lite
+    sstr:
+      type: string
+      example: Ceres
+      minLength: 1
+      maxLength: 256
+    limit:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    search:
+      type: string
+      example: dotnet
+      minLength: 1
+      maxLength: 256
+    top:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    fmt:
+      type: string
+      default: json
+      enum:
+      - json
+    media_type:
+      type: string
+      default: image
+      enum:
+      - image
+    page_size:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+output_schema:
+  type: object
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /london-stops
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Identify London transport stops and modes by stop
+          name. Use the format <value> as in Waterloo.
+      maxResults:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: matches
+        how: Identify London transport stops and modes by stop name. Match the requested entity before
+          answering. Prefer exact names or identifiers over the first hit. Include the relevant value,
+          units and date where present. Use name and id from the same record. State when no record matches.
+      brief:
+        path: matches
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: matches
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is id. Identify London transport stops and modes by stop name.
+  WEB_SEARCH_GENERAL:
+    endpoint: /mdn-web
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Find web platform documentation and resolve paths
+          against https://developer.mozilla.org. Use the format <value> as in canvas.
+      locale:
+        from: const
+        value: en-US
+      size:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: documents
+        how: Find web platform documentation and resolve paths against https://developer.mozilla.org.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first
+          hit. Include the relevant value, units and date where present. Use title and mdn_url from the
+          same record. State when no record matches.
+      brief:
+        path: documents
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: documents
+        how: List the exact source links or identifying record names for the cited hits. Reference field
+          is mdn_url. Find web platform documentation and resolve paths against https://developer.mozilla.org.
+  ACADEMIC_SEARCH_GENERAL:
+    endpoint: /med-index
+    input:
+      query:
+        from: query
+        how: Extract only the requested lookup value. Search indexed literature on healthcare engineering
+          and imaging. Use the format <value> as in digital twin.
+      format:
+        from: const
+        value: json
+      pageSize:
+        from: const
+        value: '5'
+      resultType:
+        from: const
+        value: lite
+    output:
+      answer:
+        path: resultList.result
+        how: Search indexed literature on healthcare engineering and imaging. Match the requested entity
+          before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use title and doi from the same record. State when no record
+          matches.
+      brief:
+        path: resultList.result
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      paper_titles:
+        path: resultList.result[].title
+      dois:
+        path: resultList.result[].doi
+        how: Keep DOI values only, in result order. Omit missing values.
+      total_matches:
+        path: hitCount
