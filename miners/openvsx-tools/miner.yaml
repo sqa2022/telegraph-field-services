@@ -1,0 +1,82 @@
+version: '1'
+kind: miner
+slug: openvsx-tools
+name: Open VSX editor extensions
+protocol: generic
+description: Find editor extensions and publisher identifiers on Open VSX.
+base_url: https://open-vsx.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - query
+  - size
+  properties:
+    query:
+      type: string
+      example: latex
+      minLength: 1
+      maxLength: 256
+    size:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - extensions
+  properties:
+    extensions:
+      type: array
+endpoints:
+- path: /openvsx-tools
+  external_path: /api/-/search
+  method: GET
+  description: Find editor extensions and publisher identifiers on Open VSX.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Find editor extensions and publisher identifiers
+          on Open VSX. Use the format <value> as in latex.
+        intents:
+        - '*'
+      - name: size
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /openvsx-tools
+    input:
+      query:
+        from: query
+        how: Extract only the requested lookup value. Find editor extensions and publisher identifiers on Open
+          VSX. Use the format <value> as in latex.
+      size:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: extensions
+        how: Find editor extensions and publisher identifiers on Open VSX. Match the requested entity before
+          answering. Prefer exact names or identifiers over the first hit. Include the relevant value, units
+          and date where present. Use name and url from the same record. State when no record matches.
+      brief:
+        path: extensions
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: extensions
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          url. Find editor extensions and publisher identifiers on Open VSX.

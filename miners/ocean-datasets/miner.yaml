@@ -1,0 +1,98 @@
+version: '1'
+kind: miner
+slug: ocean-datasets
+name: NOAA marine data index
+protocol: generic
+description: Search ERDDAP for public ocean monitoring datasets. Use columnNames to interpret the result table.
+base_url: https://coastwatch.pfeg.noaa.gov
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - page
+  - itemsPerPage
+  - searchFor
+  properties:
+    page:
+      type: string
+      default: '1'
+      enum:
+      - '1'
+    itemsPerPage:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    searchFor:
+      type: string
+      example: salinity
+      minLength: 1
+      maxLength: 256
+output_schema:
+  type: object
+  required:
+  - table
+  properties:
+    table:
+      type: object
+endpoints:
+- path: /ocean-datasets
+  external_path: /erddap/search/index.json
+  method: GET
+  description: Search ERDDAP for public ocean monitoring datasets. Use columnNames to interpret the result
+    table.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: page
+        type: string
+        description: Fixed upstream value 1.
+        intents:
+        - '*'
+      - name: itemsPerPage
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: searchFor
+        type: string
+        description: Extract only the requested lookup value. Search ERDDAP for public ocean monitoring datasets.
+          Use columnNames to interpret the result table. Use the format <value> as in salinity.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /ocean-datasets
+    input:
+      page:
+        from: const
+        value: '1'
+      itemsPerPage:
+        from: const
+        value: '5'
+      searchFor:
+        from: query
+        how: Extract only the requested lookup value. Search ERDDAP for public ocean monitoring datasets. Use
+          columnNames to interpret the result table. Use the format <value> as in salinity.
+    output:
+      answer:
+        path: table.rows
+        how: Search ERDDAP for public ocean monitoring datasets. Use columnNames to interpret the result table.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use 7 and 11 from the same record. State
+          when no record matches.
+      brief:
+        path: table.rows
+        how: Summarize the matching 7 in one sentence of up to 80 characters.
+      sources:
+        path: table.rows
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          11. Search ERDDAP for public ocean monitoring datasets. Use columnNames to interpret the result table.

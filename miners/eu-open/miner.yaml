@@ -1,0 +1,97 @@
+version: '1'
+kind: miner
+slug: eu-open
+name: European Union datasets
+protocol: generic
+description: Find datasets in the European data portal. Resolve identifiers at https://data.europa.eu/data/datasets/.
+base_url: https://data.europa.eu
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - filter
+  - limit
+  properties:
+    q:
+      type: string
+      example: tourism
+      minLength: 1
+      maxLength: 256
+    filter:
+      type: string
+      default: dataset
+      enum:
+      - dataset
+    limit:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+output_schema:
+  type: object
+  required:
+  - result
+  properties:
+    result:
+      type: object
+endpoints:
+- path: /eu-open
+  external_path: /api/hub/search/search
+  method: GET
+  description: Find datasets in the European data portal. Resolve identifiers at https://data.europa.eu/data/datasets/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find datasets in the European data portal. Resolve
+          identifiers at https://data.europa.eu/data/datasets/. Use the format <value> as in tourism.
+        intents:
+        - '*'
+      - name: filter
+        type: string
+        description: Fixed upstream value dataset.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /eu-open
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Find datasets in the European data portal. Resolve identifiers
+          at https://data.europa.eu/data/datasets/. Use the format <value> as in tourism.
+      filter:
+        from: const
+        value: dataset
+      limit:
+        from: const
+        value: '4'
+    output:
+      answer:
+        path: result.results
+        how: Find datasets in the European data portal. Resolve identifiers at https://data.europa.eu/data/datasets/.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use title.en and id from the same record.
+          State when no record matches.
+      brief:
+        path: result.results
+        how: Summarize the matching title.en in one sentence of up to 80 characters.
+      sources:
+        path: result.results
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Find datasets in the European data portal. Resolve identifiers at https://data.europa.eu/data/datasets/.

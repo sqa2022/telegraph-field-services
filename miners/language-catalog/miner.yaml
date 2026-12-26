@@ -1,0 +1,83 @@
+version: '1'
+kind: miner
+slug: language-catalog
+name: Library of Congress subjects
+protocol: generic
+description: Find matching Library of Congress subject headings with their authoritative URIs.
+base_url: https://id.loc.gov
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - count
+  properties:
+    q:
+      type: string
+      example: Cartography
+      minLength: 1
+      maxLength: 256
+    count:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - hits
+  properties:
+    hits:
+      type: array
+endpoints:
+- path: /language-catalog
+  external_path: /authorities/subjects/suggest2/
+  method: GET
+  description: Find matching Library of Congress subject headings with their authoritative URIs.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find matching Library of Congress subject headings
+          with their authoritative URIs. Use the format <value> as in Cartography.
+        intents:
+        - '*'
+      - name: count
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /language-catalog
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Find matching Library of Congress subject headings with
+          their authoritative URIs. Use the format <value> as in Cartography.
+      count:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: hits
+        how: Find matching Library of Congress subject headings with their authoritative URIs. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use aLabel and uri from the same record. State when no record
+          matches.
+      brief:
+        path: hits
+        how: Summarize the matching aLabel in one sentence of up to 80 characters.
+      sources:
+        path: hits
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          uri. Find matching Library of Congress subject headings with their authoritative URIs.

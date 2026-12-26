@@ -1,0 +1,101 @@
+version: '1'
+kind: miner
+slug: norway-register
+name: Norwegian register of enterprises
+protocol: generic
+description: Search the Norwegian register by company name and verify organisation number, status and address.
+  Reject club and subsidiary matches when the parent is requested.
+base_url: https://data.brreg.no
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - navn
+  - size
+  properties:
+    navn:
+      type: string
+      example: Equinor
+      minLength: 1
+      maxLength: 256
+    size:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+output_schema:
+  type: object
+  required:
+  - _embedded
+  properties:
+    _embedded:
+      type: object
+endpoints:
+- path: /norway-register
+  external_path: /enhetsregisteret/api/enheter
+  method: GET
+  description: Search the Norwegian register by company name and verify organisation number, status and address.
+    Reject club and subsidiary matches when the parent is requested.
+  intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+  params:
+    query:
+      required:
+      - name: navn
+        type: string
+        description: Extract the company legal name without instructions. Verify the requested jurisdiction
+          when reading results.
+        intents:
+        - '*'
+      - name: size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+intent_mapping:
+  CORPORATE_REGISTRY_LOOKUP_GENERAL:
+    endpoint: /norway-register
+    input:
+      navn:
+        from: company
+        how: Extract the company legal name without instructions. Verify the requested jurisdiction when reading
+          results.
+      size:
+        from: const
+        value: '4'
+    output:
+      legal_name:
+        path: _embedded.enheter
+        how: Only Norway. Match legal name and organisation number. Look for dissolution, liquidation or bankruptcy
+          flags and registration before reporting activity. Use navn from the same record. Omit if ambiguous.
+      registration_id:
+        path: _embedded.enheter
+        how: Only Norway. Match legal name and organisation number. Look for dissolution, liquidation or bankruptcy
+          flags and registration before reporting activity. Use organisasjonsnummer from the same record. Omit
+          if ambiguous.
+      active:
+        path: _embedded.enheter
+        how: Only Norway. Match legal name and organisation number. Look for dissolution, liquidation or bankruptcy
+          flags and registration before reporting activity. Use konkurs and underAvvikling and underTvangsavviklingEllerTvangsopplosning,
+          registrertIForetaksregisteret from the same record. Omit if ambiguous.
+      jurisdiction:
+        path: _embedded.enheter
+        how: Only Norway. Match legal name and organisation number. Look for dissolution, liquidation or bankruptcy
+          flags and registration before reporting activity. Use forretningsadresse.land from the same record.
+          Omit if ambiguous.
+      registered_address:
+        path: _embedded.enheter
+        how: Only Norway. Match legal name and organisation number. Look for dissolution, liquidation or bankruptcy
+          flags and registration before reporting activity. Use forretningsadresse from the same record. Omit
+          if ambiguous.
+      incorporated:
+        path: _embedded.enheter
+        how: Only Norway. Match legal name and organisation number. Look for dissolution, liquidation or bankruptcy
+          flags and registration before reporting activity. Use stiftelsesdato from the same record. Omit if
+          ambiguous.

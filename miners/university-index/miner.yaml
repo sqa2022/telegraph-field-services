@@ -1,0 +1,74 @@
+version: '1'
+kind: miner
+slug: university-index
+name: Research organisation registry
+protocol: generic
+description: Resolve institutional names, alternative names and locations into ROR organisation IDs. Prefer
+  the ror_display name and preserve acronyms as aliases.
+base_url: https://api.ror.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    query:
+      type: string
+      example: ETH Zurich
+      minLength: 1
+      maxLength: 256
+output_schema:
+  type: object
+  required:
+  - items
+  properties:
+    items:
+      type: array
+endpoints:
+- path: /university-index
+  external_path: /v2/organizations
+  method: GET
+  description: Resolve institutional names, alternative names and locations into ROR organisation IDs. Prefer
+    the ror_display name and preserve acronyms as aliases.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Resolve institutional names, alternative names
+          and locations into ROR organisation IDs. Prefer the ror_display name and preserve acronyms as aliases.
+          Use the format <value> as in ETH Zurich.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /university-index
+    input:
+      query:
+        from: question
+        how: Extract only the requested lookup value. Resolve institutional names, alternative names and locations
+          into ROR organisation IDs. Prefer the ror_display name and preserve acronyms as aliases. Use the
+          format <value> as in ETH Zurich.
+    output:
+      answer:
+        path: items
+        how: Resolve institutional names, alternative names and locations into ROR organisation IDs. Prefer
+          the ror_display name and preserve acronyms as aliases. Match the requested entity before answering.
+          Prefer exact names or identifiers over the first hit. Include the relevant value, units and date
+          where present. Use names.0.value and id from the same record. State when no record matches.
+      brief:
+        path: items
+        how: Summarize the matching names.0.value in one sentence of up to 80 characters.
+      sources:
+        path: items
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Resolve institutional names, alternative names and locations into ROR organisation IDs. Prefer
+          the ror_display name and preserve acronyms as aliases.

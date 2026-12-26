@@ -1,0 +1,65 @@
+version: '1'
+kind: miner
+slug: coinlore-ticker
+name: CoinLore asset table
+protocol: generic
+description: Find the asset with an explicit CoinLore numeric ticker ID. Return name, USD market cap and reported
+  volume.
+base_url: https://api.coinlore.net
+rate_limit_per_sec: 1
+cache_ttl_sec: 15
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - id
+  properties:
+    id:
+      type: string
+      example: '90'
+      minLength: 1
+      maxLength: 256
+      pattern: ^[0-9]+$
+output_schema:
+  type: array
+  items: {}
+  description: Find the asset with an explicit CoinLore numeric ticker ID. Return name, USD market cap and
+    reported volume.
+endpoints:
+- path: /coinlore-ticker
+  external_path: /api/ticker/
+  method: GET
+  description: Find the asset with an explicit CoinLore numeric ticker ID. Return name, USD market cap and
+    reported volume.
+  intents:
+  - FINANCIAL_DATA_GENERAL
+  params:
+    query:
+      required:
+      - name: id
+        type: string
+        description: Extract only the requested lookup value. Find the asset with an explicit CoinLore numeric
+          ticker ID. Return name, USD market cap and reported volume. Use the format <value> as in 90.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - FINANCIAL_DATA_GENERAL
+intent_mapping:
+  FINANCIAL_DATA_GENERAL:
+    endpoint: /coinlore-ticker
+    input:
+      id:
+        from: asset
+        how: Extract only the requested lookup value. Find the asset with an explicit CoinLore numeric ticker
+          ID. Return name, USD market cap and reported volume. Use the format <value> as in 90.
+    output:
+      asset:
+        path: 0.name
+      market_cap_usd:
+        path: 0.market_cap_usd
+      volume_24h_usd:
+        path: 0.volume24
+      metrics:
+        path: '0'

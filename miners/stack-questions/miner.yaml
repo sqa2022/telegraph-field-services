@@ -1,0 +1,111 @@
+version: '1'
+kind: miner
+slug: stack-questions
+name: Stack Overflow question search
+protocol: generic
+description: Find community programming questions by title with vote-ranked links. Preserve source attribution.
+base_url: https://api.stackexchange.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - site
+  - intitle
+  - pagesize
+  - sort
+  properties:
+    site:
+      type: string
+      default: stackoverflow
+      enum:
+      - stackoverflow
+    intitle:
+      type: string
+      example: pandas
+      minLength: 1
+      maxLength: 256
+    pagesize:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    sort:
+      type: string
+      default: votes
+      enum:
+      - votes
+output_schema:
+  type: object
+  required:
+  - items
+  properties:
+    items:
+      type: array
+endpoints:
+- path: /stack-questions
+  external_path: /2.3/search
+  method: GET
+  description: Find community programming questions by title with vote-ranked links. Preserve source attribution.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: site
+        type: string
+        description: Fixed upstream value stackoverflow.
+        intents:
+        - '*'
+      - name: intitle
+        type: string
+        description: Extract only the requested lookup value. Find community programming questions by title
+          with vote-ranked links. Preserve source attribution. Use the format <value> as in pandas.
+        intents:
+        - '*'
+      - name: pagesize
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: sort
+        type: string
+        description: Fixed upstream value votes.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /stack-questions
+    input:
+      site:
+        from: const
+        value: stackoverflow
+      intitle:
+        from: query
+        how: Extract only the requested lookup value. Find community programming questions by title with vote-ranked
+          links. Preserve source attribution. Use the format <value> as in pandas.
+      pagesize:
+        from: const
+        value: '5'
+      sort:
+        from: const
+        value: votes
+    output:
+      answer:
+        path: items
+        how: Find community programming questions by title with vote-ranked links. Preserve source attribution.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use title and link from the same record.
+          State when no record matches.
+      brief:
+        path: items
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: items
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          link. Find community programming questions by title with vote-ranked links. Preserve source attribution.

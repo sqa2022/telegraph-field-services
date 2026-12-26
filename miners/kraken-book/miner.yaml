@@ -1,0 +1,59 @@
+version: '1'
+kind: miner
+slug: kraken-book
+name: Kraken USD last trade
+protocol: generic
+description: Find the USD pair in Kraken's single-symbol ticker and read its last trade.
+base_url: https://api.kraken.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 15
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - pair
+  properties:
+    pair:
+      type: string
+      example: BTCUSD
+      minLength: 1
+      maxLength: 256
+      pattern: ^[A-Z0-9]{2,12}USD$
+output_schema:
+  type: object
+  required:
+  - result
+  properties:
+    result:
+      type: object
+  description: Find the USD pair in Kraken's single-symbol ticker and read its last trade.
+endpoints:
+- path: /kraken-book
+  external_path: /0/public/Ticker
+  method: GET
+  description: Find the USD pair in Kraken's single-symbol ticker and read its last trade.
+  intents:
+  - CRYPTO_PRICE_USD
+  params:
+    query:
+      required:
+      - name: pair
+        type: string
+        description: Uppercase ticker followed immediately by USD, for example BTCUSD or ETHUSD.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - CRYPTO_PRICE_USD
+intent_mapping:
+  CRYPTO_PRICE_USD:
+    endpoint: /kraken-book
+    input:
+      pair:
+        from: symbol
+        how: Uppercase ticker followed immediately by USD, for example BTCUSD or ETHUSD.
+    output:
+      price_usd:
+        path: result.*.c.0
+        reduce: first

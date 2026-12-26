@@ -1,0 +1,57 @@
+version: '1'
+kind: miner
+slug: canada-fixing
+name: Bank of Canada USD CAD
+protocol: generic
+description: Bank of Canada latest published USD to CAD daily rate, CAD per dollar. Not intraday.
+base_url: https://www.bankofcanada.ca
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - recent
+  properties:
+    recent:
+      type: string
+      default: '1'
+      enum:
+      - '1'
+output_schema:
+  type: object
+  required:
+  - observations
+  properties:
+    observations:
+      type: array
+  description: Bank of Canada latest published USD to CAD daily rate, CAD per dollar. Not intraday.
+endpoints:
+- path: /canada-fixing
+  external_path: /valet/observations/FXUSDCAD/json
+  method: GET
+  description: Bank of Canada latest published USD to CAD daily rate, CAD per dollar. Not intraday.
+  intents:
+  - FX_NOW_CAD
+  params:
+    query:
+      required:
+      - name: recent
+        type: string
+        description: Fixed upstream value 1.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - FX_NOW_CAD
+intent_mapping:
+  FX_NOW_CAD:
+    endpoint: /canada-fixing
+    input:
+      recent:
+        from: const
+        value: '1'
+    output:
+      rate:
+        path: observations.0.FXUSDCAD.v

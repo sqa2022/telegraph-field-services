@@ -1,0 +1,125 @@
+version: '1'
+kind: miner
+slug: eu-statistics
+name: Eurostat statistical table
+protocol: generic
+description: Return annual January population from Eurostat using an EU geographical code. Map time positions
+  through the dimension index.
+base_url: https://ec.europa.eu
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lang
+  - age
+  - sex
+  - geo
+  - sinceTimePeriod
+  properties:
+    lang:
+      type: string
+      default: en
+      enum:
+      - en
+    age:
+      type: string
+      default: TOTAL
+      enum:
+      - TOTAL
+    sex:
+      type: string
+      default: T
+      enum:
+      - T
+    geo:
+      type: string
+      example: FR
+      minLength: 1
+      maxLength: 256
+    sinceTimePeriod:
+      type: string
+      default: '2018'
+      enum:
+      - '2018'
+output_schema:
+  type: object
+endpoints:
+- path: /eu-statistics
+  external_path: /eurostat/api/dissemination/statistics/1.0/data/demo_pjan
+  method: GET
+  description: Return annual January population from Eurostat using an EU geographical code. Map time positions
+    through the dimension index.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: lang
+        type: string
+        description: Fixed upstream value en.
+        intents:
+        - '*'
+      - name: age
+        type: string
+        description: Fixed upstream value TOTAL.
+        intents:
+        - '*'
+      - name: sex
+        type: string
+        description: Fixed upstream value T.
+        intents:
+        - '*'
+      - name: geo
+        type: string
+        description: Extract only the requested lookup value. Return annual January population from Eurostat
+          using an EU geographical code. Map time positions through the dimension index. Use the format UPPERCASE
+          as in FR.
+        intents:
+        - '*'
+      - name: sinceTimePeriod
+        type: string
+        description: Fixed upstream value 2018.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /eu-statistics
+    input:
+      lang:
+        from: const
+        value: en
+      age:
+        from: const
+        value: TOTAL
+      sex:
+        from: const
+        value: T
+      geo:
+        from: question
+        how: Extract only the requested lookup value. Return annual January population from Eurostat using
+          an EU geographical code. Map time positions through the dimension index. Use the format UPPERCASE
+          as in FR.
+      sinceTimePeriod:
+        from: const
+        value: '2018'
+    output:
+      answer:
+        path: '*'
+        how: Return annual January population from Eurostat using an EU geographical code. Map time positions
+          through the dimension index. Match the requested entity before answering. Prefer exact names or identifiers
+          over the first hit. Include the relevant value, units and date where present. Use label and value
+          from the same record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching label in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          value. Return annual January population from Eurostat using an EU geographical code. Map time positions
+          through the dimension index.

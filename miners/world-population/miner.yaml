@@ -1,0 +1,96 @@
+version: '1'
+kind: miner
+slug: world-population
+name: World Bank population series
+protocol: generic
+description: Retrieve recent World Bank annual population counts with years for an ISO3 country code.
+base_url: https://api.worldbank.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  - format
+  - per_page
+  properties:
+    lookup:
+      type: string
+      example: JPN
+      minLength: 1
+      maxLength: 256
+      pattern: ^[A-Z]{3}$
+    format:
+      type: string
+      default: json
+      enum:
+      - json
+    per_page:
+      type: string
+      default: '8'
+      enum:
+      - '8'
+output_schema:
+  type: array
+  items: {}
+endpoints:
+- path: /world-population
+  external_path: /v2/country/{lookup}/indicator/SP.POP.TOTL
+  method: GET
+  description: Retrieve recent World Bank annual population counts with years for an ISO3 country code.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Retrieve recent World Bank annual population
+          counts with years for an ISO3 country code. Use the format UPPERCASE as in JPN.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+      - name: per_page
+        type: string
+        description: Fixed upstream value 8.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /world-population
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Retrieve recent World Bank annual population counts with
+          years for an ISO3 country code. Use the format UPPERCASE as in JPN.
+      format:
+        from: const
+        value: json
+      per_page:
+        from: const
+        value: '8'
+    output:
+      answer:
+        path: '1'
+        how: Retrieve recent World Bank annual population counts with years for an ISO3 country code. Match
+          the requested entity before answering. Prefer exact names or identifiers over the first hit. Include
+          the relevant value, units and date where present. Use value and date from the same record. State
+          when no record matches.
+      brief:
+        path: '1'
+        how: Summarize the matching value in one sentence of up to 80 characters.
+      sources:
+        path: '1'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          date. Retrieve recent World Bank annual population counts with years for an ISO3 country code.

@@ -1,0 +1,64 @@
+version: '1'
+kind: miner
+slug: flatpak-apps
+name: Flathub desktop packages
+protocol: generic
+description: Retrieve application metadata by exact Flathub application ID.
+base_url: https://flathub.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: org.gimp.GIMP
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+output_schema:
+  type: object
+endpoints:
+- path: /flatpak-apps
+  external_path: /api/v2/appstream/{lookup}
+  method: GET
+  description: Retrieve application metadata by exact Flathub application ID.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Retrieve application metadata by exact Flathub
+          application ID. Use the format <value> as in org.gimp.GIMP.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /flatpak-apps
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Retrieve application metadata by exact Flathub application
+          ID. Use the format <value> as in org.gimp.GIMP.
+    output:
+      answer:
+        path: '*'
+        how: Retrieve application metadata by exact Flathub application ID. Match the requested entity before
+          answering. Prefer exact names or identifiers over the first hit. Include the relevant value, units
+          and date where present. Use name and urls.homepage from the same record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          urls.homepage. Retrieve application metadata by exact Flathub application ID.

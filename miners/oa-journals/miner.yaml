@@ -1,0 +1,89 @@
+version: '1'
+kind: miner
+slug: oa-journals
+name: DOAJ open journal articles
+protocol: generic
+description: Find open access journal articles. Search by topic terms.
+base_url: https://doaj.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  - pageSize
+  properties:
+    lookup:
+      type: string
+      example: solar
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+    pageSize:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - results
+  properties:
+    results:
+      type: array
+endpoints:
+- path: /oa-journals
+  external_path: /api/search/articles/{lookup}
+  method: GET
+  description: Find open access journal articles. Search by topic terms.
+  intents:
+  - ACADEMIC_SEARCH_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Find open access journal articles. Search by
+          topic terms. Use the format <value> as in solar.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: pageSize
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - ACADEMIC_SEARCH_GENERAL
+intent_mapping:
+  ACADEMIC_SEARCH_GENERAL:
+    endpoint: /oa-journals
+    input:
+      lookup:
+        from: query
+        how: Extract only the requested lookup value. Find open access journal articles. Search by topic terms.
+          Use the format <value> as in solar.
+      pageSize:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: results
+        how: Find open access journal articles. Search by topic terms. Match the requested entity before answering.
+          Prefer exact names or identifiers over the first hit. Include the relevant value, units and date
+          where present. Use bibjson.title and bibjson.link.0.url from the same record. State when no record
+          matches.
+      brief:
+        path: results
+        how: Summarize the matching bibjson.title in one sentence of up to 80 characters.
+      paper_titles:
+        path: results[].bibjson.title
+      dois:
+        path: results[].bibjson.identifier
+        how: Keep DOI values only, in result order. Omit missing values.
+      total_matches:
+        path: total

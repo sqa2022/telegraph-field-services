@@ -1,0 +1,82 @@
+version: '1'
+kind: miner
+slug: js-cdn
+name: cdnjs asset directory
+protocol: generic
+description: Search for browser libraries and identify the current CDN artifact URL.
+base_url: https://api.cdnjs.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - search
+  - limit
+  properties:
+    search:
+      type: string
+      example: d3
+      minLength: 1
+      maxLength: 256
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - results
+  properties:
+    results:
+      type: array
+endpoints:
+- path: /js-cdn
+  external_path: /libraries
+  method: GET
+  description: Search for browser libraries and identify the current CDN artifact URL.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Search for browser libraries and identify the
+          current CDN artifact URL. Use the format <value> as in d3.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /js-cdn
+    input:
+      search:
+        from: query
+        how: Extract only the requested lookup value. Search for browser libraries and identify the current
+          CDN artifact URL. Use the format <value> as in d3.
+      limit:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: results
+        how: Search for browser libraries and identify the current CDN artifact URL. Match the requested entity
+          before answering. Prefer exact names or identifiers over the first hit. Include the relevant value,
+          units and date where present. Use name and latest from the same record. State when no record matches.
+      brief:
+        path: results
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: results
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          latest. Search for browser libraries and identify the current CDN artifact URL.

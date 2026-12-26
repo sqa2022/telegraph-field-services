@@ -1,0 +1,71 @@
+version: '1'
+kind: miner
+slug: debian-versions
+name: Debian source release history
+protocol: generic
+description: Look up Debian source package versions by exact source name and cite the Debian Sources record.
+base_url: https://sources.debian.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: sed
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+output_schema:
+  type: object
+  required:
+  - versions
+  properties:
+    versions:
+      type: array
+endpoints:
+- path: /debian-versions
+  external_path: /api/src/{lookup}/
+  method: GET
+  description: Look up Debian source package versions by exact source name and cite the Debian Sources record.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Look up Debian source package versions by exact
+          source name and cite the Debian Sources record. Use the format <value> as in sed.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /debian-versions
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Look up Debian source package versions by exact source
+          name and cite the Debian Sources record. Use the format <value> as in sed.
+    output:
+      answer:
+        path: versions
+        how: Look up Debian source package versions by exact source name and cite the Debian Sources record.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use version and suites.0 from the same
+          record. State when no record matches.
+      brief:
+        path: versions
+        how: Summarize the matching version in one sentence of up to 80 characters.
+      sources:
+        path: versions
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          suites.0. Look up Debian source package versions by exact source name and cite the Debian Sources
+          record.

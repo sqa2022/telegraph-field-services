@@ -1,0 +1,102 @@
+version: '1'
+kind: miner
+slug: music-metadata
+name: MusicBrainz composer identities
+protocol: generic
+description: Resolve composer identities using MusicBrainz artist metadata, disambiguation and MBID. Link IDs
+  under https://musicbrainz.org/artist/.
+base_url: https://musicbrainz.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - query
+  - limit
+  - fmt
+  properties:
+    query:
+      type: string
+      example: Vivaldi
+      minLength: 1
+      maxLength: 256
+    limit:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    fmt:
+      type: string
+      default: json
+      enum:
+      - json
+output_schema:
+  type: object
+  required:
+  - artists
+  properties:
+    artists:
+      type: array
+endpoints:
+- path: /music-metadata
+  external_path: /ws/2/artist/
+  method: GET
+  description: Resolve composer identities using MusicBrainz artist metadata, disambiguation and MBID. Link
+    IDs under https://musicbrainz.org/artist/.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Resolve composer identities using MusicBrainz
+          artist metadata, disambiguation and MBID. Link IDs under https://musicbrainz.org/artist/. Use the
+          format <value> as in Vivaldi.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+      - name: fmt
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /music-metadata
+    input:
+      query:
+        from: question
+        how: Extract only the requested lookup value. Resolve composer identities using MusicBrainz artist
+          metadata, disambiguation and MBID. Link IDs under https://musicbrainz.org/artist/. Use the format
+          <value> as in Vivaldi.
+      limit:
+        from: const
+        value: '4'
+      fmt:
+        from: const
+        value: json
+    output:
+      answer:
+        path: artists
+        how: Resolve composer identities using MusicBrainz artist metadata, disambiguation and MBID. Link IDs
+          under https://musicbrainz.org/artist/. Match the requested entity before answering. Prefer exact
+          names or identifiers over the first hit. Include the relevant value, units and date where present.
+          Use name and id from the same record. State when no record matches.
+      brief:
+        path: artists
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: artists
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Resolve composer identities using MusicBrainz artist metadata, disambiguation and MBID. Link
+          IDs under https://musicbrainz.org/artist/.

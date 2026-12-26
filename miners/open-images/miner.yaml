@@ -1,0 +1,83 @@
+version: '1'
+kind: miner
+slug: open-images
+name: Openverse image references
+protocol: generic
+description: Find openly licensed image source pages with license metadata.
+base_url: https://api.openverse.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - page_size
+  properties:
+    q:
+      type: string
+      example: viaduct
+      minLength: 1
+      maxLength: 256
+    page_size:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+output_schema:
+  type: object
+  required:
+  - results
+  properties:
+    results:
+      type: array
+endpoints:
+- path: /open-images
+  external_path: /v1/images/
+  method: GET
+  description: Find openly licensed image source pages with license metadata.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find openly licensed image source pages with
+          license metadata. Use the format <value> as in viaduct.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /open-images
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Find openly licensed image source pages with license
+          metadata. Use the format <value> as in viaduct.
+      page_size:
+        from: const
+        value: '4'
+    output:
+      answer:
+        path: results
+        how: Find openly licensed image source pages with license metadata. Match the requested entity before
+          answering. Prefer exact names or identifiers over the first hit. Include the relevant value, units
+          and date where present. Use title and foreign_landing_url from the same record. State when no record
+          matches.
+      brief:
+        path: results
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: results
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          foreign_landing_url. Find openly licensed image source pages with license metadata.

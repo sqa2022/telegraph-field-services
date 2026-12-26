@@ -1,0 +1,99 @@
+version: '1'
+kind: miner
+slug: ms-learn
+name: Microsoft Learn reference search
+protocol: generic
+description: Find links to Microsoft Learn technical documentation on the requested topic.
+base_url: https://learn.microsoft.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - search
+  - locale
+  - top
+  properties:
+    search:
+      type: string
+      example: dotnet
+      minLength: 1
+      maxLength: 256
+    locale:
+      type: string
+      default: en-us
+      enum:
+      - en-us
+    top:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - results
+  properties:
+    results:
+      type: array
+endpoints:
+- path: /ms-learn
+  external_path: /api/search
+  method: GET
+  description: Find links to Microsoft Learn technical documentation on the requested topic.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Find links to Microsoft Learn technical documentation
+          on the requested topic. Use the format <value> as in dotnet.
+        intents:
+        - '*'
+      - name: locale
+        type: string
+        description: Fixed upstream value en-us.
+        intents:
+        - '*'
+      - name: top
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  param_map:
+    top: $top
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /ms-learn
+    input:
+      search:
+        from: query
+        how: Extract only the requested lookup value. Find links to Microsoft Learn technical documentation
+          on the requested topic. Use the format <value> as in dotnet.
+      locale:
+        from: const
+        value: en-us
+      top:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: results
+        how: Find links to Microsoft Learn technical documentation on the requested topic. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use title and url from the same record. State when no record
+          matches.
+      brief:
+        path: results
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: results
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          url. Find links to Microsoft Learn technical documentation on the requested topic.

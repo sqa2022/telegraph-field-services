@@ -1,0 +1,60 @@
+version: '1'
+kind: miner
+slug: bitso-book
+name: Bitso USD market
+protocol: generic
+description: Report Bitso's last trade on an actual USD book.
+base_url: https://api.bitso.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 15
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - book
+  properties:
+    book:
+      type: string
+      example: btc_usd
+      minLength: 1
+      maxLength: 256
+      pattern: ^[a-z0-9]{2,12}_usd$
+output_schema:
+  type: object
+  required:
+  - payload
+  properties:
+    payload:
+      type: object
+  description: Report Bitso's last trade on an actual USD book.
+endpoints:
+- path: /bitso-book
+  external_path: /v3/ticker/
+  method: GET
+  description: Report Bitso's last trade on an actual USD book.
+  intents:
+  - CRYPTO_PRICE_USD
+  params:
+    query:
+      required:
+      - name: book
+        type: string
+        description: Extract only the requested lookup value. Report Bitso's last trade on an actual USD book.
+          Use the format lowercase_usd as in btc_usd.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - CRYPTO_PRICE_USD
+intent_mapping:
+  CRYPTO_PRICE_USD:
+    endpoint: /bitso-book
+    input:
+      book:
+        from: symbol
+        how: Extract only the requested lookup value. Report Bitso's last trade on an actual USD book. Use
+          the format lowercase_usd as in btc_usd.
+    output:
+      price_usd:
+        path: payload.last

@@ -1,0 +1,125 @@
+version: '1'
+kind: miner
+slug: wikidata-terms
+name: Wikidata entity resolution
+protocol: generic
+description: Disambiguate entity names using descriptions and Wikidata concept links.
+base_url: https://www.wikidata.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - action
+  - search
+  - language
+  - format
+  - limit
+  properties:
+    action:
+      type: string
+      default: wbsearchentities
+      enum:
+      - wbsearchentities
+    search:
+      type: string
+      example: Mercury
+      minLength: 1
+      maxLength: 256
+    language:
+      type: string
+      default: en
+      enum:
+      - en
+    format:
+      type: string
+      default: json
+      enum:
+      - json
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - search
+  properties:
+    search:
+      type: array
+endpoints:
+- path: /wikidata-terms
+  external_path: /w/api.php
+  method: GET
+  description: Disambiguate entity names using descriptions and Wikidata concept links.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: action
+        type: string
+        description: Fixed upstream value wbsearchentities.
+        intents:
+        - '*'
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Disambiguate entity names using descriptions
+          and Wikidata concept links. Use the format <value> as in Mercury.
+        intents:
+        - '*'
+      - name: language
+        type: string
+        description: Fixed upstream value en.
+        intents:
+        - '*'
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /wikidata-terms
+    input:
+      action:
+        from: const
+        value: wbsearchentities
+      search:
+        from: question
+        how: Extract only the requested lookup value. Disambiguate entity names using descriptions and Wikidata
+          concept links. Use the format <value> as in Mercury.
+      language:
+        from: const
+        value: en
+      format:
+        from: const
+        value: json
+      limit:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: search
+        how: Disambiguate entity names using descriptions and Wikidata concept links. Match the requested entity
+          before answering. Prefer exact names or identifiers over the first hit. Include the relevant value,
+          units and date where present. Use label and concepturi from the same record. State when no record
+          matches.
+      brief:
+        path: search
+        how: Summarize the matching label in one sentence of up to 80 characters.
+      sources:
+        path: search
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          concepturi. Disambiguate entity names using descriptions and Wikidata concept links.

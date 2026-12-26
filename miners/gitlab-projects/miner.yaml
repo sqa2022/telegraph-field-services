@@ -1,0 +1,93 @@
+version: '1'
+kind: miner
+slug: gitlab-projects
+name: GitLab public projects
+protocol: generic
+description: Locate public GitLab projects by name, retaining the group namespace.
+base_url: https://gitlab.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - search
+  - simple
+  - per_page
+  properties:
+    search:
+      type: string
+      example: inkscape
+      minLength: 1
+      maxLength: 256
+    simple:
+      type: string
+      default: 'true'
+      enum:
+      - 'true'
+    per_page:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: array
+  items: {}
+endpoints:
+- path: /gitlab-projects
+  external_path: /api/v4/projects
+  method: GET
+  description: Locate public GitLab projects by name, retaining the group namespace.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Locate public GitLab projects by name, retaining
+          the group namespace. Use the format <value> as in inkscape.
+        intents:
+        - '*'
+      - name: simple
+        type: string
+        description: Fixed upstream value true.
+        intents:
+        - '*'
+      - name: per_page
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /gitlab-projects
+    input:
+      search:
+        from: query
+        how: Extract only the requested lookup value. Locate public GitLab projects by name, retaining the
+          group namespace. Use the format <value> as in inkscape.
+      simple:
+        from: const
+        value: 'true'
+      per_page:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: '*'
+        how: Locate public GitLab projects by name, retaining the group namespace. Match the requested entity
+          before answering. Prefer exact names or identifiers over the first hit. Include the relevant value,
+          units and date where present. Use path_with_namespace and web_url from the same record. State when
+          no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching path_with_namespace in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          web_url. Locate public GitLab projects by name, retaining the group namespace.

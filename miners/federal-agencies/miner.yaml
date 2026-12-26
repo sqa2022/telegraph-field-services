@@ -1,0 +1,68 @@
+version: '1'
+kind: miner
+slug: federal-agencies
+name: US government spending agencies
+protocol: generic
+description: Identify a US federal agency and available fiscal totals by three-digit Treasury top-tier agency
+  code.
+base_url: https://api.usaspending.gov
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: 080
+      minLength: 1
+      maxLength: 256
+      pattern: ^[0-9]{3}$
+output_schema:
+  type: object
+endpoints:
+- path: /federal-agencies
+  external_path: /api/v2/agency/{lookup}/
+  method: GET
+  description: Identify a US federal agency and available fiscal totals by three-digit Treasury top-tier agency
+    code.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Identify a US federal agency and available fiscal
+          totals by three-digit Treasury top-tier agency code. Use the format <value> as in 080.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /federal-agencies
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Identify a US federal agency and available fiscal totals
+          by three-digit Treasury top-tier agency code. Use the format <value> as in 080.
+    output:
+      answer:
+        path: '*'
+        how: Identify a US federal agency and available fiscal totals by three-digit Treasury top-tier agency
+          code. Match the requested entity before answering. Prefer exact names or identifiers over the first
+          hit. Include the relevant value, units and date where present. Use name and toptier_code from the
+          same record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          toptier_code. Identify a US federal agency and available fiscal totals by three-digit Treasury top-tier
+          agency code.

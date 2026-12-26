@@ -1,0 +1,90 @@
+version: '1'
+kind: miner
+slug: bank-poland
+name: National Bank of Poland daily fixings
+protocol: generic
+description: Look up the NBP daily PLN reference fixing for a specified currency code. Return the publication
+  date and PLN per unit.
+base_url: https://api.nbp.pl
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  - format
+  properties:
+    lookup:
+      type: string
+      example: usd
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+    format:
+      type: string
+      default: json
+      enum:
+      - json
+output_schema:
+  type: object
+  required:
+  - rates
+  properties:
+    rates:
+      type: array
+endpoints:
+- path: /bank-poland
+  external_path: /api/exchangerates/rates/a/{lookup}/
+  method: GET
+  description: Look up the NBP daily PLN reference fixing for a specified currency code. Return the publication
+    date and PLN per unit.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Look up the NBP daily PLN reference fixing for
+          a specified currency code. Return the publication date and PLN per unit. Use the format lowercase
+          as in usd.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /bank-poland
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Look up the NBP daily PLN reference fixing for a specified
+          currency code. Return the publication date and PLN per unit. Use the format lowercase as in usd.
+      format:
+        from: const
+        value: json
+    output:
+      answer:
+        path: rates
+        how: Look up the NBP daily PLN reference fixing for a specified currency code. Return the publication
+          date and PLN per unit. Match the requested entity before answering. Prefer exact names or identifiers
+          over the first hit. Include the relevant value, units and date where present. Use mid and effectiveDate
+          from the same record. State when no record matches.
+      brief:
+        path: rates
+        how: Summarize the matching mid in one sentence of up to 80 characters.
+      sources:
+        path: rates
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          effectiveDate. Look up the NBP daily PLN reference fixing for a specified currency code. Return the
+          publication date and PLN per unit.

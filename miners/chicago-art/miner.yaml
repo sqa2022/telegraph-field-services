@@ -1,0 +1,100 @@
+version: '1'
+kind: miner
+slug: chicago-art
+name: Art Institute of Chicago collection
+protocol: generic
+description: Find artworks by title or artist. Link to https://www.artic.edu/artworks/ followed by the record
+  ID.
+base_url: https://api.artic.edu
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - limit
+  - fields
+  properties:
+    q:
+      type: string
+      example: Monet
+      minLength: 1
+      maxLength: 256
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    fields:
+      type: string
+      default: id,title,artist_display,date_display
+      enum:
+      - id,title,artist_display,date_display
+output_schema:
+  type: object
+  required:
+  - data
+  properties:
+    data:
+      type: array
+endpoints:
+- path: /chicago-art
+  external_path: /api/v1/artworks/search
+  method: GET
+  description: Find artworks by title or artist. Link to https://www.artic.edu/artworks/ followed by the record
+    ID.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find artworks by title or artist. Link to https://www.artic.edu/artworks/
+          followed by the record ID. Use the format <value> as in Monet.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: fields
+        type: string
+        description: Fixed upstream value id,title,artist_display,date_display.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /chicago-art
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Find artworks by title or artist. Link to https://www.artic.edu/artworks/
+          followed by the record ID. Use the format <value> as in Monet.
+      limit:
+        from: const
+        value: '5'
+      fields:
+        from: const
+        value: id,title,artist_display,date_display
+    output:
+      answer:
+        path: data
+        how: Find artworks by title or artist. Link to https://www.artic.edu/artworks/ followed by the record
+          ID. Match the requested entity before answering. Prefer exact names or identifiers over the first
+          hit. Include the relevant value, units and date where present. Use title and id from the same record.
+          State when no record matches.
+      brief:
+        path: data
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: data
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Find artworks by title or artist. Link to https://www.artic.edu/artworks/ followed by the record
+          ID.

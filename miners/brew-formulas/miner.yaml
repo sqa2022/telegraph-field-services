@@ -1,0 +1,65 @@
+version: '1'
+kind: miner
+slug: brew-formulas
+name: Homebrew formula metadata
+protocol: generic
+description: Look up a Homebrew formula by exact name for its stable release, license and project homepage.
+base_url: https://formulae.brew.sh
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: jq.json
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+output_schema:
+  type: object
+endpoints:
+- path: /brew-formulas
+  external_path: /api/formula/{lookup}
+  method: GET
+  description: Look up a Homebrew formula by exact name for its stable release, license and project homepage.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Look up a Homebrew formula by exact name for
+          its stable release, license and project homepage. Use the format lowercase.json as in jq.json.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /brew-formulas
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Look up a Homebrew formula by exact name for its stable
+          release, license and project homepage. Use the format lowercase.json as in jq.json.
+    output:
+      answer:
+        path: '*'
+        how: Look up a Homebrew formula by exact name for its stable release, license and project homepage.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use name and homepage from the same record.
+          State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          homepage. Look up a Homebrew formula by exact name for its stable release, license and project homepage.

@@ -1,0 +1,83 @@
+version: '1'
+kind: miner
+slug: encyclopedia
+name: Wikipedia article matching
+protocol: generic
+description: Locate encyclopedia articles and excerpts. Link page keys under https://en.wikipedia.org/wiki/.
+base_url: https://en.wikipedia.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - limit
+  properties:
+    q:
+      type: string
+      example: suspension bridge
+      minLength: 1
+      maxLength: 256
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - pages
+  properties:
+    pages:
+      type: array
+endpoints:
+- path: /encyclopedia
+  external_path: /w/rest.php/v1/search/page
+  method: GET
+  description: Locate encyclopedia articles and excerpts. Link page keys under https://en.wikipedia.org/wiki/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Locate encyclopedia articles and excerpts. Link
+          page keys under https://en.wikipedia.org/wiki/. Use the format <value> as in suspension bridge.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /encyclopedia
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Locate encyclopedia articles and excerpts. Link page
+          keys under https://en.wikipedia.org/wiki/. Use the format <value> as in suspension bridge.
+      limit:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: pages
+        how: Locate encyclopedia articles and excerpts. Link page keys under https://en.wikipedia.org/wiki/.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use title and key from the same record.
+          State when no record matches.
+      brief:
+        path: pages
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: pages
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          key. Locate encyclopedia articles and excerpts. Link page keys under https://en.wikipedia.org/wiki/.

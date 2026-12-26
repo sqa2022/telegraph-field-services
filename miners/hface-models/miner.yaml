@@ -1,0 +1,92 @@
+version: '1'
+kind: miner
+slug: hface-models
+name: Hugging Face model registry
+protocol: generic
+description: Find model cards by keyword. Link IDs at https://huggingface.co/.
+base_url: https://huggingface.co
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - search
+  - limit
+  - sort
+  properties:
+    search:
+      type: string
+      example: sentence-transformers
+      minLength: 1
+      maxLength: 256
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    sort:
+      type: string
+      default: downloads
+      enum:
+      - downloads
+output_schema:
+  type: array
+  items: {}
+endpoints:
+- path: /hface-models
+  external_path: /api/models
+  method: GET
+  description: Find model cards by keyword. Link IDs at https://huggingface.co/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Find model cards by keyword. Link IDs at https://huggingface.co/.
+          Use the format <value> as in sentence-transformers.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: sort
+        type: string
+        description: Fixed upstream value downloads.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /hface-models
+    input:
+      search:
+        from: query
+        how: Extract only the requested lookup value. Find model cards by keyword. Link IDs at https://huggingface.co/.
+          Use the format <value> as in sentence-transformers.
+      limit:
+        from: const
+        value: '5'
+      sort:
+        from: const
+        value: downloads
+    output:
+      answer:
+        path: '*'
+        how: Find model cards by keyword. Link IDs at https://huggingface.co/. Match the requested entity before
+          answering. Prefer exact names or identifiers over the first hit. Include the relevant value, units
+          and date where present. Use id and id from the same record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching id in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Find model cards by keyword. Link IDs at https://huggingface.co/.

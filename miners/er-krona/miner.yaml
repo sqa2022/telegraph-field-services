@@ -1,0 +1,43 @@
+version: '1'
+kind: miner
+slug: er-krona
+name: Open ER dollar krona reference
+protocol: generic
+description: Swedish kronor per USD. Credit ExchangeRate-API at https://www.exchangerate-api.com/ and check
+  last update before use.
+base_url: https://open.er-api.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required: []
+  properties: {}
+output_schema:
+  type: object
+  required:
+  - rates
+  properties:
+    rates:
+      type: object
+  description: Swedish kronor per USD. Credit ExchangeRate-API at https://www.exchangerate-api.com/ and check
+    last update before use.
+endpoints:
+- path: /er-krona
+  external_path: /v6/latest/USD
+  method: GET
+  description: Swedish kronor per USD. Credit ExchangeRate-API at https://www.exchangerate-api.com/ and check
+    last update before use.
+  intents:
+  - FX_NOW_SEK
+semantics:
+  supported_intents:
+  - FX_NOW_SEK
+intent_mapping:
+  FX_NOW_SEK:
+    endpoint: /er-krona
+    input: {}
+    output:
+      rate:
+        path: rates.SEK

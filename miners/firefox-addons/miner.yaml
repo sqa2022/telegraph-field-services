@@ -1,0 +1,97 @@
+version: '1'
+kind: miner
+slug: firefox-addons
+name: Firefox add-on catalogue
+protocol: generic
+description: Search Mozilla's extension directory by keyword and provide source listing links.
+base_url: https://addons.mozilla.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - page_size
+  - lang
+  properties:
+    q:
+      type: string
+      example: calendar
+      minLength: 1
+      maxLength: 256
+    page_size:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    lang:
+      type: string
+      default: en-US
+      enum:
+      - en-US
+output_schema:
+  type: object
+  required:
+  - results
+  properties:
+    results:
+      type: array
+endpoints:
+- path: /firefox-addons
+  external_path: /api/v5/addons/search/
+  method: GET
+  description: Search Mozilla's extension directory by keyword and provide source listing links.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Search Mozilla's extension directory by keyword
+          and provide source listing links. Use the format <value> as in calendar.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+      - name: lang
+        type: string
+        description: Fixed upstream value en-US.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /firefox-addons
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Search Mozilla's extension directory by keyword and provide
+          source listing links. Use the format <value> as in calendar.
+      page_size:
+        from: const
+        value: '4'
+      lang:
+        from: const
+        value: en-US
+    output:
+      answer:
+        path: results
+        how: Search Mozilla's extension directory by keyword and provide source listing links. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use slug and url from the same record. State when no record
+          matches.
+      brief:
+        path: results
+        how: Summarize the matching slug in one sentence of up to 80 characters.
+      sources:
+        path: results
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          url. Search Mozilla's extension directory by keyword and provide source listing links.

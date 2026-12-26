@@ -1,0 +1,86 @@
+version: '1'
+kind: miner
+slug: modrinth-projects
+name: Modrinth community projects
+protocol: generic
+description: Find software project pages by name on Modrinth. Use project_type and slug to resolve the corresponding
+  page.
+base_url: https://api.modrinth.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - query
+  - limit
+  properties:
+    query:
+      type: string
+      example: sodium
+      minLength: 1
+      maxLength: 256
+    limit:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+output_schema:
+  type: object
+  required:
+  - hits
+  properties:
+    hits:
+      type: array
+endpoints:
+- path: /modrinth-projects
+  external_path: /v2/search
+  method: GET
+  description: Find software project pages by name on Modrinth. Use project_type and slug to resolve the corresponding
+    page.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Find software project pages by name on Modrinth.
+          Use project_type and slug to resolve the corresponding page. Use the format <value> as in sodium.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /modrinth-projects
+    input:
+      query:
+        from: query
+        how: Extract only the requested lookup value. Find software project pages by name on Modrinth. Use
+          project_type and slug to resolve the corresponding page. Use the format <value> as in sodium.
+      limit:
+        from: const
+        value: '4'
+    output:
+      answer:
+        path: hits
+        how: Find software project pages by name on Modrinth. Use project_type and slug to resolve the corresponding
+          page. Match the requested entity before answering. Prefer exact names or identifiers over the first
+          hit. Include the relevant value, units and date where present. Use title and slug from the same record.
+          State when no record matches.
+      brief:
+        path: hits
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: hits
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          slug. Find software project pages by name on Modrinth. Use project_type and slug to resolve the corresponding
+          page.

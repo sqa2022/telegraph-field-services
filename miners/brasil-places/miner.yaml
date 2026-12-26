@@ -1,0 +1,64 @@
+version: '1'
+kind: miner
+slug: brasil-places
+name: Brazil IBGE municipalities
+protocol: generic
+description: Look up municipality name and containing region by numeric IBGE code.
+base_url: https://servicodados.ibge.gov.br
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: '3550308'
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+output_schema:
+  type: object
+endpoints:
+- path: /brasil-places
+  external_path: /api/v1/localidades/municipios/{lookup}
+  method: GET
+  description: Look up municipality name and containing region by numeric IBGE code.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Look up municipality name and containing region
+          by numeric IBGE code. Use the format <value> as in 3550308.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /brasil-places
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Look up municipality name and containing region by numeric
+          IBGE code. Use the format <value> as in 3550308.
+    output:
+      answer:
+        path: '*'
+        how: Look up municipality name and containing region by numeric IBGE code. Match the requested entity
+          before answering. Prefer exact names or identifiers over the first hit. Include the relevant value,
+          units and date where present. Use nome and id from the same record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching nome in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Look up municipality name and containing region by numeric IBGE code.

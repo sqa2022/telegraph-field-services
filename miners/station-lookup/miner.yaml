@@ -1,0 +1,83 @@
+version: '1'
+kind: miner
+slug: station-lookup
+name: Rail stations in France
+protocol: generic
+description: Look up French railway station names, UIC identifiers and type by commune.
+base_url: https://data.sncf.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - refine
+  - limit
+  properties:
+    refine:
+      type: string
+      example: commune:LYON
+      minLength: 1
+      maxLength: 256
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - results
+  properties:
+    results:
+      type: array
+endpoints:
+- path: /station-lookup
+  external_path: /api/explore/v2.1/catalog/datasets/liste-des-gares/records
+  method: GET
+  description: Look up French railway station names, UIC identifiers and type by commune.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: refine
+        type: string
+        description: Extract only the requested lookup value. Look up French railway station names, UIC identifiers
+          and type by commune. Use the format commune:<value> as in commune:LYON.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /station-lookup
+    input:
+      refine:
+        from: question
+        how: Extract only the requested lookup value. Look up French railway station names, UIC identifiers
+          and type by commune. Use the format commune:<value> as in commune:LYON.
+      limit:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: results
+        how: Look up French railway station names, UIC identifiers and type by commune. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use libelle and code_uic from the same record. State when no
+          record matches.
+      brief:
+        path: results
+        how: Summarize the matching libelle in one sentence of up to 80 characters.
+      sources:
+        path: results
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          code_uic. Look up French railway station names, UIC identifiers and type by commune.

@@ -1,0 +1,65 @@
+version: '1'
+kind: miner
+slug: osm-boundaries
+name: International boundary data
+protocol: generic
+description: Find the source, license and download link for ADM1 boundaries using an ISO3 code.
+base_url: https://www.geoboundaries.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: CAN
+      minLength: 1
+      maxLength: 256
+      pattern: ^[A-Z]{3}$
+output_schema:
+  type: object
+endpoints:
+- path: /osm-boundaries
+  external_path: /api/current/gbOpen/{lookup}/ADM1/
+  method: GET
+  description: Find the source, license and download link for ADM1 boundaries using an ISO3 code.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Find the source, license and download link for
+          ADM1 boundaries using an ISO3 code. Use the format UPPERCASE as in CAN.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /osm-boundaries
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Find the source, license and download link for ADM1 boundaries
+          using an ISO3 code. Use the format UPPERCASE as in CAN.
+    output:
+      answer:
+        path: '*'
+        how: Find the source, license and download link for ADM1 boundaries using an ISO3 code. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use boundaryName and gjDownloadURL from the same record. State
+          when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching boundaryName in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          gjDownloadURL. Find the source, license and download link for ADM1 boundaries using an ISO3 code.

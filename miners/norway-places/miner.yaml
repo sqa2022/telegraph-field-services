@@ -1,0 +1,84 @@
+version: '1'
+kind: miner
+slug: norway-places
+name: Kartverket place name registry
+protocol: generic
+description: Search Norway's central place-name registry. Include official spelling and geographical type.
+base_url: https://ws.geonorge.no
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - sok
+  - treffPerSide
+  properties:
+    sok:
+      type: string
+      example: Trondheim
+      minLength: 1
+      maxLength: 256
+    treffPerSide:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - navn
+  properties:
+    navn:
+      type: array
+endpoints:
+- path: /norway-places
+  external_path: /stedsnavn/v1/navn
+  method: GET
+  description: Search Norway's central place-name registry. Include official spelling and geographical type.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: sok
+        type: string
+        description: Extract only the requested lookup value. Search Norway's central place-name registry.
+          Include official spelling and geographical type. Use the format <value> as in Trondheim.
+        intents:
+        - '*'
+      - name: treffPerSide
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /norway-places
+    input:
+      sok:
+        from: question
+        how: Extract only the requested lookup value. Search Norway's central place-name registry. Include
+          official spelling and geographical type. Use the format <value> as in Trondheim.
+      treffPerSide:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: navn
+        how: Search Norway's central place-name registry. Include official spelling and geographical type.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use skrivemåte and stedsnummer from the
+          same record. State when no record matches.
+      brief:
+        path: navn
+        how: Summarize the matching skrivemåte in one sentence of up to 80 characters.
+      sources:
+        path: navn
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          stedsnummer. Search Norway's central place-name registry. Include official spelling and geographical
+          type.

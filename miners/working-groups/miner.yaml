@@ -1,0 +1,66 @@
+version: '1'
+kind: miner
+slug: working-groups
+name: World Wide Web Consortium groups
+protocol: generic
+description: Find the status, home page and charter of a W3C working group using its group shortname.
+base_url: https://api.w3.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: css
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+output_schema:
+  type: object
+endpoints:
+- path: /working-groups
+  external_path: /groups/wg/{lookup}
+  method: GET
+  description: Find the status, home page and charter of a W3C working group using its group shortname.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Find the status, home page and charter of a W3C
+          working group using its group shortname. Use the format lowercase as in css.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /working-groups
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Find the status, home page and charter of a W3C working
+          group using its group shortname. Use the format lowercase as in css.
+    output:
+      answer:
+        path: '*'
+        how: Find the status, home page and charter of a W3C working group using its group shortname. Match
+          the requested entity before answering. Prefer exact names or identifiers over the first hit. Include
+          the relevant value, units and date where present. Use name and _links.homepage.href from the same
+          record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          _links.homepage.href. Find the status, home page and charter of a W3C working group using its group
+          shortname.

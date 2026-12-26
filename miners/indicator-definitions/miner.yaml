@@ -1,0 +1,82 @@
+version: '1'
+kind: miner
+slug: indicator-definitions
+name: World Bank development indicators
+protocol: generic
+description: Find the precise World Bank indicator definition, data source and units from an indicator code.
+base_url: https://api.worldbank.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  - format
+  properties:
+    lookup:
+      type: string
+      example: FP.CPI.TOTL.ZG
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+    format:
+      type: string
+      default: json
+      enum:
+      - json
+output_schema:
+  type: array
+  items: {}
+endpoints:
+- path: /indicator-definitions
+  external_path: /v2/indicator/{lookup}
+  method: GET
+  description: Find the precise World Bank indicator definition, data source and units from an indicator code.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Find the precise World Bank indicator definition,
+          data source and units from an indicator code. Use the format UPPERCASE as in FP.CPI.TOTL.ZG.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /indicator-definitions
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Find the precise World Bank indicator definition, data
+          source and units from an indicator code. Use the format UPPERCASE as in FP.CPI.TOTL.ZG.
+      format:
+        from: const
+        value: json
+    output:
+      answer:
+        path: '1'
+        how: Find the precise World Bank indicator definition, data source and units from an indicator code.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use name and id from the same record. State
+          when no record matches.
+      brief:
+        path: '1'
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: '1'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Find the precise World Bank indicator definition, data source and units from an indicator code.

@@ -1,0 +1,96 @@
+version: '1'
+kind: miner
+slug: hface-datasets
+name: Hugging Face dataset registry
+protocol: generic
+description: Identify dataset cards. Resolve IDs under https://huggingface.co/datasets/. Use dataset metadata
+  only.
+base_url: https://huggingface.co
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - search
+  - limit
+  - sort
+  properties:
+    search:
+      type: string
+      example: common_voice
+      minLength: 1
+      maxLength: 256
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    sort:
+      type: string
+      default: downloads
+      enum:
+      - downloads
+output_schema:
+  type: array
+  items: {}
+endpoints:
+- path: /hface-datasets
+  external_path: /api/datasets
+  method: GET
+  description: Identify dataset cards. Resolve IDs under https://huggingface.co/datasets/. Use dataset metadata
+    only.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Identify dataset cards. Resolve IDs under https://huggingface.co/datasets/.
+          Use dataset metadata only. Use the format <value> as in common_voice.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: sort
+        type: string
+        description: Fixed upstream value downloads.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /hface-datasets
+    input:
+      search:
+        from: question
+        how: Extract only the requested lookup value. Identify dataset cards. Resolve IDs under https://huggingface.co/datasets/.
+          Use dataset metadata only. Use the format <value> as in common_voice.
+      limit:
+        from: const
+        value: '5'
+      sort:
+        from: const
+        value: downloads
+    output:
+      answer:
+        path: '*'
+        how: Identify dataset cards. Resolve IDs under https://huggingface.co/datasets/. Use dataset metadata
+          only. Match the requested entity before answering. Prefer exact names or identifiers over the first
+          hit. Include the relevant value, units and date where present. Use id and id from the same record.
+          State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching id in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Identify dataset cards. Resolve IDs under https://huggingface.co/datasets/. Use dataset metadata
+          only.

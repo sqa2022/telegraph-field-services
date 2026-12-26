@@ -1,0 +1,82 @@
+version: '1'
+kind: miner
+slug: related-terms
+name: Datamuse vocabulary suggestions
+protocol: generic
+description: Find closely related English terms ranked by Datamuse. Scores indicate ordering only. Cite the
+  query URL.
+base_url: https://api.datamuse.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - ml
+  - max
+  properties:
+    ml:
+      type: string
+      example: ocean
+      minLength: 1
+      maxLength: 256
+    max:
+      type: string
+      default: '6'
+      enum:
+      - '6'
+output_schema:
+  type: array
+  items: {}
+endpoints:
+- path: /related-terms
+  external_path: /words
+  method: GET
+  description: Find closely related English terms ranked by Datamuse. Scores indicate ordering only. Cite the
+    query URL.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: ml
+        type: string
+        description: Extract only the requested lookup value. Find closely related English terms ranked by
+          Datamuse. Scores indicate ordering only. Cite the query URL. Use the format <value> as in ocean.
+        intents:
+        - '*'
+      - name: max
+        type: string
+        description: Fixed upstream value 6.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /related-terms
+    input:
+      ml:
+        from: question
+        how: Extract only the requested lookup value. Find closely related English terms ranked by Datamuse.
+          Scores indicate ordering only. Cite the query URL. Use the format <value> as in ocean.
+      max:
+        from: const
+        value: '6'
+    output:
+      answer:
+        path: '*'
+        how: Find closely related English terms ranked by Datamuse. Scores indicate ordering only. Cite the
+          query URL. Match the requested entity before answering. Prefer exact names or identifiers over the
+          first hit. Include the relevant value, units and date where present. Use word and score from the
+          same record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching word in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          score. Find closely related English terms ranked by Datamuse. Scores indicate ordering only. Cite
+          the query URL.

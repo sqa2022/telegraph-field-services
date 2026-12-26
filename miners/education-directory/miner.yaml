@@ -1,0 +1,70 @@
+version: '1'
+kind: miner
+slug: education-directory
+name: US college directory
+protocol: generic
+description: Locate a college in the 2022 IPEDS directory by numeric US federal UNITID.
+base_url: https://educationdata.urban.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - unitid
+  properties:
+    unitid:
+      type: string
+      example: '166027'
+      minLength: 1
+      maxLength: 256
+      pattern: ^[0-9]{6}$
+output_schema:
+  type: object
+  required:
+  - results
+  properties:
+    results:
+      type: array
+endpoints:
+- path: /education-directory
+  external_path: /api/v1/college-university/ipeds/directory/2022/
+  method: GET
+  description: Locate a college in the 2022 IPEDS directory by numeric US federal UNITID.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: unitid
+        type: string
+        description: Extract only the requested lookup value. Locate a college in the 2022 IPEDS directory
+          by numeric US federal UNITID. Use the format <value> as in 166027.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /education-directory
+    input:
+      unitid:
+        from: question
+        how: Extract only the requested lookup value. Locate a college in the 2022 IPEDS directory by numeric
+          US federal UNITID. Use the format <value> as in 166027.
+    output:
+      answer:
+        path: results
+        how: Locate a college in the 2022 IPEDS directory by numeric US federal UNITID. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use inst_name and unitid from the same record. State when no
+          record matches.
+      brief:
+        path: results
+        how: Summarize the matching inst_name in one sentence of up to 80 characters.
+      sources:
+        path: results
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          unitid. Locate a college in the 2022 IPEDS directory by numeric US federal UNITID.

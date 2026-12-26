@@ -1,0 +1,71 @@
+version: '1'
+kind: miner
+slug: ny-fed
+name: New York Fed benchmark history
+protocol: generic
+description: Read the most recent published SOFR percentages and observation dates. Input the requested count
+  from 1 to 10.
+base_url: https://markets.newyorkfed.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: 2.json
+      minLength: 1
+      maxLength: 256
+      pattern: ^([1-9]|10)\.json$
+output_schema:
+  type: object
+  required:
+  - refRates
+  properties:
+    refRates:
+      type: array
+endpoints:
+- path: /ny-fed
+  external_path: /api/rates/secured/sofr/last/{lookup}
+  method: GET
+  description: Read the most recent published SOFR percentages and observation dates. Input the requested count
+    from 1 to 10.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Number of daily observations from 1 to 10, followed by .json. One observation is 1.json.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /ny-fed
+    input:
+      lookup:
+        from: question
+        how: Number of daily observations from 1 to 10, followed by .json. One observation is 1.json.
+    output:
+      answer:
+        path: refRates
+        how: Read the most recent published SOFR percentages and observation dates. Input the requested count
+          from 1 to 10. Match the requested entity before answering. Prefer exact names or identifiers over
+          the first hit. Include the relevant value, units and date where present. Use percentRate and effectiveDate
+          from the same record. State when no record matches.
+      brief:
+        path: refRates
+        how: Summarize the matching percentRate in one sentence of up to 80 characters.
+      sources:
+        path: refRates
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          effectiveDate. Read the most recent published SOFR percentages and observation dates. Input the requested
+          count from 1 to 10.

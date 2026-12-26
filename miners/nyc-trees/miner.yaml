@@ -1,0 +1,87 @@
+version: '1'
+kind: miner
+slug: nyc-trees
+name: New York street tree census
+protocol: generic
+description: Look up a small sample of the 2015 New York City street tree census by ZIP code. Give species
+  and recorded health with tree ID.
+base_url: https://data.cityofnewyork.us
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - zipcode
+  - limit
+  properties:
+    zipcode:
+      type: string
+      example: '10001'
+      minLength: 1
+      maxLength: 256
+      pattern: ^[0-9]{5}$
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: array
+  items: {}
+endpoints:
+- path: /nyc-trees
+  external_path: /resource/uvpi-gqnh.json
+  method: GET
+  description: Look up a small sample of the 2015 New York City street tree census by ZIP code. Give species
+    and recorded health with tree ID.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: zipcode
+        type: string
+        description: Extract only the requested lookup value. Look up a small sample of the 2015 New York City
+          street tree census by ZIP code. Give species and recorded health with tree ID. Use the format <value>
+          as in 10001.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+  param_map:
+    limit: $limit
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /nyc-trees
+    input:
+      zipcode:
+        from: question
+        how: Extract only the requested lookup value. Look up a small sample of the 2015 New York City street
+          tree census by ZIP code. Give species and recorded health with tree ID. Use the format <value> as
+          in 10001.
+      limit:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: '*'
+        how: Look up a small sample of the 2015 New York City street tree census by ZIP code. Give species
+          and recorded health with tree ID. Match the requested entity before answering. Prefer exact names
+          or identifiers over the first hit. Include the relevant value, units and date where present. Use
+          spc_common and tree_id from the same record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching spc_common in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          tree_id. Look up a small sample of the 2015 New York City street tree census by ZIP code. Give species
+          and recorded health with tree ID.

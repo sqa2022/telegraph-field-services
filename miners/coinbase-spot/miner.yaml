@@ -1,0 +1,58 @@
+version: '1'
+kind: miner
+slug: coinbase-spot
+name: Coinbase dollar spot
+protocol: generic
+description: Return a Coinbase USD spot quote from one uppercase ticker.
+base_url: https://api.coinbase.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 15
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: BTC-USD
+      minLength: 1
+      maxLength: 256
+      pattern: ^[A-Z0-9]{2,12}-USD$
+output_schema:
+  type: object
+  required:
+  - data
+  properties:
+    data:
+      type: object
+  description: Return a Coinbase USD spot quote from one uppercase ticker.
+endpoints:
+- path: /coinbase-spot
+  external_path: /v2/prices/{lookup}/spot
+  method: GET
+  description: Return a Coinbase USD spot quote from one uppercase ticker.
+  intents:
+  - CRYPTO_PRICE_USD
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Concatenate the uppercase asset ticker and -USD, e.g. ETH-USD.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - CRYPTO_PRICE_USD
+intent_mapping:
+  CRYPTO_PRICE_USD:
+    endpoint: /coinbase-spot
+    input:
+      lookup:
+        from: symbol
+        how: Concatenate the uppercase asset ticker and -USD, e.g. ETH-USD.
+    output:
+      price_usd:
+        path: data.amount

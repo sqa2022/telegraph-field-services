@@ -1,0 +1,68 @@
+version: '1'
+kind: miner
+slug: arch-packages
+name: Arch Linux official repositories
+protocol: generic
+description: Find Arch Linux packages, repositories and upstream links.
+base_url: https://archlinux.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  properties:
+    q:
+      type: string
+      example: inkscape
+      minLength: 1
+      maxLength: 256
+output_schema:
+  type: object
+  required:
+  - results
+  properties:
+    results:
+      type: array
+endpoints:
+- path: /arch-packages
+  external_path: /packages/search/json/
+  method: GET
+  description: Find Arch Linux packages, repositories and upstream links.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find Arch Linux packages, repositories and upstream
+          links. Use the format <value> as in inkscape.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /arch-packages
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Find Arch Linux packages, repositories and upstream links.
+          Use the format <value> as in inkscape.
+    output:
+      answer:
+        path: results
+        how: Find Arch Linux packages, repositories and upstream links. Match the requested entity before answering.
+          Prefer exact names or identifiers over the first hit. Include the relevant value, units and date
+          where present. Use pkgname and url from the same record. State when no record matches.
+      brief:
+        path: results
+        how: Summarize the matching pkgname in one sentence of up to 80 characters.
+      sources:
+        path: results
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          url. Find Arch Linux packages, repositories and upstream links.

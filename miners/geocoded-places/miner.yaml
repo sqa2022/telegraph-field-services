@@ -1,0 +1,115 @@
+version: '1'
+kind: miner
+slug: geocoded-places
+name: Open-Meteo place resolution
+protocol: generic
+description: Resolve town and city name ambiguities using coordinates, administrative region and country. Refer
+  to GeoNames IDs.
+base_url: https://geocoding-api.open-meteo.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - name
+  - count
+  - language
+  - format
+  properties:
+    name:
+      type: string
+      example: Brisbane
+      minLength: 1
+      maxLength: 256
+    count:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    language:
+      type: string
+      default: en
+      enum:
+      - en
+    format:
+      type: string
+      default: json
+      enum:
+      - json
+output_schema:
+  type: object
+  required:
+  - results
+  properties:
+    results:
+      type: array
+endpoints:
+- path: /geocoded-places
+  external_path: /v1/search
+  method: GET
+  description: Resolve town and city name ambiguities using coordinates, administrative region and country.
+    Refer to GeoNames IDs.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: name
+        type: string
+        description: Extract only the requested lookup value. Resolve town and city name ambiguities using
+          coordinates, administrative region and country. Refer to GeoNames IDs. Use the format <value> as
+          in Brisbane.
+        intents:
+        - '*'
+      - name: count
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: language
+        type: string
+        description: Fixed upstream value en.
+        intents:
+        - '*'
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /geocoded-places
+    input:
+      name:
+        from: question
+        how: Extract only the requested lookup value. Resolve town and city name ambiguities using coordinates,
+          administrative region and country. Refer to GeoNames IDs. Use the format <value> as in Brisbane.
+      count:
+        from: const
+        value: '5'
+      language:
+        from: const
+        value: en
+      format:
+        from: const
+        value: json
+    output:
+      answer:
+        path: results
+        how: Resolve town and city name ambiguities using coordinates, administrative region and country. Refer
+          to GeoNames IDs. Match the requested entity before answering. Prefer exact names or identifiers over
+          the first hit. Include the relevant value, units and date where present. Use name and id from the
+          same record. State when no record matches.
+      brief:
+        path: results
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: results
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Resolve town and city name ambiguities using coordinates, administrative region and country.
+          Refer to GeoNames IDs.

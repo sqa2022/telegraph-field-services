@@ -1,0 +1,97 @@
+version: '1'
+kind: miner
+slug: mdn-web
+name: MDN documentation search
+protocol: generic
+description: Find web platform documentation and resolve paths against https://developer.mozilla.org.
+base_url: https://developer.mozilla.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - locale
+  - size
+  properties:
+    q:
+      type: string
+      example: canvas
+      minLength: 1
+      maxLength: 256
+    locale:
+      type: string
+      default: en-US
+      enum:
+      - en-US
+    size:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - documents
+  properties:
+    documents:
+      type: array
+endpoints:
+- path: /mdn-web
+  external_path: /api/v1/search
+  method: GET
+  description: Find web platform documentation and resolve paths against https://developer.mozilla.org.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find web platform documentation and resolve paths
+          against https://developer.mozilla.org. Use the format <value> as in canvas.
+        intents:
+        - '*'
+      - name: locale
+        type: string
+        description: Fixed upstream value en-US.
+        intents:
+        - '*'
+      - name: size
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /mdn-web
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Find web platform documentation and resolve paths against
+          https://developer.mozilla.org. Use the format <value> as in canvas.
+      locale:
+        from: const
+        value: en-US
+      size:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: documents
+        how: Find web platform documentation and resolve paths against https://developer.mozilla.org. Match
+          the requested entity before answering. Prefer exact names or identifiers over the first hit. Include
+          the relevant value, units and date where present. Use title and mdn_url from the same record. State
+          when no record matches.
+      brief:
+        path: documents
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: documents
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          mdn_url. Find web platform documentation and resolve paths against https://developer.mozilla.org.

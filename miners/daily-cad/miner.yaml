@@ -1,0 +1,40 @@
+version: '1'
+kind: miner
+slug: daily-cad
+name: Currency API USD CAD daily
+protocol: generic
+description: Daily Canadian dollar rate in the open currency-api USD table. Daily snapshot.
+base_url: https://cdn.jsdelivr.net
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required: []
+  properties: {}
+output_schema:
+  type: object
+  required:
+  - usd
+  properties:
+    usd:
+      type: object
+  description: Daily Canadian dollar rate in the open currency-api USD table. Daily snapshot.
+endpoints:
+- path: /daily-cad
+  external_path: /npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json
+  method: GET
+  description: Daily Canadian dollar rate in the open currency-api USD table. Daily snapshot.
+  intents:
+  - FX_NOW_CAD
+semantics:
+  supported_intents:
+  - FX_NOW_CAD
+intent_mapping:
+  FX_NOW_CAD:
+    endpoint: /daily-cad
+    input: {}
+    output:
+      rate:
+        path: usd.cad

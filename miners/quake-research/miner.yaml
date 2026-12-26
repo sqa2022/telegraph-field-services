@@ -1,0 +1,100 @@
+version: '1'
+kind: miner
+slug: quake-research
+name: EMSC earthquake catalogue
+protocol: generic
+description: Find recent EMSC events above a specified minimum magnitude, retaining times, regions and catalogue
+  keys.
+base_url: https://www.seismicportal.eu
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - format
+  - minmag
+  - limit
+  properties:
+    format:
+      type: string
+      default: json
+      enum:
+      - json
+    minmag:
+      type: string
+      example: '5'
+      minLength: 1
+      maxLength: 256
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - features
+  properties:
+    features:
+      type: array
+endpoints:
+- path: /quake-research
+  external_path: /fdsnws/event/1/query
+  method: GET
+  description: Find recent EMSC events above a specified minimum magnitude, retaining times, regions and catalogue
+    keys.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+      - name: minmag
+        type: string
+        description: Extract only the requested lookup value. Find recent EMSC events above a specified minimum
+          magnitude, retaining times, regions and catalogue keys. Use the format <value> as in 5.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /quake-research
+    input:
+      format:
+        from: const
+        value: json
+      minmag:
+        from: question
+        how: Extract only the requested lookup value. Find recent EMSC events above a specified minimum magnitude,
+          retaining times, regions and catalogue keys. Use the format <value> as in 5.
+      limit:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: features
+        how: Find recent EMSC events above a specified minimum magnitude, retaining times, regions and catalogue
+          keys. Match the requested entity before answering. Prefer exact names or identifiers over the first
+          hit. Include the relevant value, units and date where present. Use properties.mag and properties.unid
+          from the same record. State when no record matches.
+      brief:
+        path: features
+        how: Summarize the matching properties.mag in one sentence of up to 80 characters.
+      sources:
+        path: features
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          properties.unid. Find recent EMSC events above a specified minimum magnitude, retaining times, regions
+          and catalogue keys.

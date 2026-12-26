@@ -1,0 +1,111 @@
+version: '1'
+kind: miner
+slug: books-shelf
+name: Open Library book editions
+protocol: generic
+description: Resolve book titles and original publication years. Link keys relative to https://openlibrary.org.
+base_url: https://openlibrary.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - limit
+  - fields
+  - language
+  properties:
+    q:
+      type: string
+      example: urban planning
+      minLength: 1
+      maxLength: 256
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    fields:
+      type: string
+      default: title,author_name,first_publish_year,key,isbn
+      enum:
+      - title,author_name,first_publish_year,key,isbn
+    language:
+      type: string
+      default: eng
+      enum:
+      - eng
+output_schema:
+  type: object
+  required:
+  - docs
+  properties:
+    docs:
+      type: array
+endpoints:
+- path: /books-shelf
+  external_path: /search.json
+  method: GET
+  description: Resolve book titles and original publication years. Link keys relative to https://openlibrary.org.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Resolve book titles and original publication
+          years. Link keys relative to https://openlibrary.org. Use the format <value> as in urban planning.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: fields
+        type: string
+        description: Fixed upstream value title,author_name,first_publish_year,key,isbn.
+        intents:
+        - '*'
+      - name: language
+        type: string
+        description: Fixed upstream value eng.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /books-shelf
+    input:
+      q:
+        from: question
+        how: Extract only the requested lookup value. Resolve book titles and original publication years. Link
+          keys relative to https://openlibrary.org. Use the format <value> as in urban planning.
+      limit:
+        from: const
+        value: '5'
+      fields:
+        from: const
+        value: title,author_name,first_publish_year,key,isbn
+      language:
+        from: const
+        value: eng
+    output:
+      answer:
+        path: docs
+        how: Resolve book titles and original publication years. Link keys relative to https://openlibrary.org.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use title and key from the same record.
+          State when no record matches.
+      brief:
+        path: docs
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: docs
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          key. Resolve book titles and original publication years. Link keys relative to https://openlibrary.org.

@@ -1,0 +1,68 @@
+version: '1'
+kind: miner
+slug: dictionary-meanings
+name: English dictionary definitions
+protocol: generic
+description: Return definitions and parts of speech for a single English word. Credit the source URLs and license.
+base_url: https://api.dictionaryapi.dev
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: harbour
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+output_schema:
+  type: array
+  items: {}
+endpoints:
+- path: /dictionary-meanings
+  external_path: /api/v2/entries/en/{lookup}
+  method: GET
+  description: Return definitions and parts of speech for a single English word. Credit the source URLs and
+    license.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Return definitions and parts of speech for a
+          single English word. Credit the source URLs and license. Use the format <value> as in harbour.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /dictionary-meanings
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Return definitions and parts of speech for a single English
+          word. Credit the source URLs and license. Use the format <value> as in harbour.
+    output:
+      answer:
+        path: '*'
+        how: Return definitions and parts of speech for a single English word. Credit the source URLs and license.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use word and sourceUrls.0 from the same
+          record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching word in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          sourceUrls.0. Return definitions and parts of speech for a single English word. Credit the source
+          URLs and license.

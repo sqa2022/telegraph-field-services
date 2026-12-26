@@ -1,0 +1,341 @@
+{
+  "ACADEMIC_SEARCH_GENERAL": {
+    "at": "2026-12-24T15:22:01.513Z",
+    "request": {
+      "name": "telegraph_intent",
+      "arguments": {
+        "intent": "ACADEMIC_SEARCH_GENERAL"
+      }
+    },
+    "network": "Sepolia",
+    "server": {
+      "name": "telegraph",
+      "title": "Telegraph Protocol",
+      "version": "2.4.4",
+      "websiteUrl": "https://anjoman.ai"
+    },
+    "result": {
+      "intent": "ACADEMIC_SEARCH_GENERAL",
+      "kind": "judgment",
+      "params": [
+        "query"
+      ],
+      "fields": [
+        "answer",
+        "paper_titles",
+        "dois",
+        "total_matches",
+        "brief"
+      ]
+    }
+  },
+  "CORPORATE_REGISTRY_LOOKUP_GENERAL": {
+    "at": "2026-12-26T04:57:08.348Z",
+    "request": {
+      "name": "telegraph_intent",
+      "arguments": {
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL"
+      }
+    },
+    "network": "Sepolia",
+    "server": {
+      "name": "telegraph",
+      "title": "Telegraph Protocol",
+      "version": "2.4.4",
+      "websiteUrl": "https://anjoman.ai"
+    },
+    "result": {
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "kind": "judgment",
+      "params": [
+        "company",
+        "jurisdiction"
+      ],
+      "fields": [
+        "legal_name",
+        "registration_id",
+        "active",
+        "jurisdiction",
+        "registered_address",
+        "incorporated"
+      ]
+    }
+  },
+  "CRYPTO_PRICE_USD": {
+    "at": "2026-12-26T04:57:06.818Z",
+    "request": {
+      "name": "telegraph_intent",
+      "arguments": {
+        "intent": "CRYPTO_PRICE_USD"
+      }
+    },
+    "network": "Sepolia",
+    "server": {
+      "name": "telegraph",
+      "title": "Telegraph Protocol",
+      "version": "2.4.4",
+      "websiteUrl": "https://anjoman.ai"
+    },
+    "result": {
+      "intent": "CRYPTO_PRICE_USD",
+      "kind": "deterministic",
+      "params": [
+        "symbol"
+      ],
+      "fields": [
+        "price_usd"
+      ]
+    }
+  },
+  "EVENT_OUTCOME_RESOLUTION_GENERAL": {
+    "at": "2026-12-26T04:26:48.320Z",
+    "request": {
+      "name": "telegraph_intent",
+      "arguments": {
+        "intent": "EVENT_OUTCOME_RESOLUTION_GENERAL"
+      }
+    },
+    "network": "Sepolia",
+    "server": {
+      "name": "telegraph",
+      "title": "Telegraph Protocol",
+      "version": "2.4.4",
+      "websiteUrl": "https://anjoman.ai"
+    },
+    "result": {
+      "intent": "EVENT_OUTCOME_RESOLUTION_GENERAL",
+      "kind": "judgment",
+      "params": [
+        "event"
+      ],
+      "fields": [
+        "event",
+        "outcome",
+        "resolved_yes",
+        "winner",
+        "resolved_at",
+        "sources"
+      ]
+    }
+  },
+  "FINANCIAL_DATA_GENERAL": {
+    "at": "2026-12-26T04:57:08.651Z",
+    "request": {
+      "name": "telegraph_intent",
+      "arguments": {
+        "intent": "FINANCIAL_DATA_GENERAL"
+      }
+    },
+    "network": "Sepolia",
+    "server": {
+      "name": "telegraph",
+      "title": "Telegraph Protocol",
+      "version": "2.4.4",
+      "websiteUrl": "https://anjoman.ai"
+    },
+    "result": {
+      "intent": "FINANCIAL_DATA_GENERAL",
+      "kind": "judgment",
+      "params": [
+        "asset"
+      ],
+      "fields": [
+        "asset",
+        "market_cap_usd",
+        "volume_24h_usd",
+        "metrics",
+        "as_of"
+      ]
+    }
+  },
+  "FX_NOW_CAD": {
+    "at": "2026-12-26T04:57:07.116Z",
+    "request": {
+      "name": "telegraph_intent",
+      "arguments": {
+        "intent": "FX_NOW_CAD"
+      }
+    },
+    "network": "Sepolia",
+    "server": {
+      "name": "telegraph",
+      "title": "Telegraph Protocol",
+      "version": "2.4.4",
+      "websiteUrl": "https://anjoman.ai"
+    },
+    "result": {
+      "intent": "FX_NOW_CAD",
+      "kind": "deterministic",
+      "params": [
+        "currency"
+      ],
+      "fields": [
+        "rate"
+      ]
+    }
+  },
+  "FX_NOW_EUR": {
+    "at": "2026-12-26T04:57:07.420Z",
+    "request": {
+      "name": "telegraph_intent",
+      "arguments": {
+        "intent": "FX_NOW_EUR"
+      }
+    },
+    "network": "Sepolia",
+    "server": {
+      "name": "telegraph",
+      "title": "Telegraph Protocol",
+      "version": "2.4.4",
+      "websiteUrl": "https://anjoman.ai"
+    },
+    "result": {
+      "intent": "FX_NOW_EUR",
+      "kind": "deterministic",
+      "params": [
+        "currency"
+      ],
+      "fields": [
+        "rate"
+      ]
+    }
+  },
+  "FX_NOW_SEK": {
+    "at": "2026-12-26T04:57:07.729Z",
+    "request": {
+      "name": "telegraph_intent",
+      "arguments": {
+        "intent": "FX_NOW_SEK"
+      }
+    },
+    "network": "Sepolia",
+    "server": {
+      "name": "telegraph",
+      "title": "Telegraph Protocol",
+      "version": "2.4.4",
+      "websiteUrl": "https://anjoman.ai"
+    },
+    "result": {
+      "intent": "FX_NOW_SEK",
+      "kind": "deterministic",
+      "params": [
+        "currency"
+      ],
+      "fields": [
+        "rate"
+      ]
+    }
+  },
+  "NEWS_SEARCH_GENERAL": {
+    "at": "2026-12-26T04:57:06.009Z",
+    "request": {
+      "name": "telegraph_intent",
+      "arguments": {
+        "intent": "NEWS_SEARCH_GENERAL"
+      }
+    },
+    "network": "Sepolia",
+    "server": {
+      "name": "telegraph",
+      "title": "Telegraph Protocol",
+      "version": "2.4.4",
+      "websiteUrl": "https://anjoman.ai"
+    },
+    "result": {
+      "intent": "NEWS_SEARCH_GENERAL",
+      "kind": "judgment",
+      "params": [
+        "query"
+      ],
+      "fields": [
+        "answer",
+        "result_count",
+        "sources",
+        "brief"
+      ]
+    }
+  },
+  "RESEARCH_QUERY_GENERAL": {
+    "at": "2026-12-26T04:57:06.512Z",
+    "request": {
+      "name": "telegraph_intent",
+      "arguments": {
+        "intent": "RESEARCH_QUERY_GENERAL"
+      }
+    },
+    "network": "Sepolia",
+    "server": {
+      "name": "telegraph",
+      "title": "Telegraph Protocol",
+      "version": "2.4.4",
+      "websiteUrl": "https://anjoman.ai"
+    },
+    "result": {
+      "intent": "RESEARCH_QUERY_GENERAL",
+      "kind": "judgment",
+      "params": [
+        "question"
+      ],
+      "fields": [
+        "answer",
+        "source_count",
+        "sources",
+        "brief"
+      ]
+    }
+  },
+  "WEATHER_CHECK_TEMPERATURE": {
+    "at": "2026-12-26T04:57:08.039Z",
+    "request": {
+      "name": "telegraph_intent",
+      "arguments": {
+        "intent": "WEATHER_CHECK_TEMPERATURE"
+      }
+    },
+    "network": "Sepolia",
+    "server": {
+      "name": "telegraph",
+      "title": "Telegraph Protocol",
+      "version": "2.4.4",
+      "websiteUrl": "https://anjoman.ai"
+    },
+    "result": {
+      "intent": "WEATHER_CHECK_TEMPERATURE",
+      "kind": "deterministic",
+      "params": [
+        "location"
+      ],
+      "fields": [
+        "temperature_c"
+      ]
+    }
+  },
+  "WEB_SEARCH_GENERAL": {
+    "at": "2026-12-26T04:57:05.068Z",
+    "request": {
+      "name": "telegraph_intent",
+      "arguments": {
+        "intent": "WEB_SEARCH_GENERAL"
+      }
+    },
+    "network": "Sepolia",
+    "server": {
+      "name": "telegraph",
+      "title": "Telegraph Protocol",
+      "version": "2.4.4",
+      "websiteUrl": "https://anjoman.ai"
+    },
+    "result": {
+      "intent": "WEB_SEARCH_GENERAL",
+      "kind": "judgment",
+      "params": [
+        "query"
+      ],
+      "fields": [
+        "answer",
+        "sources",
+        "brief"
+      ]
+    }
+  }
+}

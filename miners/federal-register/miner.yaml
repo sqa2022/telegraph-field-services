@@ -1,0 +1,99 @@
+version: '1'
+kind: miner
+slug: federal-register
+name: Federal Register notices
+protocol: generic
+description: Search US Federal Register notices and rule publications in reverse date order.
+base_url: https://www.federalregister.gov
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - conditions_term
+  - per_page
+  - order
+  properties:
+    conditions_term:
+      type: string
+      example: railroad
+      minLength: 1
+      maxLength: 256
+    per_page:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    order:
+      type: string
+      default: newest
+      enum:
+      - newest
+output_schema:
+  type: object
+  required:
+  - results
+  properties:
+    results:
+      type: array
+endpoints:
+- path: /federal-register
+  external_path: /api/v1/documents.json
+  method: GET
+  description: Search US Federal Register notices and rule publications in reverse date order.
+  intents:
+  - NEWS_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: conditions_term
+        type: string
+        description: Extract only the requested lookup value. Search US Federal Register notices and rule publications
+          in reverse date order. Use the format <value> as in railroad.
+        intents:
+        - '*'
+      - name: per_page
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: order
+        type: string
+        description: Fixed upstream value newest.
+        intents:
+        - '*'
+  param_map:
+    conditions_term: conditions[term]
+semantics:
+  supported_intents:
+  - NEWS_SEARCH_GENERAL
+intent_mapping:
+  NEWS_SEARCH_GENERAL:
+    endpoint: /federal-register
+    input:
+      conditions_term:
+        from: query
+        how: Extract only the requested lookup value. Search US Federal Register notices and rule publications
+          in reverse date order. Use the format <value> as in railroad.
+      per_page:
+        from: const
+        value: '5'
+      order:
+        from: const
+        value: newest
+    output:
+      answer:
+        path: results
+        how: Search US Federal Register notices and rule publications in reverse date order. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use title and html_url from the same record. State when no record
+          matches.
+      brief:
+        path: results
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: results
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          html_url. Search US Federal Register notices and rule publications in reverse date order.

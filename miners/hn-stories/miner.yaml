@@ -1,0 +1,97 @@
+version: '1'
+kind: miner
+slug: hn-stories
+name: Hacker News stories
+protocol: generic
+description: Search recent technology submissions; distinguish a discussion from the original article.
+base_url: https://hn.algolia.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - query
+  - tags
+  - hitsPerPage
+  properties:
+    query:
+      type: string
+      example: compiler
+      minLength: 1
+      maxLength: 256
+    tags:
+      type: string
+      default: story
+      enum:
+      - story
+    hitsPerPage:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - hits
+  properties:
+    hits:
+      type: array
+endpoints:
+- path: /hn-stories
+  external_path: /api/v1/search_by_date
+  method: GET
+  description: Search recent technology submissions; distinguish a discussion from the original article.
+  intents:
+  - NEWS_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Search recent technology submissions; distinguish
+          a discussion from the original article. Use the format <value> as in compiler.
+        intents:
+        - '*'
+      - name: tags
+        type: string
+        description: Fixed upstream value story.
+        intents:
+        - '*'
+      - name: hitsPerPage
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - NEWS_SEARCH_GENERAL
+intent_mapping:
+  NEWS_SEARCH_GENERAL:
+    endpoint: /hn-stories
+    input:
+      query:
+        from: query
+        how: Extract only the requested lookup value. Search recent technology submissions; distinguish a discussion
+          from the original article. Use the format <value> as in compiler.
+      tags:
+        from: const
+        value: story
+      hitsPerPage:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: hits
+        how: Search recent technology submissions; distinguish a discussion from the original article. Match
+          the requested entity before answering. Prefer exact names or identifiers over the first hit. Include
+          the relevant value, units and date where present. Use title and url from the same record. State when
+          no record matches.
+      brief:
+        path: hits
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: hits
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          url. Search recent technology submissions; distinguish a discussion from the original article.

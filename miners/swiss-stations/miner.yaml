@@ -1,0 +1,82 @@
+version: '1'
+kind: miner
+slug: swiss-stations
+name: Swiss station index
+protocol: generic
+description: Resolve Swiss public transport stop names to station identifiers and coordinates.
+base_url: https://transport.opendata.ch
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - query
+  - type
+  properties:
+    query:
+      type: string
+      example: Zurich
+      minLength: 1
+      maxLength: 256
+    type:
+      type: string
+      default: station
+      enum:
+      - station
+output_schema:
+  type: object
+  required:
+  - stations
+  properties:
+    stations:
+      type: array
+endpoints:
+- path: /swiss-stations
+  external_path: /v1/locations
+  method: GET
+  description: Resolve Swiss public transport stop names to station identifiers and coordinates.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Resolve Swiss public transport stop names to
+          station identifiers and coordinates. Use the format <value> as in Zurich.
+        intents:
+        - '*'
+      - name: type
+        type: string
+        description: Fixed upstream value station.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /swiss-stations
+    input:
+      query:
+        from: question
+        how: Extract only the requested lookup value. Resolve Swiss public transport stop names to station
+          identifiers and coordinates. Use the format <value> as in Zurich.
+      type:
+        from: const
+        value: station
+    output:
+      answer:
+        path: stations
+        how: Resolve Swiss public transport stop names to station identifiers and coordinates. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use name and id from the same record. State when no record matches.
+      brief:
+        path: stations
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: stations
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Resolve Swiss public transport stop names to station identifiers and coordinates.

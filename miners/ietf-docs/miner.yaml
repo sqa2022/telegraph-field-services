@@ -1,0 +1,89 @@
+version: '1'
+kind: miner
+slug: ietf-docs
+name: IETF standards tracker
+protocol: generic
+description: Look up a technical standard by RFC slug like rfc9110. Resolve the record at https://datatracker.ietf.org/doc/
+  followed by its name.
+base_url: https://datatracker.ietf.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - name
+  - format
+  properties:
+    name:
+      type: string
+      example: rfc9110
+      minLength: 1
+      maxLength: 256
+      pattern: ^rfc[0-9]+$
+    format:
+      type: string
+      default: json
+      enum:
+      - json
+output_schema:
+  type: object
+  required:
+  - objects
+  properties:
+    objects:
+      type: array
+endpoints:
+- path: /ietf-docs
+  external_path: /api/v1/doc/document/
+  method: GET
+  description: Look up a technical standard by RFC slug like rfc9110. Resolve the record at https://datatracker.ietf.org/doc/
+    followed by its name.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: name
+        type: string
+        description: Extract only the requested lookup value. Look up a technical standard by RFC slug like
+          rfc9110. Resolve the record at https://datatracker.ietf.org/doc/ followed by its name. Use the format
+          lowercase as in rfc9110.
+        intents:
+        - '*'
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /ietf-docs
+    input:
+      name:
+        from: question
+        how: Extract only the requested lookup value. Look up a technical standard by RFC slug like rfc9110.
+          Resolve the record at https://datatracker.ietf.org/doc/ followed by its name. Use the format lowercase
+          as in rfc9110.
+      format:
+        from: const
+        value: json
+    output:
+      answer:
+        path: objects
+        how: Look up a technical standard by RFC slug like rfc9110. Resolve the record at https://datatracker.ietf.org/doc/
+          followed by its name. Match the requested entity before answering. Prefer exact names or identifiers
+          over the first hit. Include the relevant value, units and date where present. Use title and name
+          from the same record. State when no record matches.
+      brief:
+        path: objects
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: objects
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          name. Look up a technical standard by RFC slug like rfc9110. Resolve the record at https://datatracker.ietf.org/doc/
+          followed by its name.

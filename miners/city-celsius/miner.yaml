@@ -1,0 +1,76 @@
+version: '1'
+kind: miner
+slug: city-celsius
+name: City weather report
+protocol: generic
+description: Report current temperature in Celsius for a named place using the resolved location.
+base_url: https://wttr.in
+rate_limit_per_sec: 1
+cache_ttl_sec: 15
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  - format
+  properties:
+    lookup:
+      type: string
+      example: Lisbon
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+    format:
+      type: string
+      default: j1
+      enum:
+      - j1
+output_schema:
+  type: object
+  required:
+  - current_condition
+  properties:
+    current_condition:
+      type: array
+  description: Report current temperature in Celsius for a named place using the resolved location.
+endpoints:
+- path: /city-celsius
+  external_path: /{lookup}
+  method: GET
+  description: Report current temperature in Celsius for a named place using the resolved location.
+  intents:
+  - WEATHER_CHECK_TEMPERATURE
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Report current temperature in Celsius for a named
+          place using the resolved location. Use the format <value> as in Lisbon.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: format
+        type: string
+        description: Fixed upstream value j1.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEATHER_CHECK_TEMPERATURE
+intent_mapping:
+  WEATHER_CHECK_TEMPERATURE:
+    endpoint: /city-celsius
+    input:
+      lookup:
+        from: location
+        how: Extract only the requested lookup value. Report current temperature in Celsius for a named place
+          using the resolved location. Use the format <value> as in Lisbon.
+      format:
+        from: const
+        value: j1
+    output:
+      temperature_c:
+        path: current_condition.0.temp_C

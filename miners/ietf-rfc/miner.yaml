@@ -1,0 +1,70 @@
+version: '1'
+kind: miner
+slug: ietf-rfc
+name: RFC Editor publication facts
+protocol: generic
+description: Check RFC authorship, date and status using an RFC slug like rfc9110. Resolve the identifier at
+  https://www.rfc-editor.org/rfc/.
+base_url: https://www.rfc-editor.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: rfc8259.json
+      minLength: 1
+      maxLength: 256
+      pattern: ^rfc[0-9]+\.json$
+output_schema:
+  type: object
+endpoints:
+- path: /ietf-rfc
+  external_path: /rfc/{lookup}
+  method: GET
+  description: Check RFC authorship, date and status using an RFC slug like rfc9110. Resolve the identifier
+    at https://www.rfc-editor.org/rfc/.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Check RFC authorship, date and status using an
+          RFC slug like rfc9110. Resolve the identifier at https://www.rfc-editor.org/rfc/. Use the format
+          lowercase.json as in rfc8259.json.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /ietf-rfc
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Check RFC authorship, date and status using an RFC slug
+          like rfc9110. Resolve the identifier at https://www.rfc-editor.org/rfc/. Use the format lowercase.json
+          as in rfc8259.json.
+    output:
+      answer:
+        path: '*'
+        how: Check RFC authorship, date and status using an RFC slug like rfc9110. Resolve the identifier at
+          https://www.rfc-editor.org/rfc/. Match the requested entity before answering. Prefer exact names
+          or identifiers over the first hit. Include the relevant value, units and date where present. Use
+          title and doc_id from the same record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          doc_id. Check RFC authorship, date and status using an RFC slug like rfc9110. Resolve the identifier
+          at https://www.rfc-editor.org/rfc/.

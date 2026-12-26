@@ -1,0 +1,78 @@
+version: '1'
+kind: miner
+slug: elixir-index
+name: Hex package directory
+protocol: generic
+description: Find Erlang and Elixir packages by keyword, ordered by downloads.
+base_url: https://hex.pm
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - search
+  - sort
+  properties:
+    search:
+      type: string
+      example: ecto
+      minLength: 1
+      maxLength: 256
+    sort:
+      type: string
+      default: downloads
+      enum:
+      - downloads
+output_schema:
+  type: array
+  items: {}
+endpoints:
+- path: /elixir-index
+  external_path: /api/packages
+  method: GET
+  description: Find Erlang and Elixir packages by keyword, ordered by downloads.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: search
+        type: string
+        description: Extract only the requested lookup value. Find Erlang and Elixir packages by keyword, ordered
+          by downloads. Use the format <value> as in ecto.
+        intents:
+        - '*'
+      - name: sort
+        type: string
+        description: Fixed upstream value downloads.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /elixir-index
+    input:
+      search:
+        from: query
+        how: Extract only the requested lookup value. Find Erlang and Elixir packages by keyword, ordered by
+          downloads. Use the format <value> as in ecto.
+      sort:
+        from: const
+        value: downloads
+    output:
+      answer:
+        path: '*'
+        how: Find Erlang and Elixir packages by keyword, ordered by downloads. Match the requested entity before
+          answering. Prefer exact names or identifiers over the first hit. Include the relevant value, units
+          and date where present. Use name and html_url from the same record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          html_url. Find Erlang and Elixir packages by keyword, ordered by downloads.

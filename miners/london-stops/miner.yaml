@@ -1,0 +1,85 @@
+version: '1'
+kind: miner
+slug: london-stops
+name: Transport for London stop finder
+protocol: generic
+description: Identify London transport stops and modes by stop name.
+base_url: https://api.tfl.gov.uk
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  - maxResults
+  properties:
+    lookup:
+      type: string
+      example: Waterloo
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+    maxResults:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - matches
+  properties:
+    matches:
+      type: array
+endpoints:
+- path: /london-stops
+  external_path: /StopPoint/Search/{lookup}
+  method: GET
+  description: Identify London transport stops and modes by stop name.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Identify London transport stops and modes by
+          stop name. Use the format <value> as in Waterloo.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: maxResults
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /london-stops
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Identify London transport stops and modes by stop name.
+          Use the format <value> as in Waterloo.
+      maxResults:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: matches
+        how: Identify London transport stops and modes by stop name. Match the requested entity before answering.
+          Prefer exact names or identifiers over the first hit. Include the relevant value, units and date
+          where present. Use name and id from the same record. State when no record matches.
+      brief:
+        path: matches
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: matches
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Identify London transport stops and modes by stop name.

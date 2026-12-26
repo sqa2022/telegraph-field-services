@@ -1,0 +1,62 @@
+version: '1'
+kind: miner
+slug: time-zones
+name: TimeAPI time zone check
+protocol: generic
+description: Check a current local time for a supplied IANA zone name including the region and city.
+base_url: https://timeapi.io
+rate_limit_per_sec: 1
+cache_ttl_sec: 15
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - timeZone
+  properties:
+    timeZone:
+      type: string
+      example: Europe/Paris
+      minLength: 1
+      maxLength: 256
+output_schema:
+  type: object
+endpoints:
+- path: /time-zones
+  external_path: /api/time/current/zone
+  method: GET
+  description: Check a current local time for a supplied IANA zone name including the region and city.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: timeZone
+        type: string
+        description: Return a valid IANA zone identifier such as Europe/Paris. Preserve the slash and capitalization.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /time-zones
+    input:
+      timeZone:
+        from: question
+        how: Return a valid IANA zone identifier such as Europe/Paris. Preserve the slash and capitalization.
+    output:
+      answer:
+        path: '*'
+        how: Check a current local time for a supplied IANA zone name including the region and city. Match
+          the requested entity before answering. Prefer exact names or identifiers over the first hit. Include
+          the relevant value, units and date where present. Use dateTime and timeZone from the same record.
+          State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching dateTime in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          timeZone. Check a current local time for a supplied IANA zone name including the region and city.

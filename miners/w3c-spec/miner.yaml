@@ -1,0 +1,65 @@
+version: '1'
+kind: miner
+slug: w3c-spec
+name: W3C recommendations
+protocol: generic
+description: Look up W3C specifications by short name. Report the title and shortlink.
+base_url: https://api.w3.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: css-grid-1
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+output_schema:
+  type: object
+endpoints:
+- path: /w3c-spec
+  external_path: /specifications/{lookup}
+  method: GET
+  description: Look up W3C specifications by short name. Report the title and shortlink.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Look up W3C specifications by short name. Report
+          the title and shortlink. Use the format lowercase as in css-grid-1.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /w3c-spec
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Look up W3C specifications by short name. Report the
+          title and shortlink. Use the format lowercase as in css-grid-1.
+    output:
+      answer:
+        path: '*'
+        how: Look up W3C specifications by short name. Report the title and shortlink. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use title and shortlink from the same record. State when no
+          record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          shortlink. Look up W3C specifications by short name. Report the title and shortlink.

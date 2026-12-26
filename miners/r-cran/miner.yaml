@@ -1,0 +1,70 @@
+version: '1'
+kind: miner
+slug: r-cran
+name: CRAN package metadata
+protocol: generic
+description: Resolve R package metadata from CRAN database using the case-sensitive package name. Cite https://cran.r-project.org/package=
+  followed by its name.
+base_url: https://crandb.r-pkg.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: ggplot2
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+output_schema:
+  type: object
+endpoints:
+- path: /r-cran
+  external_path: /{lookup}
+  method: GET
+  description: Resolve R package metadata from CRAN database using the case-sensitive package name. Cite https://cran.r-project.org/package=
+    followed by its name.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Resolve R package metadata from CRAN database
+          using the case-sensitive package name. Cite https://cran.r-project.org/package= followed by its name.
+          Use the format <value> as in ggplot2.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /r-cran
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Resolve R package metadata from CRAN database using the
+          case-sensitive package name. Cite https://cran.r-project.org/package= followed by its name. Use the
+          format <value> as in ggplot2.
+    output:
+      answer:
+        path: '*'
+        how: Resolve R package metadata from CRAN database using the case-sensitive package name. Cite https://cran.r-project.org/package=
+          followed by its name. Match the requested entity before answering. Prefer exact names or identifiers
+          over the first hit. Include the relevant value, units and date where present. Use Title and Version
+          from the same record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching Title in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          Version. Resolve R package metadata from CRAN database using the case-sensitive package name. Cite
+          https://cran.r-project.org/package= followed by its name.

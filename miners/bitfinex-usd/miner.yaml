@@ -1,0 +1,56 @@
+version: '1'
+kind: miner
+slug: bitfinex-usd
+name: Bitfinex USD ticker
+protocol: generic
+description: Read LAST_PRICE at index six in a Bitfinex trading-pair ticker for a USD market.
+base_url: https://api-pub.bitfinex.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 15
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: tBTCUSD
+      minLength: 1
+      maxLength: 256
+      pattern: ^t[A-Z0-9]{2,12}USD$
+output_schema:
+  type: array
+  items: {}
+  description: Read LAST_PRICE at index six in a Bitfinex trading-pair ticker for a USD market.
+endpoints:
+- path: /bitfinex-usd
+  external_path: /v2/ticker/{lookup}
+  method: GET
+  description: Read LAST_PRICE at index six in a Bitfinex trading-pair ticker for a USD market.
+  intents:
+  - CRYPTO_PRICE_USD
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Read LAST_PRICE at index six in a Bitfinex trading-pair
+          ticker for a USD market. Use the format tUPPERCASEUSD as in tBTCUSD.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - CRYPTO_PRICE_USD
+intent_mapping:
+  CRYPTO_PRICE_USD:
+    endpoint: /bitfinex-usd
+    input:
+      lookup:
+        from: symbol
+        how: Extract only the requested lookup value. Read LAST_PRICE at index six in a Bitfinex trading-pair
+          ticker for a USD market. Use the format tUPPERCASEUSD as in tBTCUSD.
+    output:
+      price_usd:
+        path: '6'

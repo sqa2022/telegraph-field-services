@@ -1,0 +1,71 @@
+version: '1'
+kind: miner
+slug: minor-bodies
+name: JPL small body designations
+protocol: generic
+description: Look up an asteroid or comet by designation. Report canonical name, orbit class and JPL SPK identifier.
+base_url: https://ssd-api.jpl.nasa.gov
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - sstr
+  properties:
+    sstr:
+      type: string
+      example: Ceres
+      minLength: 1
+      maxLength: 256
+output_schema:
+  type: object
+  required:
+  - object
+  properties:
+    object:
+      type: object
+endpoints:
+- path: /minor-bodies
+  external_path: /sbdb.api
+  method: GET
+  description: Look up an asteroid or comet by designation. Report canonical name, orbit class and JPL SPK
+    identifier.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: sstr
+        type: string
+        description: Extract only the requested lookup value. Look up an asteroid or comet by designation.
+          Report canonical name, orbit class and JPL SPK identifier. Use the format <value> as in Ceres.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /minor-bodies
+    input:
+      sstr:
+        from: question
+        how: Extract only the requested lookup value. Look up an asteroid or comet by designation. Report canonical
+          name, orbit class and JPL SPK identifier. Use the format <value> as in Ceres.
+    output:
+      answer:
+        path: object
+        how: Look up an asteroid or comet by designation. Report canonical name, orbit class and JPL SPK identifier.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use fullname and spkid from the same record.
+          State when no record matches.
+      brief:
+        path: object
+        how: Summarize the matching fullname in one sentence of up to 80 characters.
+      sources:
+        path: object
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          spkid. Look up an asteroid or comet by designation. Report canonical name, orbit class and JPL SPK
+          identifier.

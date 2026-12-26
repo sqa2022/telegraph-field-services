@@ -1,0 +1,70 @@
+version: '1'
+kind: miner
+slug: public-holidays
+name: Country public holidays
+protocol: generic
+description: Find upcoming public holidays for an ISO2 country. Check global flag and subdivisions before claiming
+  nationwide closure.
+base_url: https://date.nager.at
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: CA
+      minLength: 1
+      maxLength: 256
+      pattern: ^[A-Z]{2}$
+output_schema:
+  type: array
+  items: {}
+endpoints:
+- path: /public-holidays
+  external_path: /api/v3/NextPublicHolidays/{lookup}
+  method: GET
+  description: Find upcoming public holidays for an ISO2 country. Check global flag and subdivisions before
+    claiming nationwide closure.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Find upcoming public holidays for an ISO2 country.
+          Check global flag and subdivisions before claiming nationwide closure. Use the format UPPERCASE as
+          in CA.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /public-holidays
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Find upcoming public holidays for an ISO2 country. Check
+          global flag and subdivisions before claiming nationwide closure. Use the format UPPERCASE as in CA.
+    output:
+      answer:
+        path: '*'
+        how: Find upcoming public holidays for an ISO2 country. Check global flag and subdivisions before claiming
+          nationwide closure. Match the requested entity before answering. Prefer exact names or identifiers
+          over the first hit. Include the relevant value, units and date where present. Use name and date from
+          the same record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          date. Find upcoming public holidays for an ISO2 country. Check global flag and subdivisions before
+          claiming nationwide closure.

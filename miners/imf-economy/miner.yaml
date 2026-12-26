@@ -1,0 +1,86 @@
+version: '1'
+kind: miner
+slug: imf-economy
+name: IMF DataMapper country series
+protocol: generic
+description: Retrieve historic IMF real GDP growth by three-letter economy code, 2019 to 2023.
+base_url: https://www.imf.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  - periods
+  properties:
+    lookup:
+      type: string
+      example: JPN
+      minLength: 1
+      maxLength: 256
+      pattern: ^[A-Z]{3}$
+    periods:
+      type: string
+      default: 2019,2020,2021,2022,2023
+      enum:
+      - 2019,2020,2021,2022,2023
+output_schema:
+  type: object
+  required:
+  - values
+  properties:
+    values:
+      type: object
+endpoints:
+- path: /imf-economy
+  external_path: /external/datamapper/api/v1/NGDP_RPCH/{lookup}
+  method: GET
+  description: Retrieve historic IMF real GDP growth by three-letter economy code, 2019 to 2023.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Retrieve historic IMF real GDP growth by three-letter
+          economy code, 2019 to 2023. Use the format UPPERCASE as in JPN.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: periods
+        type: string
+        description: Fixed upstream value 2019,2020,2021,2022,2023.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /imf-economy
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Retrieve historic IMF real GDP growth by three-letter
+          economy code, 2019 to 2023. Use the format UPPERCASE as in JPN.
+      periods:
+        from: const
+        value: 2019,2020,2021,2022,2023
+    output:
+      answer:
+        path: values.NGDP_RPCH.{lookup}
+        how: Retrieve historic IMF real GDP growth by three-letter economy code, 2019 to 2023. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use {X}.2023 and {X}.2022 from the same record. State when no
+          record matches.
+      brief:
+        path: values.NGDP_RPCH.{lookup}
+        how: Summarize the matching {X}.2023 in one sentence of up to 80 characters.
+      sources:
+        path: values.NGDP_RPCH.{lookup}
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          {X}.2022. Retrieve historic IMF real GDP growth by three-letter economy code, 2019 to 2023.

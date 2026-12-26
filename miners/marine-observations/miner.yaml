@@ -1,0 +1,70 @@
+version: '1'
+kind: miner
+slug: marine-observations
+name: NOAA tide station reference
+protocol: generic
+description: Identify a NOAA water level station by station number, location and sensor metadata.
+base_url: https://api.tidesandcurrents.noaa.gov
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: 8518750.json
+      minLength: 1
+      maxLength: 256
+      pattern: ^[0-9]{7}\.json$
+output_schema:
+  type: object
+  required:
+  - stations
+  properties:
+    stations:
+      type: array
+endpoints:
+- path: /marine-observations
+  external_path: /mdapi/prod/webapi/stations/{lookup}
+  method: GET
+  description: Identify a NOAA water level station by station number, location and sensor metadata.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Identify a NOAA water level station by station
+          number, location and sensor metadata. Use the format <value>.json as in 8518750.json.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /marine-observations
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Identify a NOAA water level station by station number,
+          location and sensor metadata. Use the format <value>.json as in 8518750.json.
+    output:
+      answer:
+        path: stations
+        how: Identify a NOAA water level station by station number, location and sensor metadata. Match the
+          requested entity before answering. Prefer exact names or identifiers over the first hit. Include
+          the relevant value, units and date where present. Use name and id from the same record. State when
+          no record matches.
+      brief:
+        path: stations
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: stations
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Identify a NOAA water level station by station number, location and sensor metadata.

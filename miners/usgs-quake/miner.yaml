@@ -1,0 +1,83 @@
+version: '1'
+kind: miner
+slug: usgs-quake
+name: USGS event archive
+protocol: generic
+description: Resolve a seismic event by exact USGS ID, magnitude and UTC time using the preferred record.
+base_url: https://earthquake.usgs.gov
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - format
+  - eventid
+  properties:
+    format:
+      type: string
+      default: geojson
+      enum:
+      - geojson
+    eventid:
+      type: string
+      example: us1000gcii
+      minLength: 1
+      maxLength: 256
+      pattern: ^[a-z]{2,6}[a-z0-9]{4,20}$
+output_schema:
+  type: object
+  required:
+  - properties
+  properties:
+    properties:
+      type: object
+endpoints:
+- path: /usgs-quake
+  external_path: /fdsnws/event/1/query
+  method: GET
+  description: Resolve a seismic event by exact USGS ID, magnitude and UTC time using the preferred record.
+  intents:
+  - EVENT_OUTCOME_RESOLUTION_GENERAL
+  params:
+    query:
+      required:
+      - name: format
+        type: string
+        description: Fixed upstream value geojson.
+        intents:
+        - '*'
+      - name: eventid
+        type: string
+        description: Use only the explicit USGS event ID, such as us1000gcii. Leave absent if unavailable.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - EVENT_OUTCOME_RESOLUTION_GENERAL
+intent_mapping:
+  EVENT_OUTCOME_RESOLUTION_GENERAL:
+    endpoint: /usgs-quake
+    input:
+      format:
+        from: const
+        value: geojson
+      eventid:
+        from: event
+        how: Use only the explicit USGS event ID, such as us1000gcii. Leave absent if unavailable.
+    output:
+      event:
+        path: properties.title
+      outcome:
+        path: properties
+        how: Check the requested time, location and magnitude against the preferred USGS record. Require a
+          matching event ID. Treat insufficient evidence or a pending review as unresolved.
+      resolved_yes:
+        path: properties
+        how: Check the requested time, location and magnitude against the preferred USGS record. Require a
+          matching event ID. Treat insufficient evidence or a pending review as unresolved. Leave missing if
+          unresolved.
+      sources:
+        path: properties.url
+        how: Use the exact USGS event URL.

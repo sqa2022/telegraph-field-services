@@ -1,0 +1,98 @@
+version: '1'
+kind: miner
+slug: french-communes
+name: France municipality codes
+protocol: generic
+description: Identify French communes, INSEE codes, departments and published population. Match an exact spelling
+  before considering prefix matches.
+base_url: https://geo.api.gouv.fr
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - nom
+  - fields
+  - limit
+  properties:
+    nom:
+      type: string
+      example: Paris
+      minLength: 1
+      maxLength: 256
+    fields:
+      type: string
+      default: nom,code,population,codeDepartement
+      enum:
+      - nom,code,population,codeDepartement
+    limit:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: array
+  items: {}
+endpoints:
+- path: /french-communes
+  external_path: /communes
+  method: GET
+  description: Identify French communes, INSEE codes, departments and published population. Match an exact
+    spelling before considering prefix matches.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: nom
+        type: string
+        description: Extract only the requested lookup value. Identify French communes, INSEE codes, departments
+          and published population. Match an exact spelling before considering prefix matches. Use the format
+          <value> as in Paris.
+        intents:
+        - '*'
+      - name: fields
+        type: string
+        description: Fixed upstream value nom,code,population,codeDepartement.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /french-communes
+    input:
+      nom:
+        from: question
+        how: Extract only the requested lookup value. Identify French communes, INSEE codes, departments and
+          published population. Match an exact spelling before considering prefix matches. Use the format <value>
+          as in Paris.
+      fields:
+        from: const
+        value: nom,code,population,codeDepartement
+      limit:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: '*'
+        how: Identify French communes, INSEE codes, departments and published population. Match an exact spelling
+          before considering prefix matches. Match the requested entity before answering. Prefer exact names
+          or identifiers over the first hit. Include the relevant value, units and date where present. Use
+          nom and code from the same record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching nom in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          code. Identify French communes, INSEE codes, departments and published population. Match an exact
+          spelling before considering prefix matches.

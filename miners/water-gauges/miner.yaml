@@ -1,0 +1,86 @@
+version: '1'
+kind: miner
+slug: water-gauges
+name: USGS gauge metadata
+protocol: generic
+description: Resolve a USGS gauge number to a named monitoring location and elevation reference.
+base_url: https://api.waterdata.usgs.gov
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  - f
+  properties:
+    lookup:
+      type: string
+      example: USGS-01646500
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+    f:
+      type: string
+      default: json
+      enum:
+      - json
+output_schema:
+  type: object
+  required:
+  - properties
+  properties:
+    properties:
+      type: object
+endpoints:
+- path: /water-gauges
+  external_path: /ogcapi/v0/collections/monitoring-locations/items/{lookup}
+  method: GET
+  description: Resolve a USGS gauge number to a named monitoring location and elevation reference.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Resolve a USGS gauge number to a named monitoring
+          location and elevation reference. Use the format USGS-<value> as in USGS-01646500.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: f
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /water-gauges
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Resolve a USGS gauge number to a named monitoring location
+          and elevation reference. Use the format USGS-<value> as in USGS-01646500.
+      f:
+        from: const
+        value: json
+    output:
+      answer:
+        path: properties
+        how: Resolve a USGS gauge number to a named monitoring location and elevation reference. Match the
+          requested entity before answering. Prefer exact names or identifiers over the first hit. Include
+          the relevant value, units and date where present. Use monitoring_location_name and id from the same
+          record. State when no record matches.
+      brief:
+        path: properties
+        how: Summarize the matching monitoring_location_name in one sentence of up to 80 characters.
+      sources:
+        path: properties
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Resolve a USGS gauge number to a named monitoring location and elevation reference.

@@ -1,0 +1,5136 @@
+[
+  {
+    "slug": "arch-packages",
+    "name": "Arch Linux official repositories",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find Arch Linux packages, repositories and upstream links.",
+    "sha256": "dfe969f61db8b5d3545b3393fc2a7d6bdcfc4e3bbff15171ef679e12a4c343a8",
+    "root": "results",
+    "key": "pkgname",
+    "ref": "url",
+    "examples": [
+      {
+        "input": "inkscape",
+        "arguments": {
+          "q": "inkscape"
+        },
+        "at": "2026-12-26T04:46:58.279592+00:00",
+        "ms": 5953,
+        "bytes": 5205,
+        "url": "https://archlinux.org/packages/search/json/?q=inkscape",
+        "sample": "inkscape"
+      },
+      {
+        "input": "vlc",
+        "arguments": {
+          "q": "vlc"
+        },
+        "at": "2026-12-26T04:47:06.693820+00:00",
+        "ms": 7203,
+        "bytes": 177303,
+        "url": "https://archlinux.org/packages/search/json/?q=vlc",
+        "sample": "libvlc"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "aviation-observations",
+    "name": "Aviation Weather Center observations",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Retrieve the latest reported METAR for an exact four-letter station code for historical or research reference.",
+    "sha256": "ae45db57098f1f2132ad2e47d7773f16f4c9a286373f499dde416f79462a4b57",
+    "root": "",
+    "key": "rawOb",
+    "ref": "icaoId",
+    "examples": [
+      {
+        "input": "KJFK",
+        "arguments": {
+          "ids": "KJFK",
+          "format": "json"
+        },
+        "at": "2026-12-26T04:49:49.101154+00:00",
+        "ms": 5094,
+        "bytes": 508,
+        "url": "https://aviationweather.gov/api/data/metar?ids=KJFK&format=json",
+        "sample": "METAR KJFK 260351Z 28014G24KT 10SM FEW050 02/M07 A3020 RMK AO2 PK WND 26028/0327 SLP"
+      },
+      {
+        "input": "EGLL",
+        "arguments": {
+          "ids": "EGLL",
+          "format": "json"
+        },
+        "at": "2026-12-26T04:49:57.268771+00:00",
+        "ms": 6969,
+        "bytes": 485,
+        "url": "https://aviationweather.gov/api/data/metar?ids=EGLL&format=json",
+        "sample": "METAR EGLL 260420Z AUTO 22011KT 9999 -RA BKN013 BKN017 12/10 Q1025"
+      }
+    ],
+    "parameter": [
+      "ids",
+      "{X}"
+    ]
+  },
+  {
+    "slug": "bank-poland",
+    "name": "National Bank of Poland daily fixings",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Look up the NBP daily PLN reference fixing for a specified currency code. Return the publication date and PLN per unit.",
+    "sha256": "e06b2977e1322e831f634839b94e594a3d44b9736b7e349eeff060980b010985",
+    "root": "rates",
+    "key": "mid",
+    "ref": "effectiveDate",
+    "examples": [
+      {
+        "input": "usd",
+        "arguments": {
+          "lookup": "usd",
+          "format": "json"
+        },
+        "at": "2026-12-26T04:47:58.060861+00:00",
+        "ms": 6000,
+        "bytes": 134,
+        "url": "https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json",
+        "sample": "4.1542"
+      },
+      {
+        "input": "eur",
+        "arguments": {
+          "lookup": "eur",
+          "format": "json"
+        },
+        "at": "2026-12-26T04:48:04.682729+00:00",
+        "ms": 5422,
+        "bytes": 120,
+        "url": "https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json",
+        "sample": "4.4388"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{l}"
+    ]
+  },
+  {
+    "slug": "bitfinex-usd",
+    "name": "Bitfinex USD ticker",
+    "intent": "CRYPTO_PRICE_USD",
+    "note": "Read LAST_PRICE at index six in a Bitfinex trading-pair ticker for a USD market.",
+    "sha256": "1a71193c2ec9a8bb16b690861e1dabe28742e9358446f3aa3a4660eb53bf4cce",
+    "root": "",
+    "key": "6",
+    "ref": "7",
+    "examples": [
+      {
+        "input": "BTC",
+        "arguments": {
+          "lookup": "tBTCUSD"
+        },
+        "at": "2026-12-26T04:47:43.924941+00:00",
+        "ms": 4734,
+        "bytes": 99,
+        "url": "https://api-pub.bitfinex.com/v2/ticker/tBTCUSD",
+        "sample": "48985"
+      },
+      {
+        "input": "ETH",
+        "arguments": {
+          "lookup": "tETHUSD"
+        },
+        "at": "2026-12-26T04:47:49.856724+00:00",
+        "ms": 4719,
+        "bytes": 110,
+        "url": "https://api-pub.bitfinex.com/v2/ticker/tETHUSD",
+        "sample": "1558.1"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "t{X}USD"
+    ]
+  },
+  {
+    "slug": "bitso-book",
+    "name": "Bitso USD market",
+    "intent": "CRYPTO_PRICE_USD",
+    "note": "Report Bitso's last trade on an actual USD book.",
+    "sha256": "dc66b3e26d6518ba053793b8d78292012e0481a01f1a26a518544cb40b3e115c",
+    "root": "payload",
+    "key": "last",
+    "ref": "created_at",
+    "examples": [
+      {
+        "input": "btc",
+        "arguments": {
+          "book": "btc_usd"
+        },
+        "at": "2026-12-26T04:47:49.079344+00:00",
+        "ms": 5063,
+        "bytes": 293,
+        "url": "https://api.bitso.com/v3/ticker/?book=btc_usd",
+        "sample": "48950"
+      },
+      {
+        "input": "eth",
+        "arguments": {
+          "book": "eth_usd"
+        },
+        "at": "2026-12-26T04:47:55.243438+00:00",
+        "ms": 4953,
+        "bytes": 293,
+        "url": "https://api.bitso.com/v3/ticker/?book=eth_usd",
+        "sample": "1557.4"
+      }
+    ],
+    "parameter": [
+      "book",
+      "{l}_usd"
+    ]
+  },
+  {
+    "slug": "bitstamp-usd",
+    "name": "Bitstamp USD trades",
+    "intent": "CRYPTO_PRICE_USD",
+    "note": "Last USD trade for a Bitstamp-listed asset.",
+    "sha256": "30c7832add5ba79bf5766333ecafdfc19410e5fc057ccecb696cdf1eac2dccd5",
+    "root": "",
+    "key": "last",
+    "ref": "timestamp",
+    "examples": [
+      {
+        "input": "btc",
+        "arguments": {
+          "lookup": "btcusd"
+        },
+        "at": "2026-12-26T04:47:44.039373+00:00",
+        "ms": 4969,
+        "bytes": 256,
+        "url": "https://www.bitstamp.net/api/v2/ticker/btcusd/",
+        "sample": "48930.43"
+      },
+      {
+        "input": "eth",
+        "arguments": {
+          "lookup": "ethusd"
+        },
+        "at": "2026-12-26T04:47:49.955658+00:00",
+        "ms": 4718,
+        "bytes": 247,
+        "url": "https://www.bitstamp.net/api/v2/ticker/ethusd/",
+        "sample": "1556.72"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{l}usd"
+    ]
+  },
+  {
+    "slug": "books-shelf",
+    "name": "Open Library book editions",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Resolve book titles and original publication years. Link keys relative to https://openlibrary.org.",
+    "sha256": "e354f3da095139872bea0f5e1238246c6957cbba554af51f36d6d03ec3d93594",
+    "root": "docs",
+    "key": "title",
+    "ref": "key",
+    "examples": [
+      {
+        "input": "urban planning",
+        "arguments": {
+          "q": "urban planning",
+          "limit": "5",
+          "fields": "title,author_name,first_publish_year,key,isbn",
+          "language": "eng"
+        },
+        "at": "2026-12-26T04:44:17.239363+00:00",
+        "ms": 8047,
+        "bytes": 1939,
+        "url": "https://openlibrary.org/search.json?q=urban%20planning&limit=5&fields=title,author_name,first_publish_year,key,isbn&language=eng",
+        "sample": "Contemporary urban planning"
+      },
+      {
+        "input": "computer graphics",
+        "arguments": {
+          "q": "computer graphics",
+          "limit": "5",
+          "fields": "title,author_name,first_publish_year,key,isbn",
+          "language": "eng"
+        },
+        "at": "2026-12-26T04:44:25.748995+00:00",
+        "ms": 7297,
+        "bytes": 1303,
+        "url": "https://openlibrary.org/search.json?q=computer%20graphics&limit=5&fields=title,author_name,first_publish_year,key,isbn&language=eng",
+        "sample": "Mathematical Elements for Computer Graphics"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "brasil-places",
+    "name": "Brazil IBGE municipalities",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Look up municipality name and containing region by numeric IBGE code.",
+    "sha256": "168d33c17c4aa8cb022f71ffa1a292c7553409df7f28bbadaf92b76c5fdaaac6",
+    "root": "",
+    "key": "nome",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "3550308",
+        "arguments": {
+          "lookup": "3550308"
+        },
+        "at": "2026-12-26T04:49:34.024604+00:00",
+        "ms": 5234,
+        "bytes": 444,
+        "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3550308",
+        "sample": "São Paulo"
+      },
+      {
+        "input": "3304557",
+        "arguments": {
+          "lookup": "3304557"
+        },
+        "at": "2026-12-26T04:49:40.876077+00:00",
+        "ms": 5641,
+        "bytes": 472,
+        "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3304557",
+        "sample": "Rio de Janeiro"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "brew-formulas",
+    "name": "Homebrew formula metadata",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Look up a Homebrew formula by exact name for its stable release, license and project homepage.",
+    "sha256": "056865ac7338447475d1f5f13ef7c0ac5a40e24bb1cbcff85069186a3dd24da9",
+    "root": "",
+    "key": "name",
+    "ref": "homepage",
+    "examples": [
+      {
+        "input": "jq",
+        "arguments": {
+          "lookup": "jq.json"
+        },
+        "at": "2026-12-26T04:46:55.972033+00:00",
+        "ms": 5203,
+        "bytes": 4547,
+        "url": "https://formulae.brew.sh/api/formula/jq.json",
+        "sample": "jq"
+      },
+      {
+        "input": "ripgrep",
+        "arguments": {
+          "lookup": "ripgrep.json"
+        },
+        "at": "2026-12-26T04:47:02.385435+00:00",
+        "ms": 5203,
+        "bytes": 4000,
+        "url": "https://formulae.brew.sh/api/formula/ripgrep.json",
+        "sample": "ripgrep"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{l}.json"
+    ]
+  },
+  {
+    "slug": "bus-stops",
+    "name": "Norway transit geocoder",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Find named Norwegian public transportation stops and their national identifiers.",
+    "sha256": "7c4295e2be5b1a77084930898fa0f172356160a54d7c63db9c975d2064883cc4",
+    "root": "features",
+    "key": "properties.name",
+    "ref": "properties.id",
+    "examples": [
+      {
+        "input": "Bergen",
+        "arguments": {
+          "text": "Bergen",
+          "size": "4"
+        },
+        "at": "2026-12-26T04:49:50.531754+00:00",
+        "ms": 7313,
+        "bytes": 2918,
+        "url": "https://api.entur.io/geocoder/v1/autocomplete?text=Bergen&size=4",
+        "sample": "Bergen"
+      },
+      {
+        "input": "Trondheim",
+        "arguments": {
+          "text": "Trondheim",
+          "size": "4"
+        },
+        "at": "2026-12-26T04:49:57.574325+00:00",
+        "ms": 5828,
+        "bytes": 3035,
+        "url": "https://api.entur.io/geocoder/v1/autocomplete?text=Trondheim&size=4",
+        "sample": "Trondheim"
+      }
+    ],
+    "parameter": [
+      "text",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "canada-datasets",
+    "name": "Canadian open government data",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find Canadian government datasets. Link IDs at https://open.canada.ca/data/en/dataset/.",
+    "sha256": "4f20598d7eb627f6e7e40070a2e801e36f976732995d54c21fc70accf4a9f299",
+    "root": "result.results",
+    "key": "title",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "forestry",
+        "arguments": {
+          "q": "forestry",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:44:52.577312+00:00",
+        "ms": 6344,
+        "bytes": 31150,
+        "url": "https://open.canada.ca/data/api/3/action/package_search?q=forestry&rows=4",
+        "sample": "National Forestry Database"
+      },
+      {
+        "input": "aviation",
+        "arguments": {
+          "q": "aviation",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:45:00.055963+00:00",
+        "ms": 6281,
+        "bytes": 58020,
+        "url": "https://open.canada.ca/data/api/3/action/package_search?q=aviation&rows=4",
+        "sample": "Monthly aviation occurrence statistics"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "canada-fixing",
+    "name": "Bank of Canada USD CAD",
+    "intent": "FX_NOW_CAD",
+    "note": "Bank of Canada latest published USD to CAD daily rate, CAD per dollar. Not intraday.",
+    "sha256": "8b5f442f0d18e70f6b4bd54edd51a134a50c820b44aa901fc96841c592fbbe4b",
+    "root": "observations",
+    "key": "FXUSDCAD.v",
+    "ref": "d",
+    "examples": [
+      {
+        "input": "CAD",
+        "arguments": {
+          "recent": "1"
+        },
+        "at": "2026-12-26T04:47:31.917540+00:00",
+        "ms": 4907,
+        "bytes": 695,
+        "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=1",
+        "sample": "1.4339"
+      },
+      {
+        "input": "CAD",
+        "arguments": {
+          "recent": "1"
+        },
+        "at": "2026-12-26T04:47:37.863956+00:00",
+        "ms": 4735,
+        "bytes": 695,
+        "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=1",
+        "sample": "1.4339"
+      }
+    ]
+  },
+  {
+    "slug": "chicago-art",
+    "name": "Art Institute of Chicago collection",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find artworks by title or artist. Link to https://www.artic.edu/artworks/ followed by the record ID.",
+    "sha256": "5eaa958d0d9dd62cfeb2a74e6b77e2ea5f9946d7532bb832c90bc4d21a730c4c",
+    "root": "data",
+    "key": "title",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "Monet",
+        "arguments": {
+          "q": "Monet",
+          "limit": "5",
+          "fields": "id,title,artist_display,date_display"
+        },
+        "at": "2026-12-26T04:44:25.722591+00:00",
+        "ms": 6203,
+        "bytes": 1414,
+        "url": "https://api.artic.edu/api/v1/artworks/search?q=Monet&limit=5&fields=id,title,artist_display,date_display",
+        "sample": "Water Lilies"
+      },
+      {
+        "input": "Bauhaus",
+        "arguments": {
+          "q": "Bauhaus",
+          "limit": "5",
+          "fields": "id,title,artist_display,date_display"
+        },
+        "at": "2026-12-26T04:44:32.081481+00:00",
+        "ms": 5156,
+        "bytes": 1677,
+        "url": "https://api.artic.edu/api/v1/artworks/search?q=Bauhaus&limit=5&fields=id,title,artist_display,date_display",
+        "sample": "Festival of the Lanterns, Bauhaus"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "city-celsius",
+    "name": "City weather report",
+    "intent": "WEATHER_CHECK_TEMPERATURE",
+    "note": "Report current temperature in Celsius for a named place using the resolved location.",
+    "sha256": "a8649d92ba2b0ca00b06eb1b1aa03a7944659193f3ba382f970797321a839600",
+    "root": "current_condition",
+    "key": "temp_C",
+    "ref": "observation_time",
+    "examples": [
+      {
+        "input": "Lisbon",
+        "arguments": {
+          "lookup": "Lisbon",
+          "format": "j1"
+        },
+        "at": "2026-12-26T04:49:53.058203+00:00",
+        "ms": 6156,
+        "bytes": 39346,
+        "url": "https://wttr.in/Lisbon?format=j1",
+        "sample": "9"
+      },
+      {
+        "input": "Helsinki",
+        "arguments": {
+          "lookup": "Helsinki",
+          "format": "j1"
+        },
+        "at": "2026-12-26T04:50:01.644598+00:00",
+        "ms": 7375,
+        "bytes": 39837,
+        "url": "https://wttr.in/Helsinki?format=j1",
+        "sample": "4"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "cleveland-art",
+    "name": "Cleveland art provenance",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Research museum records by material, artist or subject, noting uncertain attribution.",
+    "sha256": "780f82458fcaf79c9b28e31784f62416d3f0d734080771bfeb1df914caa598a3",
+    "root": "data",
+    "key": "title",
+    "ref": "url",
+    "examples": [
+      {
+        "input": "landscape",
+        "arguments": {
+          "q": "landscape",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:44:29.585867+00:00",
+        "ms": 6171,
+        "bytes": 49240,
+        "url": "https://openaccess-api.clevelandart.org/api/artworks/?q=landscape&limit=4",
+        "sample": "Virgin and Child in a Landscape"
+      },
+      {
+        "input": "ceramic",
+        "arguments": {
+          "q": "ceramic",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:44:37.205013+00:00",
+        "ms": 6406,
+        "bytes": 53021,
+        "url": "https://openaccess-api.clevelandart.org/api/artworks/?q=ceramic&limit=4",
+        "sample": "Prayer Niche (Mihrab)"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "coinbase-spot",
+    "name": "Coinbase dollar spot",
+    "intent": "CRYPTO_PRICE_USD",
+    "note": "Return a Coinbase USD spot quote from one uppercase ticker.",
+    "sha256": "b7302a245bcfe10eb3d5b366a3a6005325cc4e88a4b265892e4779ccf8218828",
+    "root": "data",
+    "key": "amount",
+    "ref": "currency",
+    "examples": [
+      {
+        "input": "BTC",
+        "arguments": {
+          "lookup": "BTC-USD"
+        },
+        "at": "2026-12-26T04:47:31.982178+00:00",
+        "ms": 4953,
+        "bytes": 60,
+        "url": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
+        "sample": "48921.77"
+      },
+      {
+        "input": "ETH",
+        "arguments": {
+          "lookup": "ETH-USD"
+        },
+        "at": "2026-12-26T04:47:38.083432+00:00",
+        "ms": 4890,
+        "bytes": 59,
+        "url": "https://api.coinbase.com/v2/prices/ETH-USD/spot",
+        "sample": "1556.62"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{X}-USD"
+    ]
+  },
+  {
+    "slug": "coinlore-ticker",
+    "name": "CoinLore asset table",
+    "intent": "FINANCIAL_DATA_GENERAL",
+    "note": "Find the asset with an explicit CoinLore numeric ticker ID. Return name, USD market cap and reported volume.",
+    "sha256": "66c1262f4ca6fce74241b2cb4078b6a7e93fc1e8c0b9cf8e8d7eb15c08d4cc90",
+    "root": "",
+    "key": "name",
+    "ref": "symbol",
+    "examples": [
+      {
+        "input": "90",
+        "arguments": {
+          "id": "90"
+        },
+        "at": "2026-12-26T04:47:46.922880+00:00",
+        "ms": 6485,
+        "bytes": 359,
+        "url": "https://api.coinlore.net/api/ticker/?id=90",
+        "sample": "Bitcoin"
+      },
+      {
+        "input": "80",
+        "arguments": {
+          "id": "80"
+        },
+        "at": "2026-12-26T04:47:53.234424+00:00",
+        "ms": 5094,
+        "bytes": 368,
+        "url": "https://api.coinlore.net/api/ticker/?id=80",
+        "sample": "Ethereum"
+      }
+    ],
+    "parameter": [
+      "id",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "commons-assets",
+    "name": "Wikimedia Commons file search",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find Wikimedia Commons media file pages. Link page keys under https://commons.wikimedia.org/wiki/.",
+    "sha256": "c107fcf603aaeb2bd4829c0fd2d8a40a234dff226ac752fd2f65d26f1aa93b6d",
+    "root": "pages",
+    "key": "title",
+    "ref": "key",
+    "examples": [
+      {
+        "input": "viaduct",
+        "arguments": {
+          "q": "viaduct",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:44:34.695308+00:00",
+        "ms": 5406,
+        "bytes": 3567,
+        "url": "https://commons.wikimedia.org/w/rest.php/v1/search/page?q=viaduct&limit=5",
+        "sample": "File:Jacobite on Glenfinnan Viaduct 2 20211024.jpg"
+      },
+      {
+        "input": "steam engine",
+        "arguments": {
+          "q": "steam engine",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:44:41.326946+00:00",
+        "ms": 5422,
+        "bytes": 4112,
+        "url": "https://commons.wikimedia.org/w/rest.php/v1/search/page?q=steam%20engine&limit=5",
+        "sample": "File:Steam locomotive work.gif"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "composer-index",
+    "name": "Packagist PHP project search",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find PHP Composer packages and show their publisher and project page.",
+    "sha256": "4cc431f4d67c007f75fcf0c9393aa00170331882ce1ff6eebd4bdce44fddbb9d",
+    "root": "results",
+    "key": "name",
+    "ref": "url",
+    "examples": [
+      {
+        "input": "monolog",
+        "arguments": {
+          "q": "monolog",
+          "per_page": "5"
+        },
+        "at": "2026-12-26T04:46:31.283066+00:00",
+        "ms": 6500,
+        "bytes": 1486,
+        "url": "https://packagist.org/search.json?q=monolog&per_page=5",
+        "sample": "monolog/monolog"
+      },
+      {
+        "input": "symfony",
+        "arguments": {
+          "q": "symfony",
+          "per_page": "5"
+        },
+        "at": "2026-12-26T04:46:37.648403+00:00",
+        "ms": 5156,
+        "bytes": 1421,
+        "url": "https://packagist.org/search.json?q=symfony&per_page=5",
+        "sample": "symfony/process"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "conda-projects",
+    "name": "Conda package catalog",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Check the latest version published to conda-forge by package name.",
+    "sha256": "e267a8c6d1be495a54dab6bf264f3cc1269cf39b66ac81b73589c67c67f06114",
+    "root": "",
+    "key": "latest_version",
+    "ref": "html_url",
+    "examples": [
+      {
+        "input": "tomli",
+        "arguments": {
+          "lookup": "tomli"
+        },
+        "at": "2026-12-26T04:46:57.654054+00:00",
+        "ms": 5422,
+        "bytes": 30027,
+        "url": "https://api.anaconda.org/package/conda-forge/tomli",
+        "sample": "2.5.0"
+      },
+      {
+        "input": "affine",
+        "arguments": {
+          "lookup": "affine"
+        },
+        "at": "2026-12-26T04:47:04.315452+00:00",
+        "ms": 5469,
+        "bytes": 83723,
+        "url": "https://api.anaconda.org/package/conda-forge/affine",
+        "sample": "3.0.1"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{l}"
+    ]
+  },
+  {
+    "slug": "daily-cad",
+    "name": "Currency API USD CAD daily",
+    "intent": "FX_NOW_CAD",
+    "note": "Daily Canadian dollar rate in the open currency-api USD table. Daily snapshot.",
+    "sha256": "be2835af8bbc10fb74bcd8a67f5bd48fed43c5b18673c313ba34d84145c7983c",
+    "root": "usd",
+    "key": "cad",
+    "ref": "date",
+    "examples": [
+      {
+        "input": "CAD",
+        "arguments": {},
+        "at": "2026-12-26T04:47:31.912489+00:00",
+        "ms": 4891,
+        "bytes": 7519,
+        "url": "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json",
+        "sample": "1.43455352"
+      },
+      {
+        "input": "CAD",
+        "arguments": {},
+        "at": "2026-12-26T04:47:37.980125+00:00",
+        "ms": 4844,
+        "bytes": 7519,
+        "url": "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json",
+        "sample": "1.43455352"
+      }
+    ]
+  },
+  {
+    "slug": "dart-pub",
+    "name": "Dart and Flutter libraries",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find packages for Dart or Flutter. Link names at https://pub.dev/packages/.",
+    "sha256": "ffc61c27eda26501aa63bdef7b7f603efa6e383ac490d6850245b0975d475e04",
+    "root": "packages",
+    "key": "package",
+    "ref": "package",
+    "examples": [
+      {
+        "input": "animation",
+        "arguments": {
+          "q": "animation"
+        },
+        "at": "2026-12-26T04:46:43.816712+00:00",
+        "ms": 4969,
+        "bytes": 375,
+        "url": "https://pub.dev/api/search?q=animation",
+        "sample": "animation"
+      },
+      {
+        "input": "storage",
+        "arguments": {
+          "q": "storage"
+        },
+        "at": "2026-12-26T04:46:50.017707+00:00",
+        "ms": 4984,
+        "bytes": 342,
+        "url": "https://pub.dev/api/search?q=storage",
+        "sample": "storage"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "data-queensland",
+    "name": "Queensland open data",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find official Queensland datasets. Link names under https://www.data.qld.gov.au/dataset/.",
+    "sha256": "2324a91fb19078d55cbd70424ba136b14741645118e4e9cc78c8b5009035539f",
+    "root": "result.results",
+    "key": "title",
+    "ref": "name",
+    "examples": [
+      {
+        "input": "marine",
+        "arguments": {
+          "q": "marine",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:58:32.359599+00:00",
+        "ms": 5500,
+        "bytes": 35450,
+        "url": "https://www.data.qld.gov.au/api/3/action/package_search?q=marine&rows=4",
+        "sample": "Marine strandings"
+      },
+      {
+        "input": "forest",
+        "arguments": {
+          "q": "forest",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:58:38.888920+00:00",
+        "ms": 5312,
+        "bytes": 27206,
+        "url": "https://www.data.qld.gov.au/api/3/action/package_search?q=forest&rows=4",
+        "sample": "FOREST GULLY"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "debian-versions",
+    "name": "Debian source release history",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Look up Debian source package versions by exact source name and cite the Debian Sources record.",
+    "sha256": "0cde3a077e7dcd68c5561c24af8a7f504e769b165fcb6e7aa908baaaf533d6f3",
+    "root": "versions",
+    "key": "version",
+    "ref": "suites.0",
+    "examples": [
+      {
+        "input": "sed",
+        "arguments": {
+          "lookup": "sed"
+        },
+        "at": "2026-12-26T04:46:57.899212+00:00",
+        "ms": 5391,
+        "bytes": 1041,
+        "url": "https://sources.debian.org/api/src/sed/",
+        "sample": "4.9-3"
+      },
+      {
+        "input": "grep",
+        "arguments": {
+          "lookup": "grep"
+        },
+        "at": "2026-12-26T04:47:04.335874+00:00",
+        "ms": 5234,
+        "bytes": 1051,
+        "url": "https://sources.debian.org/api/src/grep/",
+        "sample": "3.12-1"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "dictionary-meanings",
+    "name": "English dictionary definitions",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Return definitions and parts of speech for a single English word. Credit the source URLs and license.",
+    "sha256": "f3980d28c53eaaedf820300585c29460bb4b47f441d49549e9d381353b354491",
+    "root": "",
+    "key": "word",
+    "ref": "sourceUrls.0",
+    "examples": [
+      {
+        "input": "harbour",
+        "arguments": {
+          "lookup": "harbour"
+        },
+        "at": "2026-12-26T04:44:41.662594+00:00",
+        "ms": 5172,
+        "bytes": 1839,
+        "url": "https://api.dictionaryapi.dev/api/v2/entries/en/harbour",
+        "sample": "harbour"
+      },
+      {
+        "input": "lattice",
+        "arguments": {
+          "lookup": "lattice"
+        },
+        "at": "2026-12-26T04:44:48.229269+00:00",
+        "ms": 5359,
+        "bytes": 1895,
+        "url": "https://api.dictionaryapi.dev/api/v2/entries/en/lattice",
+        "sample": "lattice"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "docker-packages",
+    "name": "Public container repositories",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find public container images. Link official repositories at https://hub.docker.com/_/ and namespaced repositories at https://hub.docker.com/r/.",
+    "sha256": "bc29fc1e29ce11b1d3a1404b729efc94bd6b237758f692eb08e4448ff0fc3a63",
+    "root": "results",
+    "key": "repo_name",
+    "ref": "repo_name",
+    "examples": [
+      {
+        "input": "redis",
+        "arguments": {
+          "query": "redis",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:46:45.060391+00:00",
+        "ms": 5000,
+        "bytes": 1043,
+        "url": "https://hub.docker.com/v2/search/repositories/?query=redis&page_size=4",
+        "sample": "mcp/redis"
+      },
+      {
+        "input": "nginx",
+        "arguments": {
+          "query": "nginx",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:46:51.299643+00:00",
+        "ms": 5047,
+        "bytes": 920,
+        "url": "https://hub.docker.com/v2/search/repositories/?query=nginx&page_size=4",
+        "sample": "nginx"
+      }
+    ],
+    "parameter": [
+      "query",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "earth-data-geo",
+    "name": "Earth resource publications",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Search USGS publication metadata and series by topic. Use indexId after https://pubs.usgs.gov/publication/.",
+    "sha256": "4cc76a138ef9096568165370e019eb2818e8061cc2872aac8f3f028ffd6c7b75",
+    "root": "records",
+    "key": "title",
+    "ref": "indexId",
+    "examples": [
+      {
+        "input": "landslides",
+        "arguments": {
+          "q": "landslides",
+          "page_size": "4",
+          "mimeType": "json"
+        },
+        "at": "2026-12-26T04:57:54.993983+00:00",
+        "ms": 5657,
+        "bytes": 23520,
+        "url": "https://pubs.usgs.gov/pubs-services/publication/?q=landslides&page_size=4&mimeType=json",
+        "sample": "Global long-period detection and location using surface-wave phase compaction at the"
+      },
+      {
+        "input": "aquifer",
+        "arguments": {
+          "q": "aquifer",
+          "page_size": "4",
+          "mimeType": "json"
+        },
+        "at": "2026-12-26T04:58:01.816035+00:00",
+        "ms": 5610,
+        "bytes": 36484,
+        "url": "https://pubs.usgs.gov/pubs-services/publication/?q=aquifer&page_size=4&mimeType=json",
+        "sample": "Northwest volcanic hydrogeologic province—Updates to the volcanic principal aquifers"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "earth-images",
+    "name": "NASA Earthdata collection search",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Search NASA Earthdata for remote sensing collections. Resolve concept IDs at https://cmr.earthdata.nasa.gov/search/concepts/ and append .json.",
+    "sha256": "546c156692016e24499f7d115f34229b5c8ecb6286d58ac60e92936012a985a4",
+    "root": "feed.entry",
+    "key": "title",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "land surface temperature",
+        "arguments": {
+          "keyword": "land surface temperature",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:49:22.643694+00:00",
+        "ms": 6641,
+        "bytes": 14942,
+        "url": "https://cmr.earthdata.nasa.gov/search/collections.json?keyword=land%20surface%20temperature&page_size=4",
+        "sample": "Sentinel-3 Level 3 Land Surface Temperature 1 km 10-daily synthesis products - V1"
+      },
+      {
+        "input": "MODIS",
+        "arguments": {
+          "keyword": "MODIS",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:49:30.487725+00:00",
+        "ms": 6641,
+        "bytes": 35225,
+        "url": "https://cmr.earthdata.nasa.gov/search/collections.json?keyword=MODIS&page_size=4",
+        "sample": "Aqua AIRS-MODIS 1-km Matchup Indexes V1 (Aqua_AIRS_MODIS1km_IND) at GES_DISC"
+      }
+    ],
+    "parameter": [
+      "keyword",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "education-directory",
+    "name": "US college directory",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Locate a college in the 2022 IPEDS directory by numeric US federal UNITID.",
+    "sha256": "b28c8ed31f89af610ed9972b57832b904e5e952e6fd378aff5646b3e02795e22",
+    "root": "results",
+    "key": "inst_name",
+    "ref": "unitid",
+    "examples": [
+      {
+        "input": "166027",
+        "arguments": {
+          "unitid": "166027"
+        },
+        "at": "2026-12-26T04:58:08.384456+00:00",
+        "ms": 5531,
+        "bytes": 2525,
+        "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/directory/2022/?unitid=166027",
+        "sample": "Harvard University"
+      },
+      {
+        "input": "243744",
+        "arguments": {
+          "unitid": "243744"
+        },
+        "at": "2026-12-26T04:58:15.206871+00:00",
+        "ms": 5625,
+        "bytes": 2443,
+        "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/directory/2022/?unitid=243744",
+        "sample": "Stanford University"
+      }
+    ],
+    "parameter": [
+      "unitid",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "elixir-index",
+    "name": "Hex package directory",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find Erlang and Elixir packages by keyword, ordered by downloads.",
+    "sha256": "8094b27bf35a9dad13764ab4dec3613919059a9ee5db825199e35b3809c3faf6",
+    "root": "",
+    "key": "name",
+    "ref": "html_url",
+    "examples": [
+      {
+        "input": "ecto",
+        "arguments": {
+          "search": "ecto",
+          "sort": "downloads"
+        },
+        "at": "2026-12-26T04:46:31.177231+00:00",
+        "ms": 6219,
+        "bytes": 388862,
+        "url": "https://hex.pm/api/packages?search=ecto&sort=downloads",
+        "sample": "ecto"
+      },
+      {
+        "input": "plug",
+        "arguments": {
+          "search": "plug",
+          "sort": "downloads"
+        },
+        "at": "2026-12-26T04:46:38.442659+00:00",
+        "ms": 6047,
+        "bytes": 370517,
+        "url": "https://hex.pm/api/packages?search=plug&sort=downloads",
+        "sample": "plug"
+      }
+    ],
+    "parameter": [
+      "search",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "encyclopedia",
+    "name": "Wikipedia article matching",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Locate encyclopedia articles and excerpts. Link page keys under https://en.wikipedia.org/wiki/.",
+    "sha256": "ba1514d24d0a488b098034f1e892853fe4eb9d4519da26766ee12affafe6b964",
+    "root": "pages",
+    "key": "title",
+    "ref": "key",
+    "examples": [
+      {
+        "input": "suspension bridge",
+        "arguments": {
+          "q": "suspension bridge",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:44:32.964600+00:00",
+        "ms": 5343,
+        "bytes": 3921,
+        "url": "https://en.wikipedia.org/w/rest.php/v1/search/page?q=suspension%20bridge&limit=5",
+        "sample": "Suspension bridge"
+      },
+      {
+        "input": "water cycle",
+        "arguments": {
+          "q": "water cycle",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:44:39.547272+00:00",
+        "ms": 5360,
+        "bytes": 3903,
+        "url": "https://en.wikipedia.org/w/rest.php/v1/search/page?q=water%20cycle&limit=5",
+        "sample": "Water cycle"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "engineering-posts",
+    "name": "DEV engineering posts",
+    "intent": "NEWS_SEARCH_GENERAL",
+    "note": "Find developer articles by a single DEV tag, noting the author and publication time.",
+    "sha256": "678c835149ef4c5c2c8968bf505ca53f725452f1b52b78e01788c48ddef16123",
+    "root": "",
+    "key": "title",
+    "ref": "url",
+    "examples": [
+      {
+        "input": "javascript",
+        "arguments": {
+          "tag": "javascript",
+          "per_page": "4"
+        },
+        "at": "2026-12-26T04:45:15.846034+00:00",
+        "ms": 5359,
+        "bytes": 8957,
+        "url": "https://dev.to/api/articles?tag=javascript&per_page=4",
+        "sample": "Why \"0 = downturned\" fails with MediaPipe: calibrating a browser eye shape detector "
+      },
+      {
+        "input": "rust",
+        "arguments": {
+          "tag": "rust",
+          "per_page": "4"
+        },
+        "at": "2026-12-26T04:45:22.072962+00:00",
+        "ms": 5031,
+        "bytes": 8535,
+        "url": "https://dev.to/api/articles?tag=rust&per_page=4",
+        "sample": "Fixing \"can't find crate\" for Rust proc macros on macOS 27"
+      }
+    ],
+    "parameter": [
+      "tag",
+      "{l}"
+    ]
+  },
+  {
+    "slug": "environment-canada",
+    "name": "Canadian weather stations",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Search Canadian climate-station metadata by official station name. Include years of coverage.",
+    "sha256": "a610ed924a2e26bdacff0c56e03f0989d695365847c2d7fca3835cf5a534e753",
+    "root": "features",
+    "key": "properties.STATION_NAME",
+    "ref": "properties.CLIMATE_IDENTIFIER",
+    "examples": [
+      {
+        "input": "TORONTO",
+        "arguments": {
+          "f": "json",
+          "STATION_NAME": "TORONTO",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:57:55.065110+00:00",
+        "ms": 5735,
+        "bytes": 5865,
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&STATION_NAME=TORONTO&limit=5",
+        "sample": "TORONTO YORK MILLS"
+      },
+      {
+        "input": "VANCOUVER",
+        "arguments": {
+          "f": "json",
+          "STATION_NAME": "VANCOUVER",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:58:01.663512+00:00",
+        "ms": 5391,
+        "bytes": 5972,
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&STATION_NAME=VANCOUVER&limit=5",
+        "sample": "N VANCOUVER CLOVERLEY"
+      }
+    ],
+    "parameter": [
+      "STATION_NAME",
+      "{X}"
+    ]
+  },
+  {
+    "slug": "er-krona",
+    "name": "Open ER dollar krona reference",
+    "intent": "FX_NOW_SEK",
+    "note": "Swedish kronor per USD. Credit ExchangeRate-API at https://www.exchangerate-api.com/ and check last update before use.",
+    "sha256": "111ed99e870025f090ad70f1115fc8f84ccaf63997d6689fbcfaf4d8fd1e4b7e",
+    "root": "rates",
+    "key": "SEK",
+    "ref": "time_last_update_utc",
+    "examples": [
+      {
+        "input": "SEK",
+        "arguments": {},
+        "at": "2026-12-26T04:47:32.592942+00:00",
+        "ms": 5562,
+        "bytes": 2966,
+        "url": "https://open.er-api.com/v6/latest/USD",
+        "sample": "10.496874"
+      },
+      {
+        "input": "SEK",
+        "arguments": {},
+        "at": "2026-12-26T04:47:39.226264+00:00",
+        "ms": 5437,
+        "bytes": 2966,
+        "url": "https://open.er-api.com/v6/latest/USD",
+        "sample": "10.496874"
+      }
+    ]
+  },
+  {
+    "slug": "eu-open",
+    "name": "European Union datasets",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find datasets in the European data portal. Resolve identifiers at https://data.europa.eu/data/datasets/.",
+    "sha256": "aab5a902c1dbdc3e8fbedaddd91c438418e6e618bced9836dcc4867ff01bb73e",
+    "root": "result.results",
+    "key": "title.en",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "tourism",
+        "arguments": {
+          "q": "tourism",
+          "filter": "dataset",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:45:07.225108+00:00",
+        "ms": 5969,
+        "bytes": 288501,
+        "url": "https://data.europa.eu/api/hub/search/search?q=tourism&filter=dataset&limit=4",
+        "sample": "Tourism"
+      },
+      {
+        "input": "railway",
+        "arguments": {
+          "q": "railway",
+          "filter": "dataset",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:45:14.362884+00:00",
+        "ms": 5938,
+        "bytes": 315858,
+        "url": "https://data.europa.eu/api/hub/search/search?q=railway&filter=dataset&limit=4",
+        "sample": "Northern Ireland Railways NIR Railway Network"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "eu-statistics",
+    "name": "Eurostat statistical table",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Return annual January population from Eurostat using an EU geographical code. Map time positions through the dimension index.",
+    "sha256": "f373f52a039836e1b93f77581e136f91afb92d580ce9fde742ecd7c62d5c64df",
+    "root": "",
+    "key": "label",
+    "ref": "value",
+    "examples": [
+      {
+        "input": "FR",
+        "arguments": {
+          "lang": "en",
+          "age": "TOTAL",
+          "sex": "T",
+          "geo": "FR",
+          "sinceTimePeriod": "2018"
+        },
+        "at": "2026-12-26T04:48:08.952399+00:00",
+        "ms": 5766,
+        "bytes": 3072,
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=en&age=TOTAL&sex=T&geo=FR&sinceTimePeriod=2018",
+        "sample": "Population on 1 January by age and sex"
+      },
+      {
+        "input": "IT",
+        "arguments": {
+          "lang": "en",
+          "age": "TOTAL",
+          "sex": "T",
+          "geo": "IT",
+          "sinceTimePeriod": "2018"
+        },
+        "at": "2026-12-26T04:48:16.046016+00:00",
+        "ms": 5875,
+        "bytes": 3055,
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=en&age=TOTAL&sex=T&geo=IT&sinceTimePeriod=2018",
+        "sample": "Population on 1 January by age and sex"
+      }
+    ],
+    "parameter": [
+      "geo",
+      "{X}"
+    ]
+  },
+  {
+    "slug": "fashion-index",
+    "name": "Victoria and Albert collection",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find design and decorative arts objects. Resolve system numbers at https://collections.vam.ac.uk/item/.",
+    "sha256": "1529453712c110c3f6adafbc6dd826760ba3affff41d236142423cc025a66d37",
+    "root": "records",
+    "key": "_primaryTitle",
+    "ref": "systemNumber",
+    "examples": [
+      {
+        "input": "tapestry",
+        "arguments": {
+          "q": "tapestry",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:50:23.893742+00:00",
+        "ms": 6469,
+        "bytes": 20725,
+        "url": "https://api.vam.ac.uk/v2/objects/search?q=tapestry&page_size=4",
+        "sample": "Figure"
+      },
+      {
+        "input": "porcelain",
+        "arguments": {
+          "q": "porcelain",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:50:32.514063+00:00",
+        "ms": 7406,
+        "bytes": 22266,
+        "url": "https://api.vam.ac.uk/v2/objects/search?q=porcelain&page_size=4",
+        "sample": "La Citta' Blu 2016-01"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "federal-agencies",
+    "name": "US government spending agencies",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Identify a US federal agency and available fiscal totals by three-digit Treasury top-tier agency code.",
+    "sha256": "23b233f638386db56eb032b9d093118c547b2c06b1adf0357de3d262756799ca",
+    "root": "",
+    "key": "name",
+    "ref": "toptier_code",
+    "examples": [
+      {
+        "input": "080",
+        "arguments": {
+          "lookup": "080"
+        },
+        "at": "2026-12-26T04:50:28.825843+00:00",
+        "ms": 4953,
+        "bytes": 510,
+        "url": "https://api.usaspending.gov/api/v2/agency/080/",
+        "sample": "National Aeronautics and Space Administration"
+      },
+      {
+        "input": "012",
+        "arguments": {
+          "lookup": "012"
+        },
+        "at": "2026-12-26T04:50:34.910809+00:00",
+        "ms": 4875,
+        "bytes": 522,
+        "url": "https://api.usaspending.gov/api/v2/agency/012/",
+        "sample": "Department of Agriculture"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "federal-register",
+    "name": "Federal Register notices",
+    "intent": "NEWS_SEARCH_GENERAL",
+    "note": "Search US Federal Register notices and rule publications in reverse date order.",
+    "sha256": "623b39aa7f54a6a1fb037b9fe034ef96a0bf5a2ca0f66163339ecc53dffaffa0",
+    "root": "results",
+    "key": "title",
+    "ref": "html_url",
+    "examples": [
+      {
+        "input": "railroad",
+        "arguments": {
+          "conditions_term": "railroad",
+          "per_page": "5",
+          "order": "newest"
+        },
+        "at": "2026-12-26T04:45:07.070444+00:00",
+        "ms": 5313,
+        "bytes": 10723,
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=railroad&per_page=5&order=newest",
+        "sample": "Standardizing Requesting and Scheduling Hearings Before an Administrative Law Judge"
+      },
+      {
+        "input": "renewable energy",
+        "arguments": {
+          "conditions_term": "renewable energy",
+          "per_page": "5",
+          "order": "newest"
+        },
+        "at": "2026-12-26T04:45:13.541396+00:00",
+        "ms": 5266,
+        "bytes": 10170,
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=renewable%20energy&per_page=5&order=newest",
+        "sample": "Combined Notice of Filings #1"
+      }
+    ],
+    "parameter": [
+      "conditions_term",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "firefox-addons",
+    "name": "Firefox add-on catalogue",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Search Mozilla's extension directory by keyword and provide source listing links.",
+    "sha256": "8d8df31a06e5296a7cecd878a1612c8b5e9b62d86669a68e376ce9e29976e385",
+    "root": "results",
+    "key": "slug",
+    "ref": "url",
+    "examples": [
+      {
+        "input": "calendar",
+        "arguments": {
+          "q": "calendar",
+          "page_size": "4",
+          "lang": "en-US"
+        },
+        "at": "2026-12-26T04:46:44.795624+00:00",
+        "ms": 5141,
+        "bytes": 13655,
+        "url": "https://addons.mozilla.org/api/v5/addons/search/?q=calendar&page_size=4&lang=en-US",
+        "sample": "calendar-sp"
+      },
+      {
+        "input": "reader",
+        "arguments": {
+          "q": "reader",
+          "page_size": "4",
+          "lang": "en-US"
+        },
+        "at": "2026-12-26T04:46:51.122704+00:00",
+        "ms": 5125,
+        "bytes": 36873,
+        "url": "https://addons.mozilla.org/api/v5/addons/search/?q=reader&page_size=4&lang=en-US",
+        "sample": "darkreader"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "flatpak-apps",
+    "name": "Flathub desktop packages",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Retrieve application metadata by exact Flathub application ID.",
+    "sha256": "097792580ea9aa41446755255d7a4f58bbc565b8e481d703cccdbc3912648ef0",
+    "root": "",
+    "key": "name",
+    "ref": "urls.homepage",
+    "examples": [
+      {
+        "input": "org.gimp.GIMP",
+        "arguments": {
+          "lookup": "org.gimp.GIMP"
+        },
+        "at": "2026-12-26T04:46:46.058795+00:00",
+        "ms": 6000,
+        "bytes": 10228,
+        "url": "https://flathub.org/api/v2/appstream/org.gimp.GIMP",
+        "sample": "GNU Image Manipulation Program"
+      },
+      {
+        "input": "org.inkscape.Inkscape",
+        "arguments": {
+          "lookup": "org.inkscape.Inkscape"
+        },
+        "at": "2026-12-26T04:46:53.107500+00:00",
+        "ms": 5844,
+        "bytes": 8848,
+        "url": "https://flathub.org/api/v2/appstream/org.inkscape.Inkscape",
+        "sample": "Inkscape"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "fr-register",
+    "name": "French company registry",
+    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+    "note": "Match French legal names to SIREN identifiers, administrative state and registered office.",
+    "sha256": "2879c1d16898fef25f141d12c7e2f1603bff9f9b730f9778d500a6185ab79f08",
+    "root": "results",
+    "key": "nom_complet",
+    "ref": "siren",
+    "examples": [
+      {
+        "input": "Renault",
+        "arguments": {
+          "q": "Renault",
+          "per_page": "4"
+        },
+        "at": "2026-12-26T04:48:15.334957+00:00",
+        "ms": 7500,
+        "bytes": 17805,
+        "url": "https://recherche-entreprises.api.gouv.fr/search?q=Renault&per_page=4",
+        "sample": "RENAULT"
+      },
+      {
+        "input": "Peugeot",
+        "arguments": {
+          "q": "Peugeot",
+          "per_page": "4"
+        },
+        "at": "2026-12-26T04:48:23.210126+00:00",
+        "ms": 6671,
+        "bytes": 33225,
+        "url": "https://recherche-entreprises.api.gouv.fr/search?q=Peugeot&per_page=4",
+        "sample": "AUTOMOBILES PEUGEOT"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "france-datasets",
+    "name": "French public data catalogue",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Search French open datasets, preferably using French topic terms.",
+    "sha256": "f74b1eab0c7783505ae7f29aa282e093bc47686eb19def1d60987c2f9e534610",
+    "root": "data",
+    "key": "title",
+    "ref": "page",
+    "examples": [
+      {
+        "input": "transport",
+        "arguments": {
+          "q": "transport",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:45:01.546551+00:00",
+        "ms": 7344,
+        "bytes": 42443,
+        "url": "https://www.data.gouv.fr/api/1/datasets/?q=transport&page_size=4",
+        "sample": "Transport"
+      },
+      {
+        "input": "énergie",
+        "arguments": {
+          "q": "énergie",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:45:09.454906+00:00",
+        "ms": 6703,
+        "bytes": 45602,
+        "url": "https://www.data.gouv.fr/api/1/datasets/?q=%C3%A9nergie&page_size=4",
+        "sample": "Energie et patrimoine communal -2- Energie"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "frankfurter-euro",
+    "name": "Frankfurter dollar euro reference",
+    "intent": "FX_NOW_EUR",
+    "note": "Latest business-day euro reference per USD. The date is the fixing date.",
+    "sha256": "f90d1c45b5311d31d2d140075d363d1db121a2513aa0bde594d2ab7e7e9049a5",
+    "root": "rates",
+    "key": "EUR",
+    "ref": "date",
+    "examples": [
+      {
+        "input": "EUR",
+        "arguments": {
+          "base": "USD",
+          "symbols": "EUR"
+        },
+        "at": "2026-12-26T04:47:31.889772+00:00",
+        "ms": 4875,
+        "bytes": 71,
+        "url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR",
+        "sample": "0.93502"
+      },
+      {
+        "input": "EUR",
+        "arguments": {
+          "base": "USD",
+          "symbols": "EUR"
+        },
+        "at": "2026-12-26T04:47:37.795981+00:00",
+        "ms": 4704,
+        "bytes": 71,
+        "url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR",
+        "sample": "0.93502"
+      }
+    ]
+  },
+  {
+    "slug": "french-communes",
+    "name": "France municipality codes",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Identify French communes, INSEE codes, departments and published population. Match an exact spelling before considering prefix matches.",
+    "sha256": "bba768a0bd3bfbcf4ef46041248d611bc140f7bbc557837eb98ad6b5f247c459",
+    "root": "",
+    "key": "nom",
+    "ref": "code",
+    "examples": [
+      {
+        "input": "Paris",
+        "arguments": {
+          "nom": "Paris",
+          "fields": "nom,code,population,codeDepartement",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:49:22.715949+00:00",
+        "ms": 6703,
+        "bytes": 535,
+        "url": "https://geo.api.gouv.fr/communes?nom=Paris&fields=nom,code,population,codeDepartement&limit=5",
+        "sample": "Paris"
+      },
+      {
+        "input": "Lyon",
+        "arguments": {
+          "nom": "Lyon",
+          "fields": "nom,code,population,codeDepartement",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:49:29.550099+00:00",
+        "ms": 5640,
+        "bytes": 542,
+        "url": "https://geo.api.gouv.fr/communes?nom=Lyon&fields=nom,code,population,codeDepartement&limit=5",
+        "sample": "Lyon"
+      }
+    ],
+    "parameter": [
+      "nom",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "gd-assets",
+    "name": "Godot asset library",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Identify Godot development tools by keyword. Link IDs at https://godotengine.org/asset-library/asset/.",
+    "sha256": "205bb9b434b5cbd7184d5ba17436675def290aeacabcea94b5007aa79ec0c63f",
+    "root": "result",
+    "key": "title",
+    "ref": "asset_id",
+    "examples": [
+      {
+        "input": "camera",
+        "arguments": {
+          "filter": "camera",
+          "max_results": "4"
+        },
+        "at": "2026-12-26T04:47:11.302840+00:00",
+        "ms": 5781,
+        "bytes": 1191,
+        "url": "https://godotengine.org/asset-library/api/asset?filter=camera&max_results=4",
+        "sample": "Trackball Camera"
+      },
+      {
+        "input": "terrain",
+        "arguments": {
+          "filter": "terrain",
+          "max_results": "4"
+        },
+        "at": "2026-12-26T04:47:18.177393+00:00",
+        "ms": 5672,
+        "bytes": 803,
+        "url": "https://godotengine.org/asset-library/api/asset?filter=terrain&max_results=4",
+        "sample": "Terrain Editor"
+      }
+    ],
+    "parameter": [
+      "filter",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "gecko-symbol",
+    "name": "CoinGecko symbol prices",
+    "intent": "CRYPTO_PRICE_USD",
+    "note": "Use the most prominent CoinGecko symbol match. Tickers can be ambiguous.",
+    "sha256": "51a97fe7aa796f43667b2bb222452c45237a34a9143b4e6b2d9f19ce20ce7d91",
+    "root": "",
+    "key": "{l}.usd",
+    "ref": "{l}.usd",
+    "examples": [
+      {
+        "input": "btc",
+        "arguments": {
+          "symbols": "btc",
+          "vs_currencies": "usd"
+        },
+        "at": "2026-12-26T04:47:44.436272+00:00",
+        "ms": 5140,
+        "bytes": 21,
+        "url": "https://api.coingecko.com/api/v3/simple/price?symbols=btc&vs_currencies=usd",
+        "sample": "48917"
+      },
+      {
+        "input": "eth",
+        "arguments": {
+          "symbols": "eth",
+          "vs_currencies": "usd"
+        },
+        "at": "2026-12-26T04:47:50.673709+00:00",
+        "ms": 5016,
+        "bytes": 23,
+        "url": "https://api.coingecko.com/api/v3/simple/price?symbols=eth&vs_currencies=usd",
+        "sample": "1556.44"
+      }
+    ],
+    "parameter": [
+      "symbols",
+      "{l}"
+    ]
+  },
+  {
+    "slug": "gemini-spot",
+    "name": "Gemini dollar quote",
+    "intent": "CRYPTO_PRICE_USD",
+    "note": "Get the last trade on the Gemini USD market with a lower-case ticker.",
+    "sha256": "48c278bfd618b4fe21823f30fd08ec9307eb746c32ad5b9d1480429305696c57",
+    "root": "",
+    "key": "last",
+    "ref": "volume.timestamp",
+    "examples": [
+      {
+        "input": "btc",
+        "arguments": {
+          "lookup": "btcusd"
+        },
+        "at": "2026-12-26T04:47:44.789149+00:00",
+        "ms": 5782,
+        "bytes": 147,
+        "url": "https://api.gemini.com/v1/pubticker/btcusd",
+        "sample": "48910.47000"
+      },
+      {
+        "input": "eth",
+        "arguments": {
+          "lookup": "ethusd"
+        },
+        "at": "2026-12-26T04:47:51.562397+00:00",
+        "ms": 5562,
+        "bytes": 137,
+        "url": "https://api.gemini.com/v1/pubticker/ethusd",
+        "sample": "1557.00000"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{l}usd"
+    ]
+  },
+  {
+    "slug": "geocoded-places",
+    "name": "Open-Meteo place resolution",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Resolve town and city name ambiguities using coordinates, administrative region and country. Refer to GeoNames IDs.",
+    "sha256": "6adc77b82c969c0267223441c2ede8bd9a73cf347d3b412ffea8410f7bc8df86",
+    "root": "results",
+    "key": "name",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "Brisbane",
+        "arguments": {
+          "name": "Brisbane",
+          "count": "5",
+          "language": "en",
+          "format": "json"
+        },
+        "at": "2026-12-26T04:44:45.861716+00:00",
+        "ms": 5953,
+        "bytes": 1714,
+        "url": "https://geocoding-api.open-meteo.com/v1/search?name=Brisbane&count=5&language=en&format=json",
+        "sample": "Brisbane"
+      },
+      {
+        "input": "York",
+        "arguments": {
+          "name": "York",
+          "count": "5",
+          "language": "en",
+          "format": "json"
+        },
+        "at": "2026-12-26T04:44:52.983729+00:00",
+        "ms": 5906,
+        "bytes": 1788,
+        "url": "https://geocoding-api.open-meteo.com/v1/search?name=York&count=5&language=en&format=json",
+        "sample": "York"
+      }
+    ],
+    "parameter": [
+      "name",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "german-cities",
+    "name": "Berlin public data directory",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find Berlin open data resources using German keywords. Include the dataset page. Link names under https://daten.berlin.de/datensaetze/.",
+    "sha256": "b5de21483c18fa1719dfb419ecf4368ddeb6e250007ba90d2adf15086520bfb1",
+    "root": "result.results",
+    "key": "title",
+    "ref": "name",
+    "examples": [
+      {
+        "input": "Verkehr",
+        "arguments": {
+          "q": "Verkehr",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:50:36.335675+00:00",
+        "ms": 6593,
+        "bytes": 34927,
+        "url": "https://datenregister.berlin.de/api/3/action/package_search?q=Verkehr&rows=4",
+        "sample": "Verkehr-und Personenaufkommen am Ernst-Reuter-Platz"
+      },
+      {
+        "input": "Schulen",
+        "arguments": {
+          "q": "Schulen",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:50:44.026654+00:00",
+        "ms": 6484,
+        "bytes": 27239,
+        "url": "https://datenregister.berlin.de/api/3/action/package_search?q=Schulen&rows=4",
+        "sample": "Schulen - [WMS]"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "github-projects",
+    "name": "GitHub project discovery",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find public repositories by project keyword. Report the owner and canonical project link.",
+    "sha256": "bb3ae246ffadcc096f47703d47d3d98db626f8acbbc52b0a25e159d830981939",
+    "root": "items",
+    "key": "full_name",
+    "ref": "html_url",
+    "examples": [
+      {
+        "input": "matplotlib",
+        "arguments": {
+          "q": "matplotlib",
+          "per_page": "4"
+        },
+        "at": "2026-12-26T04:46:17.169527+00:00",
+        "ms": 5282,
+        "bytes": 21500,
+        "url": "https://api.github.com/search/repositories?q=matplotlib&per_page=4",
+        "sample": "matplotlib/matplotlib"
+      },
+      {
+        "input": "geopandas",
+        "arguments": {
+          "q": "geopandas",
+          "per_page": "4"
+        },
+        "at": "2026-12-26T04:46:23.569101+00:00",
+        "ms": 5188,
+        "bytes": 22704,
+        "url": "https://api.github.com/search/repositories?q=geopandas&per_page=4",
+        "sample": "geopandas/geopandas"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "gitlab-projects",
+    "name": "GitLab public projects",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Locate public GitLab projects by name, retaining the group namespace.",
+    "sha256": "7ae03a5065d00d6263ddf16735288d5f8e24695650713d0990fce788febabfbe",
+    "root": "",
+    "key": "path_with_namespace",
+    "ref": "web_url",
+    "examples": [
+      {
+        "input": "inkscape",
+        "arguments": {
+          "search": "inkscape",
+          "simple": "true",
+          "per_page": "5"
+        },
+        "at": "2026-12-26T04:46:18.792816+00:00",
+        "ms": 6907,
+        "bytes": 5256,
+        "url": "https://gitlab.com/api/v4/projects?search=inkscape&simple=true&per_page=5",
+        "sample": "riku-six/inkscape_extensions"
+      },
+      {
+        "input": "gimp",
+        "arguments": {
+          "search": "gimp",
+          "simple": "true",
+          "per_page": "5"
+        },
+        "at": "2026-12-26T04:46:25.373432+00:00",
+        "ms": 5375,
+        "bytes": 6818,
+        "url": "https://gitlab.com/api/v4/projects?search=gimp&simple=true&per_page=5",
+        "sample": "c4hwdp-group/ArmaniOS"
+      }
+    ],
+    "parameter": [
+      "search",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "gov-lei",
+    "name": "GLEIF legal entity register",
+    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+    "note": "Resolve an LEI by legal name and jurisdiction. Distinguish company status from LEI renewal.",
+    "sha256": "5862f14dbaf28e7bc24f0ad7f410a823df246ed45a49826dbc67ef49196f41cb",
+    "root": "data",
+    "key": "attributes.entity.legalName.name",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "Apple",
+        "arguments": {
+          "filter_entity_legalName": "Apple",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:48:12.352691+00:00",
+        "ms": 5969,
+        "bytes": 10234,
+        "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Apple&page%5Bsize%5D=4",
+        "sample": "APPLE TREE"
+      },
+      {
+        "input": "Siemens",
+        "arguments": {
+          "filter_entity_legalName": "Siemens",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:48:19.366290+00:00",
+        "ms": 5813,
+        "bytes": 12713,
+        "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Siemens&page%5Bsize%5D=4",
+        "sample": "Siemens"
+      }
+    ],
+    "parameter": [
+      "filter_entity_legalName",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "hal-reports",
+    "name": "HAL French research archive",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Search HAL for research deposits. Prefer original deposit URI and publication year.",
+    "sha256": "5a4f2088abac79056343b78e6a16632105f76b3d01a5357a39474976fb4b5a74",
+    "root": "response.docs",
+    "key": "title_s.0",
+    "ref": "uri_s",
+    "examples": [
+      {
+        "input": "robotics",
+        "arguments": {
+          "q": "robotics",
+          "fl": "title_s,uri_s,producedDateY_i",
+          "rows": "4",
+          "wt": "json"
+        },
+        "at": "2026-12-26T04:50:15.802922+00:00",
+        "ms": 7156,
+        "bytes": 1487,
+        "url": "https://api.archives-ouvertes.fr/search/?q=robotics&fl=title_s,uri_s,producedDateY_i&rows=4&wt=json",
+        "sample": "High-Throughput Screening in Microbiology Using Robotics: Accelerating Biotech Disco"
+      },
+      {
+        "input": "architecture",
+        "arguments": {
+          "q": "architecture",
+          "fl": "title_s,uri_s,producedDateY_i",
+          "rows": "4",
+          "wt": "json"
+        },
+        "at": "2026-12-26T04:50:22.659036+00:00",
+        "ms": 5657,
+        "bytes": 1118,
+        "url": "https://api.archives-ouvertes.fr/search/?q=architecture&fl=title_s,uri_s,producedDateY_i&rows=4&wt=json",
+        "sample": "Ontological distinction between civilizational Architecture and contemporary archite"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "hdx-environment",
+    "name": "Humanitarian data catalogue",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find public environmental datasets by topic on HDX. Link dataset names under https://data.humdata.org/dataset/.",
+    "sha256": "d4315e2295d26b4d6f035cef516e765924626137292e74d48366701533f66371",
+    "root": "result.results",
+    "key": "title",
+    "ref": "name",
+    "examples": [
+      {
+        "input": "rainfall",
+        "arguments": {
+          "q": "rainfall",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:58:28.828693+00:00",
+        "ms": 6422,
+        "bytes": 118356,
+        "url": "https://data.humdata.org/api/3/action/package_search?q=rainfall&rows=4",
+        "sample": "Ethiopia: Rainfall Anomaly"
+      },
+      {
+        "input": "elevation",
+        "arguments": {
+          "q": "elevation",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:58:35.770184+00:00",
+        "ms": 5734,
+        "bytes": 16079,
+        "url": "https://data.humdata.org/api/3/action/package_search?q=elevation&rows=4",
+        "sample": "Philippines - Elevation Model"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "hface-datasets",
+    "name": "Hugging Face dataset registry",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Identify dataset cards. Resolve IDs under https://huggingface.co/datasets/. Use dataset metadata only.",
+    "sha256": "909dd9d244d9fc5af307b996039d369cde555fea063ebb54bdeae96e3995cabe",
+    "root": "",
+    "key": "id",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "common_voice",
+        "arguments": {
+          "search": "common_voice",
+          "limit": "5",
+          "sort": "downloads"
+        },
+        "at": "2026-12-26T04:46:32.741385+00:00",
+        "ms": 4969,
+        "bytes": 10601,
+        "url": "https://huggingface.co/api/datasets?search=common_voice&limit=5&sort=downloads",
+        "sample": "fixie-ai/common_voice_17_0"
+      },
+      {
+        "input": "squad",
+        "arguments": {
+          "search": "squad",
+          "limit": "5",
+          "sort": "downloads"
+        },
+        "at": "2026-12-26T04:46:38.849108+00:00",
+        "ms": 4906,
+        "bytes": 6338,
+        "url": "https://huggingface.co/api/datasets?search=squad&limit=5&sort=downloads",
+        "sample": "rajpurkar/squad"
+      }
+    ],
+    "parameter": [
+      "search",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "hface-models",
+    "name": "Hugging Face model registry",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find model cards by keyword. Link IDs at https://huggingface.co/.",
+    "sha256": "9680f91e8544182cc64027b0cfc70c0648728f563d5cab47d9a18b66b696518a",
+    "root": "",
+    "key": "id",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "sentence-transformers",
+        "arguments": {
+          "search": "sentence-transformers",
+          "limit": "5",
+          "sort": "downloads"
+        },
+        "at": "2026-12-26T04:46:31.595373+00:00",
+        "ms": 5000,
+        "bytes": 5704,
+        "url": "https://huggingface.co/api/models?search=sentence-transformers&limit=5&sort=downloads",
+        "sample": "sentence-transformers/all-MiniLM-L6-v2"
+      },
+      {
+        "input": "distilbert",
+        "arguments": {
+          "search": "distilbert",
+          "limit": "5",
+          "sort": "downloads"
+        },
+        "at": "2026-12-26T04:46:37.705934+00:00",
+        "ms": 4906,
+        "bytes": 2930,
+        "url": "https://huggingface.co/api/models?search=distilbert&limit=5&sort=downloads",
+        "sample": "distilbert/distilbert-base-uncased"
+      }
+    ],
+    "parameter": [
+      "search",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "hn-stories",
+    "name": "Hacker News stories",
+    "intent": "NEWS_SEARCH_GENERAL",
+    "note": "Search recent technology submissions; distinguish a discussion from the original article.",
+    "sha256": "faedd344b1ef9d2e1094c503a77fb90f8c9172d7caaa7413290d59bff7a4ac21",
+    "root": "hits",
+    "key": "title",
+    "ref": "url",
+    "examples": [
+      {
+        "input": "compiler",
+        "arguments": {
+          "query": "compiler",
+          "tags": "story",
+          "hitsPerPage": "5"
+        },
+        "at": "2026-12-26T04:45:17.153712+00:00",
+        "ms": 10422,
+        "bytes": 14547,
+        "url": "https://hn.algolia.com/api/v1/search_by_date?query=compiler&tags=story&hitsPerPage=5",
+        "sample": "Show HN: Scuro – A lightweight, security-focused MicroVM engine for Linux"
+      },
+      {
+        "input": "PostgreSQL",
+        "arguments": {
+          "query": "PostgreSQL",
+          "tags": "story",
+          "hitsPerPage": "5"
+        },
+        "at": "2026-12-26T04:45:24.642911+00:00",
+        "ms": 6265,
+        "bytes": 4827,
+        "url": "https://hn.algolia.com/api/v1/search_by_date?query=PostgreSQL&tags=story&hitsPerPage=5",
+        "sample": "Show HN: B-gres a PostgreSQL client written in blood"
+      }
+    ],
+    "parameter": [
+      "query",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "ietf-docs",
+    "name": "IETF standards tracker",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Look up a technical standard by RFC slug like rfc9110. Resolve the record at https://datatracker.ietf.org/doc/ followed by its name.",
+    "sha256": "abc7e689f668bb3761e73df36471d79d0f2e686300f27285d64cc0f7db809302",
+    "root": "objects",
+    "key": "title",
+    "ref": "name",
+    "examples": [
+      {
+        "input": "rfc9110",
+        "arguments": {
+          "name": "rfc9110",
+          "format": "json"
+        },
+        "at": "2026-12-26T04:47:12.726250+00:00",
+        "ms": 5391,
+        "bytes": 1518,
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/?name=rfc9110&format=json",
+        "sample": "HTTP Semantics"
+      },
+      {
+        "input": "rfc8259",
+        "arguments": {
+          "name": "rfc8259",
+          "format": "json"
+        },
+        "at": "2026-12-26T04:47:19.232558+00:00",
+        "ms": 5297,
+        "bytes": 1319,
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/?name=rfc8259&format=json",
+        "sample": "The JavaScript Object Notation (JSON) Data Interchange Format"
+      }
+    ],
+    "parameter": [
+      "name",
+      "{l}"
+    ]
+  },
+  {
+    "slug": "ietf-rfc",
+    "name": "RFC Editor publication facts",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Check RFC authorship, date and status using an RFC slug like rfc9110. Resolve the identifier at https://www.rfc-editor.org/rfc/.",
+    "sha256": "1ef86e2e23ca440f70670440b98af6d9544a4094e49d8ef45f385d38a3251999",
+    "root": "",
+    "key": "title",
+    "ref": "doc_id",
+    "examples": [
+      {
+        "input": "rfc8259",
+        "arguments": {
+          "lookup": "rfc8259.json"
+        },
+        "at": "2026-12-26T04:47:21.501369+00:00",
+        "ms": 5047,
+        "bytes": 1074,
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.json",
+        "sample": "The JavaScript Object Notation (JSON) Data Interchange Format"
+      },
+      {
+        "input": "rfc9110",
+        "arguments": {
+          "lookup": "rfc9110.json"
+        },
+        "at": "2026-12-26T04:47:27.645613+00:00",
+        "ms": 4938,
+        "bytes": 1479,
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.json",
+        "sample": "HTTP Semantics"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{l}.json"
+    ]
+  },
+  {
+    "slug": "imf-economy",
+    "name": "IMF DataMapper country series",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Retrieve historic IMF real GDP growth by three-letter economy code, 2019 to 2023.",
+    "sha256": "3de449d25a731a9e7765c53b90eb3e199c1ccec07e305049ce277f3afca5b251",
+    "root": "values.NGDP_RPCH",
+    "key": "{X}.2023",
+    "ref": "{X}.2022",
+    "examples": [
+      {
+        "input": "JPN",
+        "arguments": {
+          "lookup": "JPN",
+          "periods": "2019,2020,2021,2022,2023"
+        },
+        "at": "2026-12-26T04:48:01.812326+00:00",
+        "ms": 5359,
+        "bytes": 121784,
+        "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/JPN?periods=2019,2020,2021,2022,2023",
+        "sample": "0.9"
+      },
+      {
+        "input": "CAN",
+        "arguments": {
+          "lookup": "CAN",
+          "periods": "2019,2020,2021,2022,2023"
+        },
+        "at": "2026-12-26T04:48:08.225031+00:00",
+        "ms": 5203,
+        "bytes": 121784,
+        "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/CAN?periods=2019,2020,2021,2022,2023",
+        "sample": "2"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{X}"
+    ]
+  },
+  {
+    "slug": "indicator-definitions",
+    "name": "World Bank development indicators",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Find the precise World Bank indicator definition, data source and units from an indicator code.",
+    "sha256": "39ba831f74234491589f18f6acec5f2ce536ab743741f9a660835af338dbe22c",
+    "root": "1",
+    "key": "name",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "FP.CPI.TOTL.ZG",
+        "arguments": {
+          "lookup": "FP.CPI.TOTL.ZG",
+          "format": "json"
+        },
+        "at": "2026-12-26T04:48:00.644827+00:00",
+        "ms": 4750,
+        "bytes": 632,
+        "url": "https://api.worldbank.org/v2/indicator/FP.CPI.TOTL.ZG?format=json",
+        "sample": "Inflation, consumer prices (annual %)"
+      },
+      {
+        "input": "SP.POP.TOTL",
+        "arguments": {
+          "lookup": "SP.POP.TOTL",
+          "format": "json"
+        },
+        "at": "2026-12-26T04:48:06.640176+00:00",
+        "ms": 4781,
+        "bytes": 1099,
+        "url": "https://api.worldbank.org/v2/indicator/SP.POP.TOTL?format=json",
+        "sample": "Population, total"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{X}"
+    ]
+  },
+  {
+    "slug": "irish-open",
+    "name": "Irish government data",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find Irish public datasets and resolve names at https://data.gov.ie/dataset/.",
+    "sha256": "754ea5d8ec910632ce4f3bb633bd7d9e7a3d2646b658ecd441e289bd77bc17b7",
+    "root": "result.results",
+    "key": "title",
+    "ref": "name",
+    "examples": [
+      {
+        "input": "forestry",
+        "arguments": {
+          "q": "forestry",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:50:42.973096+00:00",
+        "ms": 6844,
+        "bytes": 46204,
+        "url": "https://data.gov.ie/api/3/action/package_search?q=forestry&rows=4",
+        "sample": "Groundwater Forestry Pressures"
+      },
+      {
+        "input": "education",
+        "arguments": {
+          "q": "education",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:50:50.350275+00:00",
+        "ms": 6172,
+        "bytes": 33048,
+        "url": "https://data.gov.ie/api/3/action/package_search?q=education&rows=4",
+        "sample": "Secondary Education"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "italy-open",
+    "name": "Italian public data",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find Italian government open datasets by Italian keyword. Use the catalogue record name and publisher.",
+    "sha256": "3d1a02baf6af4438472e1541d421fb8b3fc25665008aefcccbe5951c3d12db94",
+    "root": "result.results",
+    "key": "title",
+    "ref": "name",
+    "examples": [
+      {
+        "input": "trasporti",
+        "arguments": {
+          "q": "trasporti",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:50:47.561197+00:00",
+        "ms": 9625,
+        "bytes": 53043,
+        "url": "https://www.dati.gov.it/opendata/api/3/action/package_search?q=trasporti&rows=4",
+        "sample": "Trasporti pubblici"
+      },
+      {
+        "input": "turismo",
+        "arguments": {
+          "q": "turismo",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:50:55.461418+00:00",
+        "ms": 6687,
+        "bytes": 34063,
+        "url": "https://www.dati.gov.it/opendata/api/3/action/package_search?q=turismo&rows=4",
+        "sample": "Turismo arrivi"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "js-cdn",
+    "name": "cdnjs asset directory",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Search for browser libraries and identify the current CDN artifact URL.",
+    "sha256": "e7bdc79d81c0b1423a12c59c96115b3475f5545483b37aa9119e722a8a527760",
+    "root": "results",
+    "key": "name",
+    "ref": "latest",
+    "examples": [
+      {
+        "input": "d3",
+        "arguments": {
+          "search": "d3",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:46:43.083698+00:00",
+        "ms": 5515,
+        "bytes": 552,
+        "url": "https://api.cdnjs.com/libraries?search=d3&limit=5",
+        "sample": "d3"
+      },
+      {
+        "input": "jquery",
+        "arguments": {
+          "search": "jquery",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:46:49.575662+00:00",
+        "ms": 5281,
+        "bytes": 598,
+        "url": "https://api.cdnjs.com/libraries?search=jquery&limit=5",
+        "sample": "jquery"
+      }
+    ],
+    "parameter": [
+      "search",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "jsdelivr-release",
+    "name": "jsDelivr package resolution",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Verify an exact npm package's distribution tags against the CDN metadata catalogue.",
+    "sha256": "b3790706344787297b40f8294e1ab1a297fe37dcf5ab256c34d26ce8824be2fd",
+    "root": "tags",
+    "key": "latest",
+    "ref": "latest",
+    "examples": [
+      {
+        "input": "svelte",
+        "arguments": {
+          "lookup": "svelte"
+        },
+        "at": "2026-12-26T04:46:44.254139+00:00",
+        "ms": 6250,
+        "bytes": 15631,
+        "url": "https://data.jsdelivr.com/v1/package/npm/svelte",
+        "sample": "5.63.0"
+      },
+      {
+        "input": "lit",
+        "arguments": {
+          "lookup": "lit"
+        },
+        "at": "2026-12-26T04:46:51.013283+00:00",
+        "ms": 5547,
+        "bytes": 801,
+        "url": "https://data.jsdelivr.com/v1/package/npm/lit",
+        "sample": "3.3.3"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "kraken-book",
+    "name": "Kraken USD last trade",
+    "intent": "CRYPTO_PRICE_USD",
+    "note": "Find the USD pair in Kraken's single-symbol ticker and read its last trade.",
+    "sha256": "02780a655e378f750e319d8163f7a6683c321629dac6f4985ac4ed91639a8d8d",
+    "root": "result",
+    "key": "*.c.0",
+    "ref": "*.v.1",
+    "examples": [
+      {
+        "input": "BTC",
+        "arguments": {
+          "pair": "BTCUSD"
+        },
+        "at": "2026-12-26T04:47:32.174472+00:00",
+        "ms": 5156,
+        "bytes": 310,
+        "url": "https://api.kraken.com/0/public/Ticker?pair=BTCUSD",
+        "sample": "48922.40000"
+      },
+      {
+        "input": "ETH",
+        "arguments": {
+          "pair": "ETHUSD"
+        },
+        "at": "2026-12-26T04:47:38.073692+00:00",
+        "ms": 4688,
+        "bytes": 300,
+        "url": "https://api.kraken.com/0/public/Ticker?pair=ETHUSD",
+        "sample": "1556.72000"
+      }
+    ],
+    "parameter": [
+      "pair",
+      "{X}USD"
+    ]
+  },
+  {
+    "slug": "language-catalog",
+    "name": "Library of Congress subjects",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find matching Library of Congress subject headings with their authoritative URIs.",
+    "sha256": "e5eb721a2e5f1156374784ee2f345a8ab7ea079fc2816e201b985271135523ef",
+    "root": "hits",
+    "key": "aLabel",
+    "ref": "uri",
+    "examples": [
+      {
+        "input": "Cartography",
+        "arguments": {
+          "q": "Cartography",
+          "count": "5"
+        },
+        "at": "2026-12-26T04:57:55.365172+00:00",
+        "ms": 6032,
+        "bytes": 4996,
+        "url": "https://id.loc.gov/authorities/subjects/suggest2/?q=Cartography&count=5",
+        "sample": "Cartography"
+      },
+      {
+        "input": "Algebra",
+        "arguments": {
+          "q": "Algebra",
+          "count": "5"
+        },
+        "at": "2026-12-26T04:58:01.646784+00:00",
+        "ms": 5078,
+        "bytes": 4092,
+        "url": "https://id.loc.gov/authorities/subjects/suggest2/?q=Algebra&count=5",
+        "sample": "Algebra"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "librivox-books",
+    "name": "LibriVox catalogue",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find public domain audiobook catalogue records by title with edition and catalogue URL.",
+    "sha256": "8b0219c7727b71d2f676429318408f9c62dff37b8ad3ac800c88d32179491cfc",
+    "root": "books",
+    "key": "title",
+    "ref": "url_librivox",
+    "examples": [
+      {
+        "input": "Odyssey",
+        "arguments": {
+          "title": "Odyssey",
+          "format": "json",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:57:55.774113+00:00",
+        "ms": 6438,
+        "bytes": 1492,
+        "url": "https://librivox.org/api/feed/audiobooks?title=Odyssey&format=json&limit=4",
+        "sample": "Odyssey"
+      },
+      {
+        "input": "Emma",
+        "arguments": {
+          "title": "Emma",
+          "format": "json",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:58:02.435705+00:00",
+        "ms": 5437,
+        "bytes": 927,
+        "url": "https://librivox.org/api/feed/audiobooks?title=Emma&format=json&limit=4",
+        "sample": "Emma"
+      }
+    ],
+    "parameter": [
+      "title",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "london-stops",
+    "name": "Transport for London stop finder",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Identify London transport stops and modes by stop name.",
+    "sha256": "bbea706a791e8829f2084c8891e7c0b774da5c97039db085251b4429c4df4281",
+    "root": "matches",
+    "key": "name",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "Waterloo",
+        "arguments": {
+          "lookup": "Waterloo",
+          "maxResults": "5"
+        },
+        "at": "2026-12-26T04:49:47.230277+00:00",
+        "ms": 5141,
+        "bytes": 1374,
+        "url": "https://api.tfl.gov.uk/StopPoint/Search/Waterloo?maxResults=5",
+        "sample": "Waterloo"
+      },
+      {
+        "input": "Brixton",
+        "arguments": {
+          "lookup": "Brixton",
+          "maxResults": "5"
+        },
+        "at": "2026-12-26T04:49:53.615380+00:00",
+        "ms": 5172,
+        "bytes": 1404,
+        "url": "https://api.tfl.gov.uk/StopPoint/Search/Brixton?maxResults=5",
+        "sample": "Brixton"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "marine-observations",
+    "name": "NOAA tide station reference",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Identify a NOAA water level station by station number, location and sensor metadata.",
+    "sha256": "f579d2984d272eccadb3fbc1a3b37f7871c3b3db3b823474e7d6dea1aa5212ab",
+    "root": "stations",
+    "key": "name",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "8518750",
+        "arguments": {
+          "lookup": "8518750.json"
+        },
+        "at": "2026-12-26T04:49:21.940830+00:00",
+        "ms": 5938,
+        "bytes": 2637,
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8518750.json",
+        "sample": "The Battery"
+      },
+      {
+        "input": "9414290",
+        "arguments": {
+          "lookup": "9414290.json"
+        },
+        "at": "2026-12-26T04:49:28.676289+00:00",
+        "ms": 5531,
+        "bytes": 2641,
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290.json",
+        "sample": "San Francisco"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}.json"
+    ]
+  },
+  {
+    "slug": "mdn-web",
+    "name": "MDN documentation search",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find web platform documentation and resolve paths against https://developer.mozilla.org.",
+    "sha256": "b5959b8fbc38c50563d0d783c7e6379783f885193c2492281bbf6fc241377aa8",
+    "root": "documents",
+    "key": "title",
+    "ref": "mdn_url",
+    "examples": [
+      {
+        "input": "canvas",
+        "arguments": {
+          "q": "canvas",
+          "locale": "en-US",
+          "size": "5"
+        },
+        "at": "2026-12-26T04:47:10.778197+00:00",
+        "ms": 5234,
+        "bytes": 10159,
+        "url": "https://developer.mozilla.org/api/v1/search?q=canvas&locale=en-US&size=5",
+        "sample": "Canvas"
+      },
+      {
+        "input": "grid",
+        "arguments": {
+          "q": "grid",
+          "locale": "en-US",
+          "size": "5"
+        },
+        "at": "2026-12-26T04:47:17.168510+00:00",
+        "ms": 5188,
+        "bytes": 8783,
+        "url": "https://developer.mozilla.org/api/v1/search?q=grid&locale=en-US&size=5",
+        "sample": "Grid"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "med-index",
+    "name": "Europe PMC article lookup",
+    "intent": "ACADEMIC_SEARCH_GENERAL",
+    "note": "Search indexed literature on healthcare engineering and imaging.",
+    "sha256": "f2d994e8374fcda6c55a73aaef55ea78dd4b738f0ffd70924249a56471e8bdb2",
+    "root": "resultList.result",
+    "key": "title",
+    "ref": "doi",
+    "examples": [
+      {
+        "input": "digital twin",
+        "arguments": {
+          "query": "digital twin",
+          "format": "json",
+          "pageSize": "5",
+          "resultType": "lite"
+        },
+        "at": "2026-12-26T04:44:05.401489+00:00",
+        "ms": 8344,
+        "bytes": 3992,
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=digital%20twin&format=json&pageSize=5&resultType=lite",
+        "sample": "Digital Twin Models for Cancer."
+      },
+      {
+        "input": "wearable sensors",
+        "arguments": {
+          "query": "wearable sensors",
+          "format": "json",
+          "pageSize": "5",
+          "resultType": "lite"
+        },
+        "at": "2026-12-26T04:44:14.016771+00:00",
+        "ms": 7390,
+        "bytes": 4063,
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=wearable%20sensors&format=json&pageSize=5&resultType=lite",
+        "sample": "Flexible Wearable Sensors for Site-Specific Noninvasive Health Monitoring."
+      }
+    ],
+    "parameter": [
+      "query",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "minor-bodies",
+    "name": "JPL small body designations",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Look up an asteroid or comet by designation. Report canonical name, orbit class and JPL SPK identifier.",
+    "sha256": "53c707b33b3436295eb20d548870e084d7d47a63a859740676e9b7f9463aa5f8",
+    "root": "object",
+    "key": "fullname",
+    "ref": "spkid",
+    "examples": [
+      {
+        "input": "Ceres",
+        "arguments": {
+          "sstr": "Ceres"
+        },
+        "at": "2026-12-26T04:50:00.230362+00:00",
+        "ms": 5406,
+        "bytes": 1995,
+        "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=Ceres",
+        "sample": "1 Ceres (A801 AA)"
+      },
+      {
+        "input": "Vesta",
+        "arguments": {
+          "sstr": "Vesta"
+        },
+        "at": "2026-12-26T04:50:07.455788+00:00",
+        "ms": 6031,
+        "bytes": 1998,
+        "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=Vesta",
+        "sample": "4 Vesta (A807 FA)"
+      }
+    ],
+    "parameter": [
+      "sstr",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "modrinth-projects",
+    "name": "Modrinth community projects",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find software project pages by name on Modrinth. Use project_type and slug to resolve the corresponding page.",
+    "sha256": "1b48b36e270528aa9e471c9ed7ecbd49edd76e555db1a4245635afd81a2a133d",
+    "root": "hits",
+    "key": "title",
+    "ref": "slug",
+    "examples": [
+      {
+        "input": "sodium",
+        "arguments": {
+          "query": "sodium",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:47:09.147032+00:00",
+        "ms": 4953,
+        "bytes": 6304,
+        "url": "https://api.modrinth.com/v2/search?query=sodium&limit=4",
+        "sample": "Sodium"
+      },
+      {
+        "input": "lithium",
+        "arguments": {
+          "query": "lithium",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:47:15.240689+00:00",
+        "ms": 4875,
+        "bytes": 4567,
+        "url": "https://api.modrinth.com/v2/search?query=lithium&limit=4",
+        "sample": "Lithium"
+      }
+    ],
+    "parameter": [
+      "query",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "ms-learn",
+    "name": "Microsoft Learn reference search",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find links to Microsoft Learn technical documentation on the requested topic.",
+    "sha256": "76e58cdb9324997c76ce15f81bc374a11fc0a89eefcecdd6421639c3dc0a3a23",
+    "root": "results",
+    "key": "title",
+    "ref": "url",
+    "examples": [
+      {
+        "input": "dotnet",
+        "arguments": {
+          "search": "dotnet",
+          "locale": "en-us",
+          "top": "5"
+        },
+        "at": "2026-12-26T04:47:13.422860+00:00",
+        "ms": 6438,
+        "bytes": 5942,
+        "url": "https://learn.microsoft.com/api/search?search=dotnet&locale=en-us&%24top=5",
+        "sample": "dotnet command - .NET CLI"
+      },
+      {
+        "input": "powershell",
+        "arguments": {
+          "search": "powershell",
+          "locale": "en-us",
+          "top": "5"
+        },
+        "at": "2026-12-26T04:47:20.194273+00:00",
+        "ms": 5563,
+        "bytes": 6108,
+        "url": "https://learn.microsoft.com/api/search?search=powershell&locale=en-us&%24top=5",
+        "sample": "What is PowerShell? - PowerShell"
+      }
+    ],
+    "parameter": [
+      "search",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "music-metadata",
+    "name": "MusicBrainz composer identities",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Resolve composer identities using MusicBrainz artist metadata, disambiguation and MBID. Link IDs under https://musicbrainz.org/artist/.",
+    "sha256": "72bf0891e62b1d0eea0da1814703a18dc7dbf6fa902532f804faee8a04fbfce1",
+    "root": "artists",
+    "key": "name",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "Vivaldi",
+        "arguments": {
+          "query": "Vivaldi",
+          "limit": "4",
+          "fmt": "json"
+        },
+        "at": "2026-12-26T04:50:28.363604+00:00",
+        "ms": 6844,
+        "bytes": 6659,
+        "url": "https://musicbrainz.org/ws/2/artist/?query=Vivaldi&limit=4&fmt=json",
+        "sample": "Antonio Vivaldi"
+      },
+      {
+        "input": "Corelli",
+        "arguments": {
+          "query": "Corelli",
+          "limit": "4",
+          "fmt": "json"
+        },
+        "at": "2026-12-26T04:50:35.797811+00:00",
+        "ms": 6219,
+        "bytes": 6988,
+        "url": "https://musicbrainz.org/ws/2/artist/?query=Corelli&limit=4&fmt=json",
+        "sample": "Arcangelo Corelli"
+      }
+    ],
+    "parameter": [
+      "query",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "nasa-library",
+    "name": "NASA media library",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Locate NASA media metadata by mission or target. Link at https://images.nasa.gov/details/ followed by the NASA ID.",
+    "sha256": "1de131911ba82c3e62f8036f9911a43afcd40dbdb269f9026868d05144e153b1",
+    "root": "collection.items",
+    "key": "data.0.title",
+    "ref": "data.0.nasa_id",
+    "examples": [
+      {
+        "input": "Cassini",
+        "arguments": {
+          "q": "Cassini",
+          "media_type": "image",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:45:15.616611+00:00",
+        "ms": 4953,
+        "bytes": 3758,
+        "url": "https://images-api.nasa.gov/search?q=Cassini&media_type=image&page_size=4",
+        "sample": "Cassini Captures the Cassini Division"
+      },
+      {
+        "input": "Jupiter",
+        "arguments": {
+          "q": "Jupiter",
+          "media_type": "image",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:45:21.772089+00:00",
+        "ms": 4953,
+        "bytes": 3167,
+        "url": "https://images-api.nasa.gov/search?q=Jupiter&media_type=image&page_size=4",
+        "sample": "Jupiter Plume"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "nasa-reports",
+    "name": "NASA technical reports",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Find NASA technical reports by topic. Resolve citation IDs under https://ntrs.nasa.gov/citations/.",
+    "sha256": "ddf9ff292c848659b7706e5c1a14a6af736213767b8cc57b217040246687a68f",
+    "root": "results",
+    "key": "title",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "aerodynamics",
+        "arguments": {
+          "q": "aerodynamics",
+          "page_size": "5"
+        },
+        "at": "2026-12-26T04:45:18.493407+00:00",
+        "ms": 6578,
+        "bytes": 44295,
+        "url": "https://ntrs.nasa.gov/api/citations/search?q=aerodynamics&page.size=5",
+        "sample": "Unsteady Aerodynamics"
+      },
+      {
+        "input": "propulsion",
+        "arguments": {
+          "q": "propulsion",
+          "page_size": "5"
+        },
+        "at": "2026-12-26T04:45:25.858158+00:00",
+        "ms": 6156,
+        "bytes": 43516,
+        "url": "https://ntrs.nasa.gov/api/citations/search?q=propulsion&page.size=5",
+        "sample": "Advanced Liquid Propulsion Systems"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "norway-places",
+    "name": "Kartverket place name registry",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Search Norway's central place-name registry. Include official spelling and geographical type.",
+    "sha256": "a11dcd4e6b9df688111acfb2b809ff05d871bb5547da6402c5327a9a4f2367c6",
+    "root": "navn",
+    "key": "skrivemåte",
+    "ref": "stedsnummer",
+    "examples": [
+      {
+        "input": "Trondheim",
+        "arguments": {
+          "sok": "Trondheim",
+          "treffPerSide": "5"
+        },
+        "at": "2026-12-26T04:58:22.577196+00:00",
+        "ms": 6156,
+        "bytes": 923,
+        "url": "https://ws.geonorge.no/stedsnavn/v1/navn?sok=Trondheim&treffPerSide=5",
+        "sample": "Trondheim"
+      },
+      {
+        "input": "Bergen",
+        "arguments": {
+          "sok": "Bergen",
+          "treffPerSide": "5"
+        },
+        "at": "2026-12-26T04:58:29.307350+00:00",
+        "ms": 5515,
+        "bytes": 2013,
+        "url": "https://ws.geonorge.no/stedsnavn/v1/navn?sok=Bergen&treffPerSide=5",
+        "sample": "Bergen"
+      }
+    ],
+    "parameter": [
+      "sok",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "norway-register",
+    "name": "Norwegian register of enterprises",
+    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+    "note": "Search the Norwegian register by company name and verify organisation number, status and address. Reject club and subsidiary matches when the parent is requested.",
+    "sha256": "08065e4ba482a6b2bbce28c857871f90d7d3499932c3d04d573ec7f945d219af",
+    "root": "_embedded.enheter",
+    "key": "navn",
+    "ref": "organisasjonsnummer",
+    "examples": [
+      {
+        "input": "Equinor",
+        "arguments": {
+          "navn": "Equinor",
+          "size": "4"
+        },
+        "at": "2026-12-26T04:48:15.824227+00:00",
+        "ms": 6375,
+        "bytes": 11279,
+        "url": "https://data.brreg.no/enhetsregisteret/api/enheter?navn=Equinor&size=4",
+        "sample": "EQUINOR ASA"
+      },
+      {
+        "input": "Telenor",
+        "arguments": {
+          "navn": "Telenor",
+          "size": "4"
+        },
+        "at": "2026-12-26T04:48:23.360126+00:00",
+        "ms": 6328,
+        "bytes": 7013,
+        "url": "https://data.brreg.no/enhetsregisteret/api/enheter?navn=Telenor&size=4",
+        "sample": "TELENOR ASA"
+      }
+    ],
+    "parameter": [
+      "navn",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "npm-search",
+    "name": "npm package search",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find npm modules by keyword and report the version and package link.",
+    "sha256": "19f5ba0a15fb4452e4e46c61c5506c8e73fb570fc0c2e371ca7aa6d61920e6f3",
+    "root": "objects",
+    "key": "package.name",
+    "ref": "package.links.npm",
+    "examples": [
+      {
+        "input": "lit",
+        "arguments": {
+          "text": "lit",
+          "size": "5"
+        },
+        "at": "2026-12-26T04:46:17.343956+00:00",
+        "ms": 5453,
+        "bytes": 6206,
+        "url": "https://registry.npmjs.org/-/v1/search?text=lit&size=5",
+        "sample": "lit"
+      },
+      {
+        "input": "preact",
+        "arguments": {
+          "text": "preact",
+          "size": "5"
+        },
+        "at": "2026-12-26T04:46:24.047334+00:00",
+        "ms": 5500,
+        "bytes": 6640,
+        "url": "https://registry.npmjs.org/-/v1/search?text=preact&size=5",
+        "sample": "preact"
+      }
+    ],
+    "parameter": [
+      "text",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "nsw-records",
+    "name": "New South Wales government data",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find New South Wales open-data resources. Link names under https://data.nsw.gov.au/data/dataset/.",
+    "sha256": "b96dd1fe60b81777ebd098e6689a5f4379beb1fa3ce5315bcc46a190ca1fc536",
+    "root": "result.results",
+    "key": "title",
+    "ref": "name",
+    "examples": [
+      {
+        "input": "road",
+        "arguments": {
+          "q": "road",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:58:09.533121+00:00",
+        "ms": 5281,
+        "bytes": 20284,
+        "url": "https://data.nsw.gov.au/data/api/3/action/package_search?q=road&rows=4",
+        "sample": "Road names"
+      },
+      {
+        "input": "census",
+        "arguments": {
+          "q": "census",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:58:16.420406+00:00",
+        "ms": 5672,
+        "bytes": 42229,
+        "url": "https://data.nsw.gov.au/data/api/3/action/package_search?q=census&rows=4",
+        "sample": "Census of Population and Housing"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "nuget-index",
+    "name": "NuGet package directory",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find stable .NET packages and resolve IDs under https://www.nuget.org/packages/.",
+    "sha256": "49139a7ff542557d969b562b3b072a219a9e4b5b93dbdbd5c9d6f3732ab9a6d4",
+    "root": "data",
+    "key": "id",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "NUnit",
+        "arguments": {
+          "q": "NUnit",
+          "take": "4",
+          "prerelease": "false"
+        },
+        "at": "2026-12-26T04:46:31.816834+00:00",
+        "ms": 7391,
+        "bytes": 27430,
+        "url": "https://azuresearch-usnc.nuget.org/query?q=NUnit&take=4&prerelease=false",
+        "sample": "NUnit"
+      },
+      {
+        "input": "Autofac",
+        "arguments": {
+          "q": "Autofac",
+          "take": "4",
+          "prerelease": "false"
+        },
+        "at": "2026-12-26T04:46:38.853937+00:00",
+        "ms": 5828,
+        "bytes": 20937,
+        "url": "https://azuresearch-usnc.nuget.org/query?q=Autofac&take=4&prerelease=false",
+        "sample": "Autofac"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "ny-fed",
+    "name": "New York Fed benchmark history",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Read the most recent published SOFR percentages and observation dates. Input the requested count from 1 to 10.",
+    "sha256": "0a6423af7cf4aa6cdf6d8c6a01a0d3f4574beaf12c6d6255890fdf767b49fffc",
+    "root": "refRates",
+    "key": "percentRate",
+    "ref": "effectiveDate",
+    "examples": [
+      {
+        "input": "2",
+        "arguments": {
+          "lookup": "2.json"
+        },
+        "at": "2026-12-26T04:48:11.010728+00:00",
+        "ms": 5109,
+        "bytes": 494,
+        "url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/2.json",
+        "sample": "4.19"
+      },
+      {
+        "input": "4",
+        "arguments": {
+          "lookup": "4.json"
+        },
+        "at": "2026-12-26T04:48:17.207517+00:00",
+        "ms": 5000,
+        "bytes": 970,
+        "url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/4.json",
+        "sample": "4.19"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}.json"
+    ]
+  },
+  {
+    "slug": "nyc-trees",
+    "name": "New York street tree census",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Look up a small sample of the 2015 New York City street tree census by ZIP code. Give species and recorded health with tree ID.",
+    "sha256": "40b121740d2dac286a1498dadcb4b3bf88252cdf782a782fa439fcb50199b484",
+    "root": "",
+    "key": "spc_common",
+    "ref": "tree_id",
+    "examples": [
+      {
+        "input": "10001",
+        "arguments": {
+          "zipcode": "10001",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:57:56.188439+00:00",
+        "ms": 6844,
+        "bytes": 4633,
+        "url": "https://data.cityofnewyork.us/resource/uvpi-gqnh.json?zipcode=10001&%24limit=5",
+        "sample": "Sophora"
+      },
+      {
+        "input": "11201",
+        "arguments": {
+          "zipcode": "11201",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:58:03.039807+00:00",
+        "ms": 5657,
+        "bytes": 4692,
+        "url": "https://data.cityofnewyork.us/resource/uvpi-gqnh.json?zipcode=11201&%24limit=5",
+        "sample": "American linden"
+      }
+    ],
+    "parameter": [
+      "zipcode",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "oa-journals",
+    "name": "DOAJ open journal articles",
+    "intent": "ACADEMIC_SEARCH_GENERAL",
+    "note": "Find open access journal articles. Search by topic terms.",
+    "sha256": "e93cc6d455216e505aea7db2d7961ebe3d83a2e80737f20d5f2dfb8be2861cdf",
+    "root": "results",
+    "key": "bibjson.title",
+    "ref": "bibjson.link.0.url",
+    "examples": [
+      {
+        "input": "solar",
+        "arguments": {
+          "lookup": "solar",
+          "pageSize": "5"
+        },
+        "at": "2026-12-26T04:44:02.438414+00:00",
+        "ms": 5375,
+        "bytes": 18491,
+        "url": "https://doaj.org/api/search/articles/solar?pageSize=5",
+        "sample": "Day-Ahead Electric Load Forecasting for the Residential Building with a Small-Size D"
+      },
+      {
+        "input": "optics",
+        "arguments": {
+          "lookup": "optics",
+          "pageSize": "5"
+        },
+        "at": "2026-12-26T04:44:08.754013+00:00",
+        "ms": 5109,
+        "bytes": 11259,
+        "url": "https://doaj.org/api/search/articles/optics?pageSize=5",
+        "sample": "THE METHODOLOGY OF INFORMATION CAPABILITIES ESTIMATION FOR FIBER-OPTICS COMMUNICATIO"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "ocean-datasets",
+    "name": "NOAA marine data index",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Search ERDDAP for public ocean monitoring datasets. Use columnNames to interpret the result table.",
+    "sha256": "74e9294e2763afdec51bf454cb43788fa220770d480c2b4892209c06d5e44cb3",
+    "root": "table.rows",
+    "key": "7",
+    "ref": "11",
+    "examples": [
+      {
+        "input": "salinity",
+        "arguments": {
+          "page": "1",
+          "itemsPerPage": "5",
+          "searchFor": "salinity"
+        },
+        "at": "2026-12-26T04:49:24.063041+00:00",
+        "ms": 8047,
+        "bytes": 12152,
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/search/index.json?page=1&itemsPerPage=5&searchFor=salinity",
+        "sample": "Sea Surface Salinity, Miras SMOS, Near Real-Time, Global 0.25°, 2010-present, 3 Day "
+      },
+      {
+        "input": "chlorophyll",
+        "arguments": {
+          "page": "1",
+          "itemsPerPage": "5",
+          "searchFor": "chlorophyll"
+        },
+        "at": "2026-12-26T04:49:32.072154+00:00",
+        "ms": 6797,
+        "bytes": 7876,
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/search/index.json?page=1&itemsPerPage=5&searchFor=chlorophyll",
+        "sample": "Chlorophyll (Gap-filled DINEOF), NOAA S-NPP NOAA-20 VIIRS and Copernicus S-3A OLCI, "
+      }
+    ],
+    "parameter": [
+      "searchFor",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "open-food",
+    "name": "Food product label lookup",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Identify a consumer food label by barcode using Open Food Facts with ODbL attribution. No health or authenticity determination.",
+    "sha256": "bdd211419dfe8a0bc29cba3e22ee75b853f39c8e91f71ac15ba2bbd28594b7d2",
+    "root": "product",
+    "key": "product_name",
+    "ref": "brands",
+    "examples": [
+      {
+        "input": "3017620422003",
+        "arguments": {
+          "lookup": "3017620422003.json",
+          "fields": "product_name,brands,quantity,code"
+        },
+        "at": "2026-12-26T04:50:20.938206+00:00",
+        "ms": 5531,
+        "bytes": 177,
+        "url": "https://world.openfoodfacts.org/api/v2/product/3017620422003.json?fields=product_name,brands,quantity,code",
+        "sample": "Nutella"
+      },
+      {
+        "input": "5449000000996",
+        "arguments": {
+          "lookup": "5449000000996.json",
+          "fields": "product_name,brands,quantity,code"
+        },
+        "at": "2026-12-26T04:50:28.543421+00:00",
+        "ms": 6407,
+        "bytes": 195,
+        "url": "https://world.openfoodfacts.org/api/v2/product/5449000000996.json?fields=product_name,brands,quantity,code",
+        "sample": "Coca-Cola Original"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}.json"
+    ]
+  },
+  {
+    "slug": "open-funders",
+    "name": "Crossref funder registry",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Disambiguate funding bodies using exact Crossref funder registry names and identifiers.",
+    "sha256": "72572f054f487fc677dac06ab2dcc1b8f6453b8962c028823f5b18f1c2daedc3",
+    "root": "message.items",
+    "key": "name",
+    "ref": "uri",
+    "examples": [
+      {
+        "input": "National Science Foundation",
+        "arguments": {
+          "query": "National Science Foundation",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:50:07.161879+00:00",
+        "ms": 7157,
+        "bytes": 4795,
+        "url": "https://api.crossref.org/funders?query=National%20Science%20Foundation&rows=4",
+        "sample": "Schweizerischer Nationalfonds zur Förderung der Wissenschaftlichen Forschung"
+      },
+      {
+        "input": "Wellcome",
+        "arguments": {
+          "query": "Wellcome",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:50:13.933216+00:00",
+        "ms": 5562,
+        "bytes": 1753,
+        "url": "https://api.crossref.org/funders?query=Wellcome&rows=4",
+        "sample": "Wellcome Trust"
+      }
+    ],
+    "parameter": [
+      "query",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "open-images",
+    "name": "Openverse image references",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find openly licensed image source pages with license metadata.",
+    "sha256": "5d4d8aee7c56445c2b38e261de1b3ee333e32eed1c7333f1320ef2c6796c7ed6",
+    "root": "results",
+    "key": "title",
+    "ref": "foreign_landing_url",
+    "examples": [
+      {
+        "input": "viaduct",
+        "arguments": {
+          "q": "viaduct",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:44:21.024950+00:00",
+        "ms": 5797,
+        "bytes": 7146,
+        "url": "https://api.openverse.org/v1/images/?q=viaduct&page_size=4",
+        "sample": "Alaskan Way Viaduct looking south"
+      },
+      {
+        "input": "dunes",
+        "arguments": {
+          "q": "dunes",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:44:28.092554+00:00",
+        "ms": 5859,
+        "bytes": 6436,
+        "url": "https://api.openverse.org/v1/images/?q=dunes&page_size=4",
+        "sample": "Sand Dunes"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "openreview-papers",
+    "name": "OpenReview forum metadata",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Find OpenReview submissions or replies by keyword. Label replies separately and include the forum ID. Submission does not imply acceptance.",
+    "sha256": "11ceb965b59c7a5d71aa0b8ee863aa7ce7c4aa37b0f9ca91e5bc14fdd3f4f429",
+    "root": "notes",
+    "key": "content.title.value",
+    "ref": "forum",
+    "examples": [
+      {
+        "input": "transformer",
+        "arguments": {
+          "term": "transformer",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:50:07.938641+00:00",
+        "ms": 5078,
+        "bytes": 10721,
+        "url": "https://api2.openreview.net/notes/search?term=transformer&limit=4",
+        "sample": "Transformer: A Pure Transformer Framework for fMRI-Based Representations of Human Br"
+      },
+      {
+        "input": "attention",
+        "arguments": {
+          "term": "attention",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:50:15.362160+00:00",
+        "ms": 6219,
+        "bytes": 34846,
+        "url": "https://api2.openreview.net/notes/search?term=attention&limit=4",
+        "sample": "Official Reply 1/2"
+      }
+    ],
+    "parameter": [
+      "term",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "openvsx-tools",
+    "name": "Open VSX editor extensions",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find editor extensions and publisher identifiers on Open VSX.",
+    "sha256": "41358c5e80602a3d2032091d378a92f07d24c0a83dd35a9b75fb9675810e0fa0",
+    "root": "extensions",
+    "key": "name",
+    "ref": "url",
+    "examples": [
+      {
+        "input": "latex",
+        "arguments": {
+          "query": "latex",
+          "size": "5"
+        },
+        "at": "2026-12-26T04:46:59.516311+00:00",
+        "ms": 5203,
+        "bytes": 4235,
+        "url": "https://open-vsx.org/api/-/search?query=latex&size=5",
+        "sample": "vscode-latex"
+      },
+      {
+        "input": "markdown",
+        "arguments": {
+          "query": "markdown",
+          "size": "5"
+        },
+        "at": "2026-12-26T04:47:05.771598+00:00",
+        "ms": 5047,
+        "bytes": 4360,
+        "url": "https://open-vsx.org/api/-/search?query=markdown&size=5",
+        "sample": "markdown"
+      }
+    ],
+    "parameter": [
+      "query",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "osm-boundaries",
+    "name": "International boundary data",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Find the source, license and download link for ADM1 boundaries using an ISO3 code.",
+    "sha256": "78aacdf1338917915796d9a920df2fe6c084ba167c2feee5dcc675c1a20d351f",
+    "root": "",
+    "key": "boundaryName",
+    "ref": "gjDownloadURL",
+    "examples": [
+      {
+        "input": "CAN",
+        "arguments": {
+          "lookup": "CAN"
+        },
+        "at": "2026-12-26T04:49:35.528525+00:00",
+        "ms": 5750,
+        "bytes": 2165,
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/CAN/ADM1/",
+        "sample": "Canada"
+      },
+      {
+        "input": "FRA",
+        "arguments": {
+          "lookup": "FRA"
+        },
+        "at": "2026-12-26T04:49:42.006405+00:00",
+        "ms": 5265,
+        "bytes": 2091,
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/FRA/ADM1/",
+        "sample": "France"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{X}"
+    ]
+  },
+  {
+    "slug": "osm-place",
+    "name": "Photon place search",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Find map features by place name using OpenStreetMap data. Give OSM type and feature id with attribution. Credit OpenStreetMap contributors under ODbL.",
+    "sha256": "e28e14221600c3e2a9dfa961bef5ac7d380f9a985a380aaa7d66be234bdab75a",
+    "root": "features",
+    "key": "properties.name",
+    "ref": "properties.osm_id",
+    "examples": [
+      {
+        "input": "Brisbane",
+        "arguments": {
+          "q": "Brisbane",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:44:46.596901+00:00",
+        "ms": 5844,
+        "bytes": 1481,
+        "url": "https://photon.komoot.io/api/?q=Brisbane&limit=4",
+        "sample": "Brisbane"
+      },
+      {
+        "input": "Vancouver",
+        "arguments": {
+          "q": "Vancouver",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:44:53.547682+00:00",
+        "ms": 5735,
+        "bytes": 1494,
+        "url": "https://photon.komoot.io/api/?q=Vancouver&limit=4",
+        "sample": "Vancouver Island"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "paprika-market",
+    "name": "CoinPaprika asset metrics",
+    "intent": "FINANCIAL_DATA_GENERAL",
+    "note": "Look up market capitalization, last update and rolling USD volume by CoinPaprika slug such as btc-bitcoin.",
+    "sha256": "39bbb4574eb48d40b9f2626fac21a7345325676590a27ac4b5df7794a02f6616",
+    "root": "",
+    "key": "name",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "btc-bitcoin",
+        "arguments": {
+          "lookup": "btc-bitcoin"
+        },
+        "at": "2026-12-26T04:47:44.919074+00:00",
+        "ms": 4875,
+        "bytes": 854,
+        "url": "https://api.coinpaprika.com/v1/tickers/btc-bitcoin",
+        "sample": "Bitcoin"
+      },
+      {
+        "input": "eth-ethereum",
+        "arguments": {
+          "lookup": "eth-ethereum"
+        },
+        "at": "2026-12-26T04:47:50.852178+00:00",
+        "ms": 4719,
+        "bytes": 853,
+        "url": "https://api.coinpaprika.com/v1/tickers/eth-ethereum",
+        "sample": "Ethereum"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "podcast-catalog",
+    "name": "iTunes podcast directory",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find podcasts on a given topic and link to the Apple Podcasts show page.",
+    "sha256": "96fd9e90be34a60b1d1de41f767ed0cbe4dad24e9d88eca439beba5aa8518fed",
+    "root": "results",
+    "key": "collectionName",
+    "ref": "collectionViewUrl",
+    "examples": [
+      {
+        "input": "geography",
+        "arguments": {
+          "term": "geography",
+          "entity": "podcast",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:57:54.520994+00:00",
+        "ms": 5188,
+        "bytes": 6561,
+        "url": "https://itunes.apple.com/search?term=geography&entity=podcast&limit=4",
+        "sample": "Geography Is Everything"
+      },
+      {
+        "input": "astronomy",
+        "arguments": {
+          "term": "astronomy",
+          "entity": "podcast",
+          "limit": "4"
+        },
+        "at": "2026-12-26T04:58:00.796667+00:00",
+        "ms": 5063,
+        "bytes": 6835,
+        "url": "https://itunes.apple.com/search?term=astronomy&entity=podcast&limit=4",
+        "sample": "Bedtime Astronomy"
+      }
+    ],
+    "parameter": [
+      "term",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "preprints-osf",
+    "name": "OSF preprint records",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Locate preprint records by a short phrase from their title.",
+    "sha256": "8f48fbeef335d6deeec9a7c9dff25057e13282b9155cf01ef2d8688da5382a5e",
+    "root": "data",
+    "key": "attributes.title",
+    "ref": "links.html",
+    "examples": [
+      {
+        "input": "learning",
+        "arguments": {
+          "filter_title": "learning",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:44:03.389854+00:00",
+        "ms": 6328,
+        "bytes": 24518,
+        "url": "https://api.osf.io/v2/preprints/?filter%5Btitle%5D=learning&page%5Bsize%5D=4",
+        "sample": "Technologies Enhancing Learning in Childhood Education and  Development in Africa"
+      },
+      {
+        "input": "perception",
+        "arguments": {
+          "filter_title": "perception",
+          "page_size": "4"
+        },
+        "at": "2026-12-26T04:44:11.525047+00:00",
+        "ms": 6922,
+        "bytes": 19335,
+        "url": "https://api.osf.io/v2/preprints/?filter%5Btitle%5D=perception&page%5Bsize%5D=4",
+        "sample": "The medium is not the message: Message features in teacher, peer, and AI feedback ex"
+      }
+    ],
+    "parameter": [
+      "filter_title",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "public-holidays",
+    "name": "Country public holidays",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Find upcoming public holidays for an ISO2 country. Check global flag and subdivisions before claiming nationwide closure.",
+    "sha256": "32a6f7c6d4e25c4359be3907bbcfa8cfa8dbc839ec67d5ab382ce4d2c585a953",
+    "root": "",
+    "key": "name",
+    "ref": "date",
+    "examples": [
+      {
+        "input": "CA",
+        "arguments": {
+          "lookup": "CA"
+        },
+        "at": "2026-12-26T04:49:36.316400+00:00",
+        "ms": 5563,
+        "bytes": 5996,
+        "url": "https://date.nager.at/api/v3/NextPublicHolidays/CA",
+        "sample": "Christmas Day"
+      },
+      {
+        "input": "SE",
+        "arguments": {
+          "lookup": "SE"
+        },
+        "at": "2026-12-26T04:49:42.795522+00:00",
+        "ms": 5266,
+        "bytes": 2968,
+        "url": "https://date.nager.at/api/v3/NextPublicHolidays/SE",
+        "sample": "St. Stephen's Day"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{X}"
+    ]
+  },
+  {
+    "slug": "publisher-directory",
+    "name": "OpenAlex publisher registry",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Resolve academic publishing organisations and parent entities using OpenAlex publisher IDs.",
+    "sha256": "474914c3348dfaede22797e41e1d199f21cb9dc7a565ce4a5c86ce06be7c69fa",
+    "root": "results",
+    "key": "display_name",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "Springer",
+        "arguments": {
+          "search": "Springer",
+          "per_page": "4"
+        },
+        "at": "2026-12-26T04:58:07.159139+00:00",
+        "ms": 5157,
+        "bytes": 9882,
+        "url": "https://api.openalex.org/publishers?search=Springer&per_page=4",
+        "sample": "Springer Science+Business Media"
+      },
+      {
+        "input": "Oxford",
+        "arguments": {
+          "search": "Oxford",
+          "per_page": "4"
+        },
+        "at": "2026-12-26T04:58:13.356562+00:00",
+        "ms": 4984,
+        "bytes": 8782,
+        "url": "https://api.openalex.org/publishers?search=Oxford&per_page=4",
+        "sample": "Oxford University Press"
+      }
+    ],
+    "parameter": [
+      "search",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "python-distribution",
+    "name": "PyPI project metadata",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Verify current Python package metadata from a single PyPI project name. Include Python version requirements and license fields.",
+    "sha256": "aa5a6a657daa5a6bb76137f04a148800f08bbe2263d3b8612be947b8805a8d0e",
+    "root": "info",
+    "key": "version",
+    "ref": "package_url",
+    "examples": [
+      {
+        "input": "tomli",
+        "arguments": {
+          "lookup": "tomli"
+        },
+        "at": "2026-12-26T04:46:17.102734+00:00",
+        "ms": 5219,
+        "bytes": 400882,
+        "url": "https://pypi.org/pypi/tomli/json",
+        "sample": "2.5.0"
+      },
+      {
+        "input": "flit",
+        "arguments": {
+          "lookup": "flit"
+        },
+        "at": "2026-12-26T04:46:23.223194+00:00",
+        "ms": 4922,
+        "bytes": 82757,
+        "url": "https://pypi.org/pypi/flit/json",
+        "sample": "4.2.0"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "quake-research",
+    "name": "EMSC earthquake catalogue",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Find recent EMSC events above a specified minimum magnitude, retaining times, regions and catalogue keys.",
+    "sha256": "3f8a8fa90fe0d488445ca56b4e7d08a3f63a14532f1a61ba7375cef9d3dea283",
+    "root": "features",
+    "key": "properties.mag",
+    "ref": "properties.unid",
+    "examples": [
+      {
+        "input": "5",
+        "arguments": {
+          "format": "json",
+          "minmag": "5",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:49:54.586188+00:00",
+        "ms": 6359,
+        "bytes": 2832,
+        "url": "https://www.seismicportal.eu/fdsnws/event/1/query?format=json&minmag=5&limit=5",
+        "sample": "5.5"
+      },
+      {
+        "input": "6",
+        "arguments": {
+          "format": "json",
+          "minmag": "6",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:50:01.601682+00:00",
+        "ms": 5812,
+        "bytes": 2815,
+        "url": "https://www.seismicportal.eu/fdsnws/event/1/query?format=json&minmag=6&limit=5",
+        "sample": "7.1"
+      }
+    ],
+    "parameter": [
+      "minmag",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "r-cran",
+    "name": "CRAN package metadata",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Resolve R package metadata from CRAN database using the case-sensitive package name. Cite https://cran.r-project.org/package= followed by its name.",
+    "sha256": "ea22947f9fbf4b2fe188570c772cf4d0e517314722088d1a208d0caed1a1a744",
+    "root": "",
+    "key": "Title",
+    "ref": "Version",
+    "examples": [
+      {
+        "input": "ggplot2",
+        "arguments": {
+          "lookup": "ggplot2"
+        },
+        "at": "2026-12-26T04:46:56.649179+00:00",
+        "ms": 5422,
+        "bytes": 7392,
+        "url": "https://crandb.r-pkg.org/ggplot2",
+        "sample": "Create Elegant Data Visualisations Using the Grammar of Graphics"
+      },
+      {
+        "input": "dplyr",
+        "arguments": {
+          "lookup": "dplyr"
+        },
+        "at": "2026-12-26T04:47:02.990343+00:00",
+        "ms": 5125,
+        "bytes": 2439,
+        "url": "https://crandb.r-pkg.org/dplyr",
+        "sample": "A Grammar of Data Manipulation"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "related-terms",
+    "name": "Datamuse vocabulary suggestions",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Find closely related English terms ranked by Datamuse. Scores indicate ordering only. Cite the query URL.",
+    "sha256": "a4448ad60ec32f66f99e555977fbfef59205c914622c9055360fc51988a15445",
+    "root": "",
+    "key": "word",
+    "ref": "score",
+    "examples": [
+      {
+        "input": "ocean",
+        "arguments": {
+          "ml": "ocean",
+          "max": "6"
+        },
+        "at": "2026-12-26T04:44:44.713295+00:00",
+        "ms": 6296,
+        "bytes": 337,
+        "url": "https://api.datamuse.com/words?ml=ocean&max=6",
+        "sample": "sea"
+      },
+      {
+        "input": "distance",
+        "arguments": {
+          "ml": "distance",
+          "max": "6"
+        },
+        "at": "2026-12-26T04:44:50.851220+00:00",
+        "ms": 4937,
+        "bytes": 336,
+        "url": "https://api.datamuse.com/words?ml=distance&max=6",
+        "sample": "aloofness"
+      }
+    ],
+    "parameter": [
+      "ml",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "research-archive",
+    "name": "Zenodo research deposits",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Look for deposited research software, reports and datasets with versioned records.",
+    "sha256": "060a3932fc91087c478943960676d03880a90849fd71a7acaa93e74c398b1ad0",
+    "root": "hits.hits",
+    "key": "metadata.title",
+    "ref": "links.self_html",
+    "examples": [
+      {
+        "input": "photogrammetry",
+        "arguments": {
+          "q": "photogrammetry",
+          "size": "4"
+        },
+        "at": "2026-12-26T04:44:05.471087+00:00",
+        "ms": 8422,
+        "bytes": 34399,
+        "url": "https://zenodo.org/api/records?q=photogrammetry&size=4",
+        "sample": "Multi-temporal Crack Segmentation Dataset"
+      },
+      {
+        "input": "oceanography",
+        "arguments": {
+          "q": "oceanography",
+          "size": "4"
+        },
+        "at": "2026-12-26T04:44:13.453655+00:00",
+        "ms": 6766,
+        "bytes": 27498,
+        "url": "https://zenodo.org/api/records?q=oceanography&size=4",
+        "sample": "Oceanography"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "ruby-gems",
+    "name": "RubyGems package search",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Search the Ruby package directory and report project locations and versions.",
+    "sha256": "b1cfb8e3870112fbbd968890afebe17918a11c72a4e7fd98e2225f784257a11c",
+    "root": "",
+    "key": "name",
+    "ref": "project_uri",
+    "examples": [
+      {
+        "input": "puma",
+        "arguments": {
+          "query": "puma"
+        },
+        "at": "2026-12-26T04:46:19.716131+00:00",
+        "ms": 7828,
+        "bytes": 26397,
+        "url": "https://rubygems.org/api/v1/search.json?query=puma",
+        "sample": "puma"
+      },
+      {
+        "input": "sequel",
+        "arguments": {
+          "query": "sequel"
+        },
+        "at": "2026-12-26T04:46:26.561875+00:00",
+        "ms": 5625,
+        "bytes": 24471,
+        "url": "https://rubygems.org/api/v1/search.json?query=sequel",
+        "sample": "sequel"
+      }
+    ],
+    "parameter": [
+      "query",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "rust-crates",
+    "name": "Rust package catalog",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find published Rust crates. Resolve IDs under https://crates.io/crates/.",
+    "sha256": "7c70991c4880f9d80bfe1ff55aac8cfed4aee3d0e528a07ff6e398b27d1c506f",
+    "root": "crates",
+    "key": "name",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "csv",
+        "arguments": {
+          "q": "csv",
+          "per_page": "5"
+        },
+        "at": "2026-12-26T04:46:17.443504+00:00",
+        "ms": 5563,
+        "bytes": 4687,
+        "url": "https://crates.io/api/v1/crates?q=csv&per_page=5",
+        "sample": "csv"
+      },
+      {
+        "input": "image",
+        "arguments": {
+          "q": "image",
+          "per_page": "5"
+        },
+        "at": "2026-12-26T04:46:23.758562+00:00",
+        "ms": 5109,
+        "bytes": 5152,
+        "url": "https://crates.io/api/v1/crates?q=image&per_page=5",
+        "sample": "image"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "scotland-catalog",
+    "name": "Scottish public sector data",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Locate aggregate Scottish public-sector data by keyword. Resolve names at https://www.opendata.nhs.scot/dataset/.",
+    "sha256": "ae49eae71cf4a324cb1a5c4932dca3d3dd966f5f9c2b4f51592157564458ab1e",
+    "root": "result.results",
+    "key": "title",
+    "ref": "name",
+    "examples": [
+      {
+        "input": "buildings",
+        "arguments": {
+          "q": "buildings",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:58:41.272329+00:00",
+        "ms": 6578,
+        "bytes": 9905,
+        "url": "https://www.opendata.nhs.scot/api/3/action/package_search?q=buildings&rows=4",
+        "sample": "Sub Health and Social Care Partnership Areas"
+      },
+      {
+        "input": "workforce",
+        "arguments": {
+          "q": "workforce",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:58:49.390735+00:00",
+        "ms": 6890,
+        "bytes": 76310,
+        "url": "https://www.opendata.nhs.scot/api/3/action/package_search?q=workforce&rows=4",
+        "sample": "Nursing and Midwifery Vacancies"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "socrata-catalog",
+    "name": "Socrata municipal datasets",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find municipal data published through the Socrata network, with the publisher domain and source permalink.",
+    "sha256": "25ddd0a8ede8beff839c039aa759cb3692ef0749479d28c09f06b38259b98c37",
+    "root": "results",
+    "key": "resource.name",
+    "ref": "permalink",
+    "examples": [
+      {
+        "input": "parking",
+        "arguments": {
+          "q": "parking",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:45:02.964521+00:00",
+        "ms": 6406,
+        "bytes": 30201,
+        "url": "https://api.us.socrata.com/api/catalog/v1?q=parking&limit=5",
+        "sample": "Parking Garage Space Availability"
+      },
+      {
+        "input": "sidewalk",
+        "arguments": {
+          "q": "sidewalk",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:45:10.703799+00:00",
+        "ms": 6531,
+        "bytes": 30215,
+        "url": "https://api.us.socrata.com/api/catalog/v1?q=sidewalk&limit=5",
+        "sample": "Sidewalks"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "space-news",
+    "name": "Spaceflight news wires",
+    "intent": "NEWS_SEARCH_GENERAL",
+    "note": "Find recent spaceflight news by topic and publication date.",
+    "sha256": "952c4fc43d570e7291465b8e2595d6f2b45658eaca4bc7da5647179a8bc8c3f9",
+    "root": "results",
+    "key": "title",
+    "ref": "url",
+    "examples": [
+      {
+        "input": "Lunar",
+        "arguments": {
+          "search": "Lunar",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:45:08.990402+00:00",
+        "ms": 5985,
+        "bytes": 3765,
+        "url": "https://api.spaceflightnewsapi.net/v4/articles/?search=Lunar&limit=5",
+        "sample": "NASA outlines Moon Base to Mars plans in documentation; identifies technology gaps f"
+      },
+      {
+        "input": "Falcon",
+        "arguments": {
+          "search": "Falcon",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:45:15.777984+00:00",
+        "ms": 5578,
+        "bytes": 4745,
+        "url": "https://api.spaceflightnewsapi.net/v4/articles/?search=Falcon&limit=5",
+        "sample": "Launch Preview: Falcon 9, Soyuz, and Electron to launch during penultimate week of 2"
+      }
+    ],
+    "parameter": [
+      "search",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "stack-questions",
+    "name": "Stack Overflow question search",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find community programming questions by title with vote-ranked links. Preserve source attribution.",
+    "sha256": "cec1b909188d1a49d7faaa124cb7ec4ea41f764fddf619c59242e5cf2e88ac2c",
+    "root": "items",
+    "key": "title",
+    "ref": "link",
+    "examples": [
+      {
+        "input": "pandas",
+        "arguments": {
+          "site": "stackoverflow",
+          "intitle": "pandas",
+          "pagesize": "5",
+          "sort": "votes"
+        },
+        "at": "2026-12-26T04:46:30.400616+00:00",
+        "ms": 5141,
+        "bytes": 3911,
+        "url": "https://api.stackexchange.com/2.3/search?site=stackoverflow&intitle=pandas&pagesize=5&sort=votes",
+        "sample": "How can I iterate over rows in a Pandas DataFrame?"
+      },
+      {
+        "input": "histogram",
+        "arguments": {
+          "site": "stackoverflow",
+          "intitle": "histogram",
+          "pagesize": "5",
+          "sort": "votes"
+        },
+        "at": "2026-12-26T04:46:36.794662+00:00",
+        "ms": 5172,
+        "bytes": 3720,
+        "url": "https://api.stackexchange.com/2.3/search?site=stackoverflow&intitle=histogram&pagesize=5&sort=votes",
+        "sample": "Histogram with custom bin sizes using gnuplot?"
+      }
+    ],
+    "parameter": [
+      "intitle",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "station-lookup",
+    "name": "Rail stations in France",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Look up French railway station names, UIC identifiers and type by commune.",
+    "sha256": "59b6f471872f53ba4415997c0b4f4744d0d9b9cc7f8a2740cb6b5b507444bd16",
+    "root": "results",
+    "key": "libelle",
+    "ref": "code_uic",
+    "examples": [
+      {
+        "input": "LYON",
+        "arguments": {
+          "refine": "commune:LYON",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:58:09.885687+00:00",
+        "ms": 6250,
+        "bytes": 3274,
+        "url": "https://data.sncf.com/api/explore/v2.1/catalog/datasets/liste-des-gares/records?refine=commune%3ALYON&limit=5",
+        "sample": "Lyon-Perrache (MIN)"
+      },
+      {
+        "input": "BORDEAUX",
+        "arguments": {
+          "refine": "commune:BORDEAUX",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:58:16.887358+00:00",
+        "ms": 5797,
+        "bytes": 3332,
+        "url": "https://data.sncf.com/api/explore/v2.1/catalog/datasets/liste-des-gares/records?refine=commune%3ABORDEAUX&limit=5",
+        "sample": "Bordeaux-Bastide"
+      }
+    ],
+    "parameter": [
+      "refine",
+      "commune:{x}"
+    ]
+  },
+  {
+    "slug": "swiss-datasets",
+    "name": "Swiss open data catalog",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find Swiss data catalog records. Resolve names at https://opendata.swiss/en/dataset/.",
+    "sha256": "2edbc7ca28bfd8313ad3e8c61e824e0bef8680217f3f97c053aae4de12cf85a3",
+    "root": "result.results",
+    "key": "title.de",
+    "ref": "name",
+    "examples": [
+      {
+        "input": "transport",
+        "arguments": {
+          "q": "transport",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:45:02.076313+00:00",
+        "ms": 7313,
+        "bytes": 67378,
+        "url": "https://ckan.opendata.swiss/api/3/action/package_search?q=transport&rows=4",
+        "sample": "swissTLMRegio Transportation Öffentlicher Verkehr"
+      },
+      {
+        "input": "energie",
+        "arguments": {
+          "q": "energie",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:45:09.264787+00:00",
+        "ms": 5984,
+        "bytes": 53017,
+        "url": "https://ckan.opendata.swiss/api/3/action/package_search?q=energie&rows=4",
+        "sample": "Energie"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "swiss-stations",
+    "name": "Swiss station index",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Resolve Swiss public transport stop names to station identifiers and coordinates.",
+    "sha256": "49098a36fcac3c3874379a84c007777f85d9f4a6dcd01d44c47351f55012ef45",
+    "root": "stations",
+    "key": "name",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "Zurich",
+        "arguments": {
+          "query": "Zurich",
+          "type": "station"
+        },
+        "at": "2026-12-26T04:49:40.251217+00:00",
+        "ms": 6969,
+        "bytes": 1520,
+        "url": "https://transport.opendata.ch/v1/locations?query=Zurich&type=station",
+        "sample": "Zürich HB"
+      },
+      {
+        "input": "Bern",
+        "arguments": {
+          "query": "Bern",
+          "type": "station"
+        },
+        "at": "2026-12-26T04:49:47.025717+00:00",
+        "ms": 5578,
+        "bytes": 1449,
+        "url": "https://transport.opendata.ch/v1/locations?query=Bern&type=station",
+        "sample": "Bern"
+      }
+    ],
+    "parameter": [
+      "query",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "time-zones",
+    "name": "TimeAPI time zone check",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Check a current local time for a supplied IANA zone name including the region and city.",
+    "sha256": "a5ffc6cb5eaa5c66d25764de6cbcdaf8ef52270f4826c61b8c070bd4dd3e6f6b",
+    "root": "",
+    "key": "dateTime",
+    "ref": "timeZone",
+    "examples": [
+      {
+        "input": "Europe/Paris",
+        "arguments": {
+          "timeZone": "Europe/Paris"
+        },
+        "at": "2026-12-26T04:49:45.732542+00:00",
+        "ms": 15844,
+        "bytes": 228,
+        "url": "https://timeapi.io/api/time/current/zone?timeZone=Europe%2FParis",
+        "sample": "2026-12-26T05:49:45.483333"
+      },
+      {
+        "input": "Asia/Tokyo",
+        "arguments": {
+          "timeZone": "Asia/Tokyo"
+        },
+        "at": "2026-12-26T04:49:58.792216+00:00",
+        "ms": 11860,
+        "bytes": 228,
+        "url": "https://timeapi.io/api/time/current/zone?timeZone=Asia%2FTokyo",
+        "sample": "2026-12-26T13:49:58.5281729"
+      }
+    ],
+    "parameter": [
+      "timeZone",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "treasury-data",
+    "name": "US Treasury debt history",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Look up outstanding US federal debt in dollars for one published business date, YYYY-MM-DD.",
+    "sha256": "9dff052098f5a73fdd42779fac891e346b4a267d6c661b8791daaea8c682e264",
+    "root": "data",
+    "key": "tot_pub_debt_out_amt",
+    "ref": "record_date",
+    "examples": [
+      {
+        "input": "2024-04-15",
+        "arguments": {
+          "filter": "record_date:eq:2024-04-15",
+          "page_size": "1"
+        },
+        "at": "2026-12-26T04:47:58.064654+00:00",
+        "ms": 5281,
+        "bytes": 1748,
+        "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2024-04-15&page%5Bsize%5D=1",
+        "sample": "34603202832010.75"
+      },
+      {
+        "input": "2025-04-15",
+        "arguments": {
+          "filter": "record_date:eq:2025-04-15",
+          "page_size": "1"
+        },
+        "at": "2026-12-26T04:48:04.253965+00:00",
+        "ms": 4984,
+        "bytes": 1748,
+        "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2025-04-15&page%5Bsize%5D=1",
+        "sample": "36214325271235.26"
+      }
+    ],
+    "parameter": [
+      "filter",
+      "record_date:eq:{x}"
+    ]
+  },
+  {
+    "slug": "uk-datasets",
+    "name": "UK open data records",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Find UK government open datasets. Link dataset slugs at https://data.gov.uk/dataset/.",
+    "sha256": "23339ef681000a1b746539a09dfadf2d89fb22a3ab10b2c2db714e50b64836b6",
+    "root": "result.results",
+    "key": "title",
+    "ref": "name",
+    "examples": [
+      {
+        "input": "water",
+        "arguments": {
+          "q": "water",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:44:58.377779+00:00",
+        "ms": 6328,
+        "bytes": 42230,
+        "url": "https://ckan.publishing.service.gov.uk/api/3/action/package_search?q=water&rows=4",
+        "sample": "Scottish Water's Water Supply Catchments"
+      },
+      {
+        "input": "traffic",
+        "arguments": {
+          "q": "traffic",
+          "rows": "4"
+        },
+        "at": "2026-12-26T04:45:05.516165+00:00",
+        "ms": 5922,
+        "bytes": 13144,
+        "url": "https://ckan.publishing.service.gov.uk/api/3/action/package_search?q=traffic&rows=4",
+        "sample": "Traffic Orders"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "uk-postcodes",
+    "name": "UK postcode geography",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Resolve a UK postcode to administrative district, region and statistical codes. Give the postcode, not a door address.",
+    "sha256": "2de1ef9bbf94a23edb69223159ad645e9c492da37c432e65f3e8f36164bec44f",
+    "root": "result",
+    "key": "admin_district",
+    "ref": "postcode",
+    "examples": [
+      {
+        "input": "SW1A1AA",
+        "arguments": {
+          "lookup": "SW1A1AA"
+        },
+        "at": "2026-12-26T04:49:21.423705+00:00",
+        "ms": 5407,
+        "bytes": 1943,
+        "url": "https://api.postcodes.io/postcodes/SW1A1AA",
+        "sample": "Westminster"
+      },
+      {
+        "input": "OX13BG",
+        "arguments": {
+          "lookup": "OX13BG"
+        },
+        "at": "2026-12-26T04:49:27.711859+00:00",
+        "ms": 5078,
+        "bytes": 1893,
+        "url": "https://api.postcodes.io/postcodes/OX13BG",
+        "sample": "Oxford"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "university-index",
+    "name": "Research organisation registry",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Resolve institutional names, alternative names and locations into ROR organisation IDs. Prefer the ror_display name and preserve acronyms as aliases.",
+    "sha256": "638ba624b9917c20c8258195ee2cc496ce3773fb85361cb1b57da7cb42650462",
+    "root": "items",
+    "key": "names.0.value",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "ETH Zurich",
+        "arguments": {
+          "query": "ETH Zurich"
+        },
+        "at": "2026-12-26T04:50:05.127628+00:00",
+        "ms": 6343,
+        "bytes": 35310,
+        "url": "https://api.ror.org/v2/organizations?query=ETH%20Zurich",
+        "sample": "ETH"
+      },
+      {
+        "input": "University of Melbourne",
+        "arguments": {
+          "query": "University of Melbourne"
+        },
+        "at": "2026-12-26T04:50:12.610488+00:00",
+        "ms": 6266,
+        "bytes": 25510,
+        "url": "https://api.ror.org/v2/organizations?query=University%20of%20Melbourne",
+        "sample": "Melbourne University"
+      }
+    ],
+    "parameter": [
+      "query",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "us-zip",
+    "name": "GeoNames reference via Zippopotam",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Look up a US ZIP code as a five-digit string. Report locality and state with approximate locality coordinates.",
+    "sha256": "d637d1b613a5257e74e593f1fb697af2107987751bf2b0bcfd696bb399e5df86",
+    "root": "places",
+    "key": "place name",
+    "ref": "state",
+    "examples": [
+      {
+        "input": "10001",
+        "arguments": {
+          "lookup": "10001"
+        },
+        "at": "2026-12-26T04:49:21.343281+00:00",
+        "ms": 5328,
+        "bytes": 222,
+        "url": "https://api.zippopotam.us/us/10001",
+        "sample": "New York City"
+      },
+      {
+        "input": "94103",
+        "arguments": {
+          "lookup": "94103"
+        },
+        "at": "2026-12-26T04:49:27.589374+00:00",
+        "ms": 5031,
+        "bytes": 225,
+        "url": "https://api.zippopotam.us/us/94103",
+        "sample": "San Francisco"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "usgs-quake",
+    "name": "USGS event archive",
+    "intent": "EVENT_OUTCOME_RESOLUTION_GENERAL",
+    "note": "Resolve a seismic event by exact USGS ID, magnitude and UTC time using the preferred record.",
+    "sha256": "4babd22d66cd4a7a9db764116d2b288cc8f50c3d9fba38128fbade7c5cd65b3b",
+    "root": "properties",
+    "key": "title",
+    "ref": "url",
+    "examples": [
+      {
+        "input": "us1000gcii",
+        "arguments": {
+          "format": "geojson",
+          "eventid": "us1000gcii"
+        },
+        "at": "2026-12-26T04:45:20.464855+00:00",
+        "ms": 5718,
+        "bytes": 98116,
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&eventid=us1000gcii",
+        "sample": "M 8.2 - 2018 Fiji Earthquake"
+      },
+      {
+        "input": "us6000mgyj",
+        "arguments": {
+          "format": "geojson",
+          "eventid": "us6000mgyj"
+        },
+        "at": "2026-12-26T04:45:27.598804+00:00",
+        "ms": 5922,
+        "bytes": 38124,
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&eventid=us6000mgyj",
+        "sample": "M 6.1 - Macquarie Island region"
+      }
+    ],
+    "parameter": [
+      "eventid",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "vat-euro",
+    "name": "VATcomply dollar euro rates",
+    "intent": "FX_NOW_EUR",
+    "note": "Latest VATcomply reference rate for USD to EUR.",
+    "sha256": "1b3ecb2e8562199f574bf0cf635f68c42fa5de30408567dffc3bd54f2ba9500c",
+    "root": "rates",
+    "key": "EUR",
+    "ref": "date",
+    "examples": [
+      {
+        "input": "EUR",
+        "arguments": {
+          "base": "USD",
+          "symbols": "EUR"
+        },
+        "at": "2026-12-26T04:47:32.374824+00:00",
+        "ms": 5344,
+        "bytes": 59,
+        "url": "https://api.vatcomply.com/rates?base=USD&symbols=EUR",
+        "sample": "0.935016"
+      },
+      {
+        "input": "EUR",
+        "arguments": {
+          "base": "USD",
+          "symbols": "EUR"
+        },
+        "at": "2026-12-26T04:47:38.837251+00:00",
+        "ms": 5265,
+        "bytes": 59,
+        "url": "https://api.vatcomply.com/rates?base=USD&symbols=EUR",
+        "sample": "0.935016"
+      }
+    ]
+  },
+  {
+    "slug": "w3c-spec",
+    "name": "W3C recommendations",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Look up W3C specifications by short name. Report the title and shortlink.",
+    "sha256": "cc37a1ab4d643e96cd9a11fe654aa2d9c40b2f6ada92e84acfccb0e3f6dd9e7b",
+    "root": "",
+    "key": "title",
+    "ref": "shortlink",
+    "examples": [
+      {
+        "input": "css-grid-1",
+        "arguments": {
+          "lookup": "css-grid-1"
+        },
+        "at": "2026-12-26T04:47:12.990499+00:00",
+        "ms": 5078,
+        "bytes": 1328,
+        "url": "https://api.w3.org/specifications/css-grid-1",
+        "sample": "CSS Grid Layout Module Level 1"
+      },
+      {
+        "input": "webgpu",
+        "arguments": {
+          "lookup": "webgpu"
+        },
+        "at": "2026-12-26T04:47:19.250942+00:00",
+        "ms": 5047,
+        "bytes": 973,
+        "url": "https://api.w3.org/specifications/webgpu",
+        "sample": "WebGPU"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{l}"
+    ]
+  },
+  {
+    "slug": "water-gauges",
+    "name": "USGS gauge metadata",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Resolve a USGS gauge number to a named monitoring location and elevation reference.",
+    "sha256": "f3fbb51232066a4f421b813d86db70908d7405ca5167d1f0e5e184118cfe5703",
+    "root": "properties",
+    "key": "monitoring_location_name",
+    "ref": "id",
+    "examples": [
+      {
+        "input": "01646500",
+        "arguments": {
+          "lookup": "USGS-01646500",
+          "f": "json"
+        },
+        "at": "2026-12-26T04:49:21.698850+00:00",
+        "ms": 5688,
+        "bytes": 3516,
+        "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-01646500?f=json",
+        "sample": "POTOMAC RIVER NEAR WASH, DC LITTLE FALLS PUMP STA"
+      },
+      {
+        "input": "09380000",
+        "arguments": {
+          "lookup": "USGS-09380000",
+          "f": "json"
+        },
+        "at": "2026-12-26T04:49:28.561069+00:00",
+        "ms": 5656,
+        "bytes": 3482,
+        "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-09380000?f=json",
+        "sample": "COLORADO RIVER AT LEES FERRY, AZ"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "USGS-{x}"
+    ]
+  },
+  {
+    "slug": "wikibooks-guides",
+    "name": "Wikibooks textbook search",
+    "intent": "WEB_SEARCH_GENERAL",
+    "note": "Locate textbook chapters. Resolve keys against https://en.wikibooks.org/wiki/.",
+    "sha256": "45f6bed1e096502982211103b5bb4e1f7e6b38ca2cf3c27b009fb806d83208ed",
+    "root": "pages",
+    "key": "title",
+    "ref": "key",
+    "examples": [
+      {
+        "input": "calculus",
+        "arguments": {
+          "q": "calculus",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:44:38.601819+00:00",
+        "ms": 5312,
+        "bytes": 2376,
+        "url": "https://en.wikibooks.org/w/rest.php/v1/search/page?q=calculus&limit=5",
+        "sample": "Calculus"
+      },
+      {
+        "input": "Python",
+        "arguments": {
+          "q": "Python",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:44:45.019202+00:00",
+        "ms": 5219,
+        "bytes": 2393,
+        "url": "https://en.wikibooks.org/w/rest.php/v1/search/page?q=Python&limit=5",
+        "sample": "Python Programming"
+      }
+    ],
+    "parameter": [
+      "q",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "wikidata-terms",
+    "name": "Wikidata entity resolution",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Disambiguate entity names using descriptions and Wikidata concept links.",
+    "sha256": "d85a0cf2cdba44da5c1d16c6a9003db8d25967cb7c4b85e49eeb07696fc70d10",
+    "root": "search",
+    "key": "label",
+    "ref": "concepturi",
+    "examples": [
+      {
+        "input": "Mercury",
+        "arguments": {
+          "action": "wbsearchentities",
+          "search": "Mercury",
+          "language": "en",
+          "format": "json",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:44:32.279307+00:00",
+        "ms": 5313,
+        "bytes": 2343,
+        "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Mercury&language=en&format=json&limit=5",
+        "sample": "Mercury Records"
+      },
+      {
+        "input": "Saturn",
+        "arguments": {
+          "action": "wbsearchentities",
+          "search": "Saturn",
+          "language": "en",
+          "format": "json",
+          "limit": "5"
+        },
+        "at": "2026-12-26T04:44:38.709740+00:00",
+        "ms": 5234,
+        "bytes": 2253,
+        "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Saturn&language=en&format=json&limit=5",
+        "sample": "Saturn"
+      }
+    ],
+    "parameter": [
+      "search",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "working-groups",
+    "name": "World Wide Web Consortium groups",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Find the status, home page and charter of a W3C working group using its group shortname.",
+    "sha256": "a3b48552e60cf44fcab9e85304c39038e2a71107a7b95b124ad0f736539e93b6",
+    "root": "",
+    "key": "name",
+    "ref": "_links.homepage.href",
+    "examples": [
+      {
+        "input": "css",
+        "arguments": {
+          "lookup": "css"
+        },
+        "at": "2026-12-26T04:58:19.517935+00:00",
+        "ms": 4937,
+        "bytes": 1506,
+        "url": "https://api.w3.org/groups/wg/css",
+        "sample": "Cascading Style Sheets (CSS) Working Group"
+      },
+      {
+        "input": "webapps",
+        "arguments": {
+          "lookup": "webapps"
+        },
+        "at": "2026-12-26T04:58:25.645423+00:00",
+        "ms": 4922,
+        "bytes": 1682,
+        "url": "https://api.w3.org/groups/wg/webapps",
+        "sample": "Web Applications Working Group"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{l}"
+    ]
+  },
+  {
+    "slug": "works-lens",
+    "name": "OpenAlex scholarly works",
+    "intent": "ACADEMIC_SEARCH_GENERAL",
+    "note": "Search scholarly works by topic, retaining publication year and DOI.",
+    "sha256": "c5fa13bca30aee5c3c3fe3f11eaff5f78c3d893ab970d6ca27008f7f453ad22d",
+    "root": "results",
+    "key": "title",
+    "ref": "doi",
+    "examples": [
+      {
+        "input": "graph coloring",
+        "arguments": {
+          "search": "graph coloring",
+          "per_page": "5",
+          "select": "id,title,doi,publication_year,type"
+        },
+        "at": "2026-12-26T04:44:02.327087+00:00",
+        "ms": 5266,
+        "bytes": 1953,
+        "url": "https://api.openalex.org/works?search=graph%20coloring&per_page=5&select=id,title,doi,publication_year,type",
+        "sample": "Graph Coloring Problems"
+      },
+      {
+        "input": "urban heat island",
+        "arguments": {
+          "search": "urban heat island",
+          "per_page": "5",
+          "select": "id,title,doi,publication_year,type"
+        },
+        "at": "2026-12-26T04:44:08.939576+00:00",
+        "ms": 5406,
+        "bytes": 2018,
+        "url": "https://api.openalex.org/works?search=urban%20heat%20island&per_page=5&select=id,title,doi,publication_year,type",
+        "sample": "Urban heat island"
+      }
+    ],
+    "parameter": [
+      "search",
+      "{x}"
+    ]
+  },
+  {
+    "slug": "world-population",
+    "name": "World Bank population series",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "note": "Retrieve recent World Bank annual population counts with years for an ISO3 country code.",
+    "sha256": "a7a757b1a886836c4d0e82cb4c0cae5070e782d7d8008bfb397d81c3e5ae1036",
+    "root": "1",
+    "key": "value",
+    "ref": "date",
+    "examples": [
+      {
+        "input": "JPN",
+        "arguments": {
+          "lookup": "JPN",
+          "format": "json",
+          "per_page": "8"
+        },
+        "at": "2026-12-26T04:47:59.223561+00:00",
+        "ms": 4781,
+        "bytes": 1650,
+        "url": "https://api.worldbank.org/v2/country/JPN/indicator/SP.POP.TOTL?format=json&per_page=8",
+        "sample": "123366734"
+      },
+      {
+        "input": "BRA",
+        "arguments": {
+          "lookup": "BRA",
+          "format": "json",
+          "per_page": "8"
+        },
+        "at": "2026-12-26T04:48:05.177183+00:00",
+        "ms": 4750,
+        "bytes": 1658,
+        "url": "https://api.worldbank.org/v2/country/BRA/indicator/SP.POP.TOTL?format=json&per_page=8",
+        "sample": "212812405"
+      }
+    ],
+    "parameter": [
+      "lookup",
+      "{X}"
+    ]
+  }
+]

@@ -1,0 +1,70 @@
+version: '1'
+kind: miner
+slug: jsdelivr-release
+name: jsDelivr package resolution
+protocol: generic
+description: Verify an exact npm package's distribution tags against the CDN metadata catalogue.
+base_url: https://data.jsdelivr.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: svelte
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+output_schema:
+  type: object
+  required:
+  - tags
+  properties:
+    tags:
+      type: object
+endpoints:
+- path: /jsdelivr-release
+  external_path: /v1/package/npm/{lookup}
+  method: GET
+  description: Verify an exact npm package's distribution tags against the CDN metadata catalogue.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Verify an exact npm package's distribution tags
+          against the CDN metadata catalogue. Use the format <value> as in svelte.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /jsdelivr-release
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Verify an exact npm package's distribution tags against
+          the CDN metadata catalogue. Use the format <value> as in svelte.
+    output:
+      answer:
+        path: tags
+        how: Verify an exact npm package's distribution tags against the CDN metadata catalogue. Match the
+          requested entity before answering. Prefer exact names or identifiers over the first hit. Include
+          the relevant value, units and date where present. Use latest and latest from the same record. State
+          when no record matches.
+      brief:
+        path: tags
+        how: Summarize the matching latest in one sentence of up to 80 characters.
+      sources:
+        path: tags
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          latest. Verify an exact npm package's distribution tags against the CDN metadata catalogue.

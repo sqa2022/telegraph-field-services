@@ -1,0 +1,73 @@
+version: '1'
+kind: miner
+slug: us-zip
+name: GeoNames reference via Zippopotam
+protocol: generic
+description: Look up a US ZIP code as a five-digit string. Report locality and state with approximate locality
+  coordinates.
+base_url: https://api.zippopotam.us
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: '10001'
+      minLength: 1
+      maxLength: 256
+      pattern: ^[0-9]{5}$
+output_schema:
+  type: object
+  required:
+  - places
+  properties:
+    places:
+      type: array
+endpoints:
+- path: /us-zip
+  external_path: /us/{lookup}
+  method: GET
+  description: Look up a US ZIP code as a five-digit string. Report locality and state with approximate locality
+    coordinates.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Look up a US ZIP code as a five-digit string.
+          Report locality and state with approximate locality coordinates. Use the format <value> as in 10001.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /us-zip
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Look up a US ZIP code as a five-digit string. Report
+          locality and state with approximate locality coordinates. Use the format <value> as in 10001.
+    output:
+      answer:
+        path: places
+        how: Look up a US ZIP code as a five-digit string. Report locality and state with approximate locality
+          coordinates. Match the requested entity before answering. Prefer exact names or identifiers over
+          the first hit. Include the relevant value, units and date where present. Use place name and state
+          from the same record. State when no record matches.
+      brief:
+        path: places
+        how: Summarize the matching place name in one sentence of up to 80 characters.
+      sources:
+        path: places
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          state. Look up a US ZIP code as a five-digit string. Report locality and state with approximate locality
+          coordinates.

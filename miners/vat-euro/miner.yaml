@@ -1,0 +1,71 @@
+version: '1'
+kind: miner
+slug: vat-euro
+name: VATcomply dollar euro rates
+protocol: generic
+description: Latest VATcomply reference rate for USD to EUR.
+base_url: https://api.vatcomply.com
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - base
+  - symbols
+  properties:
+    base:
+      type: string
+      default: USD
+      enum:
+      - USD
+    symbols:
+      type: string
+      default: EUR
+      enum:
+      - EUR
+output_schema:
+  type: object
+  required:
+  - rates
+  properties:
+    rates:
+      type: object
+  description: Latest VATcomply reference rate for USD to EUR.
+endpoints:
+- path: /vat-euro
+  external_path: /rates
+  method: GET
+  description: Latest VATcomply reference rate for USD to EUR.
+  intents:
+  - FX_NOW_EUR
+  params:
+    query:
+      required:
+      - name: base
+        type: string
+        description: Fixed upstream value USD.
+        intents:
+        - '*'
+      - name: symbols
+        type: string
+        description: Fixed upstream value EUR.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - FX_NOW_EUR
+intent_mapping:
+  FX_NOW_EUR:
+    endpoint: /vat-euro
+    input:
+      base:
+        from: const
+        value: USD
+      symbols:
+        from: const
+        value: EUR
+    output:
+      rate:
+        path: rates.EUR

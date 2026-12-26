@@ -1,0 +1,88 @@
+version: '1'
+kind: miner
+slug: osm-place
+name: Photon place search
+protocol: generic
+description: Find map features by place name using OpenStreetMap data. Give OSM type and feature id with attribution.
+  Credit OpenStreetMap contributors under ODbL.
+base_url: https://photon.komoot.io
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - limit
+  properties:
+    q:
+      type: string
+      example: Brisbane
+      minLength: 1
+      maxLength: 256
+    limit:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+output_schema:
+  type: object
+  required:
+  - features
+  properties:
+    features:
+      type: array
+endpoints:
+- path: /osm-place
+  external_path: /api/
+  method: GET
+  description: Find map features by place name using OpenStreetMap data. Give OSM type and feature id with
+    attribution. Credit OpenStreetMap contributors under ODbL.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find map features by place name using OpenStreetMap
+          data. Give OSM type and feature id with attribution. Credit OpenStreetMap contributors under ODbL.
+          Use the format <value> as in Brisbane.
+        intents:
+        - '*'
+      - name: limit
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /osm-place
+    input:
+      q:
+        from: question
+        how: Extract only the requested lookup value. Find map features by place name using OpenStreetMap data.
+          Give OSM type and feature id with attribution. Credit OpenStreetMap contributors under ODbL. Use
+          the format <value> as in Brisbane.
+      limit:
+        from: const
+        value: '4'
+    output:
+      answer:
+        path: features
+        how: Find map features by place name using OpenStreetMap data. Give OSM type and feature id with attribution.
+          Credit OpenStreetMap contributors under ODbL. Match the requested entity before answering. Prefer
+          exact names or identifiers over the first hit. Include the relevant value, units and date where present.
+          Use properties.name and properties.osm_id from the same record. State when no record matches.
+      brief:
+        path: features
+        how: Summarize the matching properties.name in one sentence of up to 80 characters.
+      sources:
+        path: features
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          properties.osm_id. Find map features by place name using OpenStreetMap data. Give OSM type and feature
+          id with attribution. Credit OpenStreetMap contributors under ODbL.

@@ -1,0 +1,69 @@
+version: '1'
+kind: miner
+slug: dart-pub
+name: Dart and Flutter libraries
+protocol: generic
+description: Find packages for Dart or Flutter. Link names at https://pub.dev/packages/.
+base_url: https://pub.dev
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  properties:
+    q:
+      type: string
+      example: animation
+      minLength: 1
+      maxLength: 256
+output_schema:
+  type: object
+  required:
+  - packages
+  properties:
+    packages:
+      type: array
+endpoints:
+- path: /dart-pub
+  external_path: /api/search
+  method: GET
+  description: Find packages for Dart or Flutter. Link names at https://pub.dev/packages/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find packages for Dart or Flutter. Link names
+          at https://pub.dev/packages/. Use the format <value> as in animation.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /dart-pub
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Find packages for Dart or Flutter. Link names at https://pub.dev/packages/.
+          Use the format <value> as in animation.
+    output:
+      answer:
+        path: packages
+        how: Find packages for Dart or Flutter. Link names at https://pub.dev/packages/. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use package and package from the same record. State when no
+          record matches.
+      brief:
+        path: packages
+        how: Summarize the matching package in one sentence of up to 80 characters.
+      sources:
+        path: packages
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          package. Find packages for Dart or Flutter. Link names at https://pub.dev/packages/.

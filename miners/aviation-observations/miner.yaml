@@ -1,0 +1,83 @@
+version: '1'
+kind: miner
+slug: aviation-observations
+name: Aviation Weather Center observations
+protocol: generic
+description: Retrieve the latest reported METAR for an exact four-letter station code for historical or research
+  reference.
+base_url: https://aviationweather.gov
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - ids
+  - format
+  properties:
+    ids:
+      type: string
+      example: KJFK
+      minLength: 1
+      maxLength: 256
+      pattern: ^[A-Z0-9]{4}$
+    format:
+      type: string
+      default: json
+      enum:
+      - json
+output_schema:
+  type: array
+  items: {}
+endpoints:
+- path: /aviation-observations
+  external_path: /api/data/metar
+  method: GET
+  description: Retrieve the latest reported METAR for an exact four-letter station code for historical or research
+    reference.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: ids
+        type: string
+        description: Extract only the requested lookup value. Retrieve the latest reported METAR for an exact
+          four-letter station code for historical or research reference. Use the format UPPERCASE as in KJFK.
+        intents:
+        - '*'
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /aviation-observations
+    input:
+      ids:
+        from: question
+        how: Extract only the requested lookup value. Retrieve the latest reported METAR for an exact four-letter
+          station code for historical or research reference. Use the format UPPERCASE as in KJFK.
+      format:
+        from: const
+        value: json
+    output:
+      answer:
+        path: '*'
+        how: Retrieve the latest reported METAR for an exact four-letter station code for historical or research
+          reference. Match the requested entity before answering. Prefer exact names or identifiers over the
+          first hit. Include the relevant value, units and date where present. Use rawOb and icaoId from the
+          same record. State when no record matches.
+      brief:
+        path: '*'
+        how: Summarize the matching rawOb in one sentence of up to 80 characters.
+      sources:
+        path: '*'
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          icaoId. Retrieve the latest reported METAR for an exact four-letter station code for historical or
+          research reference.

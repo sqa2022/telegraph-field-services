@@ -1,0 +1,82 @@
+version: '1'
+kind: miner
+slug: rust-crates
+name: Rust package catalog
+protocol: generic
+description: Find published Rust crates. Resolve IDs under https://crates.io/crates/.
+base_url: https://crates.io
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - per_page
+  properties:
+    q:
+      type: string
+      example: csv
+      minLength: 1
+      maxLength: 256
+    per_page:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+output_schema:
+  type: object
+  required:
+  - crates
+  properties:
+    crates:
+      type: array
+endpoints:
+- path: /rust-crates
+  external_path: /api/v1/crates
+  method: GET
+  description: Find published Rust crates. Resolve IDs under https://crates.io/crates/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find published Rust crates. Resolve IDs under
+          https://crates.io/crates/. Use the format <value> as in csv.
+        intents:
+        - '*'
+      - name: per_page
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /rust-crates
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Find published Rust crates. Resolve IDs under https://crates.io/crates/.
+          Use the format <value> as in csv.
+      per_page:
+        from: const
+        value: '5'
+    output:
+      answer:
+        path: crates
+        how: Find published Rust crates. Resolve IDs under https://crates.io/crates/. Match the requested entity
+          before answering. Prefer exact names or identifiers over the first hit. Include the relevant value,
+          units and date where present. Use name and id from the same record. State when no record matches.
+      brief:
+        path: crates
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: crates
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Find published Rust crates. Resolve IDs under https://crates.io/crates/.

@@ -1,0 +1,96 @@
+version: '1'
+kind: miner
+slug: nuget-index
+name: NuGet package directory
+protocol: generic
+description: Find stable .NET packages and resolve IDs under https://www.nuget.org/packages/.
+base_url: https://azuresearch-usnc.nuget.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - take
+  - prerelease
+  properties:
+    q:
+      type: string
+      example: NUnit
+      minLength: 1
+      maxLength: 256
+    take:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    prerelease:
+      type: string
+      default: 'false'
+      enum:
+      - 'false'
+output_schema:
+  type: object
+  required:
+  - data
+  properties:
+    data:
+      type: array
+endpoints:
+- path: /nuget-index
+  external_path: /query
+  method: GET
+  description: Find stable .NET packages and resolve IDs under https://www.nuget.org/packages/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find stable .NET packages and resolve IDs under
+          https://www.nuget.org/packages/. Use the format <value> as in NUnit.
+        intents:
+        - '*'
+      - name: take
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+      - name: prerelease
+        type: string
+        description: Fixed upstream value false.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /nuget-index
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Find stable .NET packages and resolve IDs under https://www.nuget.org/packages/.
+          Use the format <value> as in NUnit.
+      take:
+        from: const
+        value: '4'
+      prerelease:
+        from: const
+        value: 'false'
+    output:
+      answer:
+        path: data
+        how: Find stable .NET packages and resolve IDs under https://www.nuget.org/packages/. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use id and id from the same record. State when no record matches.
+      brief:
+        path: data
+        how: Summarize the matching id in one sentence of up to 80 characters.
+      sources:
+        path: data
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          id. Find stable .NET packages and resolve IDs under https://www.nuget.org/packages/.

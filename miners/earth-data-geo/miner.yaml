@@ -1,0 +1,97 @@
+version: '1'
+kind: miner
+slug: earth-data-geo
+name: Earth resource publications
+protocol: generic
+description: Search USGS publication metadata and series by topic. Use indexId after https://pubs.usgs.gov/publication/.
+base_url: https://pubs.usgs.gov
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - page_size
+  - mimeType
+  properties:
+    q:
+      type: string
+      example: landslides
+      minLength: 1
+      maxLength: 256
+    page_size:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    mimeType:
+      type: string
+      default: json
+      enum:
+      - json
+output_schema:
+  type: object
+  required:
+  - records
+  properties:
+    records:
+      type: array
+endpoints:
+- path: /earth-data-geo
+  external_path: /pubs-services/publication/
+  method: GET
+  description: Search USGS publication metadata and series by topic. Use indexId after https://pubs.usgs.gov/publication/.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Search USGS publication metadata and series by
+          topic. Use indexId after https://pubs.usgs.gov/publication/. Use the format <value> as in landslides.
+        intents:
+        - '*'
+      - name: page_size
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+      - name: mimeType
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /earth-data-geo
+    input:
+      q:
+        from: question
+        how: Extract only the requested lookup value. Search USGS publication metadata and series by topic.
+          Use indexId after https://pubs.usgs.gov/publication/. Use the format <value> as in landslides.
+      page_size:
+        from: const
+        value: '4'
+      mimeType:
+        from: const
+        value: json
+    output:
+      answer:
+        path: records
+        how: Search USGS publication metadata and series by topic. Use indexId after https://pubs.usgs.gov/publication/.
+          Match the requested entity before answering. Prefer exact names or identifiers over the first hit.
+          Include the relevant value, units and date where present. Use title and indexId from the same record.
+          State when no record matches.
+      brief:
+        path: records
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: records
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          indexId. Search USGS publication metadata and series by topic. Use indexId after https://pubs.usgs.gov/publication/.

@@ -1,0 +1,75 @@
+version: '1'
+kind: miner
+slug: python-distribution
+name: PyPI project metadata
+protocol: generic
+description: Verify current Python package metadata from a single PyPI project name. Include Python version
+  requirements and license fields.
+base_url: https://pypi.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: tomli
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+output_schema:
+  type: object
+  required:
+  - info
+  properties:
+    info:
+      type: object
+endpoints:
+- path: /python-distribution
+  external_path: /pypi/{lookup}/json
+  method: GET
+  description: Verify current Python package metadata from a single PyPI project name. Include Python version
+    requirements and license fields.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Verify current Python package metadata from a
+          single PyPI project name. Include Python version requirements and license fields. Use the format
+          <value> as in tomli.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /python-distribution
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Verify current Python package metadata from a single
+          PyPI project name. Include Python version requirements and license fields. Use the format <value>
+          as in tomli.
+    output:
+      answer:
+        path: info
+        how: Verify current Python package metadata from a single PyPI project name. Include Python version
+          requirements and license fields. Match the requested entity before answering. Prefer exact names
+          or identifiers over the first hit. Include the relevant value, units and date where present. Use
+          version and package_url from the same record. State when no record matches.
+      brief:
+        path: info
+        how: Summarize the matching version in one sentence of up to 80 characters.
+      sources:
+        path: info
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          package_url. Verify current Python package metadata from a single PyPI project name. Include Python
+          version requirements and license fields.

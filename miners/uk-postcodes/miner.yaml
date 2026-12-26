@@ -1,0 +1,74 @@
+version: '1'
+kind: miner
+slug: uk-postcodes
+name: UK postcode geography
+protocol: generic
+description: Resolve a UK postcode to administrative district, region and statistical codes. Give the postcode,
+  not a door address.
+base_url: https://api.postcodes.io
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: SW1A1AA
+      minLength: 1
+      maxLength: 256
+      pattern: ^[^/?#\\]+$
+output_schema:
+  type: object
+  required:
+  - result
+  properties:
+    result:
+      type: object
+endpoints:
+- path: /uk-postcodes
+  external_path: /postcodes/{lookup}
+  method: GET
+  description: Resolve a UK postcode to administrative district, region and statistical codes. Give the postcode,
+    not a door address.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Resolve a UK postcode to administrative district,
+          region and statistical codes. Give the postcode, not a door address. Use the format <value> as in
+          SW1A1AA.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /uk-postcodes
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Resolve a UK postcode to administrative district, region
+          and statistical codes. Give the postcode, not a door address. Use the format <value> as in SW1A1AA.
+    output:
+      answer:
+        path: result
+        how: Resolve a UK postcode to administrative district, region and statistical codes. Give the postcode,
+          not a door address. Match the requested entity before answering. Prefer exact names or identifiers
+          over the first hit. Include the relevant value, units and date where present. Use admin_district
+          and postcode from the same record. State when no record matches.
+      brief:
+        path: result
+        how: Summarize the matching admin_district in one sentence of up to 80 characters.
+      sources:
+        path: result
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          postcode. Resolve a UK postcode to administrative district, region and statistical codes. Give the
+          postcode, not a door address.

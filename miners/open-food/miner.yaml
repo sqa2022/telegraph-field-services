@@ -1,0 +1,91 @@
+version: '1'
+kind: miner
+slug: open-food
+name: Food product label lookup
+protocol: generic
+description: Identify a consumer food label by barcode using Open Food Facts with ODbL attribution. No health
+  or authenticity determination.
+base_url: https://world.openfoodfacts.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  - fields
+  properties:
+    lookup:
+      type: string
+      example: 3017620422003.json
+      minLength: 1
+      maxLength: 256
+      pattern: ^[0-9]{8,14}\.json$
+    fields:
+      type: string
+      default: product_name,brands,quantity,code
+      enum:
+      - product_name,brands,quantity,code
+output_schema:
+  type: object
+  required:
+  - product
+  properties:
+    product:
+      type: object
+endpoints:
+- path: /open-food
+  external_path: /api/v2/product/{lookup}
+  method: GET
+  description: Identify a consumer food label by barcode using Open Food Facts with ODbL attribution. No health
+    or authenticity determination.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Identify a consumer food label by barcode using
+          Open Food Facts with ODbL attribution. No health or authenticity determination. Use the format <value>.json
+          as in 3017620422003.json.
+        intents:
+        - '*'
+    query:
+      required:
+      - name: fields
+        type: string
+        description: Fixed upstream value product_name,brands,quantity,code.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /open-food
+    input:
+      lookup:
+        from: question
+        how: Extract only the requested lookup value. Identify a consumer food label by barcode using Open
+          Food Facts with ODbL attribution. No health or authenticity determination. Use the format <value>.json
+          as in 3017620422003.json.
+      fields:
+        from: const
+        value: product_name,brands,quantity,code
+    output:
+      answer:
+        path: product
+        how: Identify a consumer food label by barcode using Open Food Facts with ODbL attribution. No health
+          or authenticity determination. Match the requested entity before answering. Prefer exact names or
+          identifiers over the first hit. Include the relevant value, units and date where present. Use product_name
+          and brands from the same record. State when no record matches.
+      brief:
+        path: product
+        how: Summarize the matching product_name in one sentence of up to 80 characters.
+      sources:
+        path: product
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          brands. Identify a consumer food label by barcode using Open Food Facts with ODbL attribution. No
+          health or authenticity determination.

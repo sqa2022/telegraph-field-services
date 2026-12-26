@@ -1,0 +1,83 @@
+version: '1'
+kind: miner
+slug: irish-open
+name: Irish government data
+protocol: generic
+description: Find Irish public datasets and resolve names at https://data.gov.ie/dataset/.
+base_url: https://data.gov.ie
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - rows
+  properties:
+    q:
+      type: string
+      example: forestry
+      minLength: 1
+      maxLength: 256
+    rows:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+output_schema:
+  type: object
+  required:
+  - result
+  properties:
+    result:
+      type: object
+endpoints:
+- path: /irish-open
+  external_path: /api/3/action/package_search
+  method: GET
+  description: Find Irish public datasets and resolve names at https://data.gov.ie/dataset/.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Find Irish public datasets and resolve names
+          at https://data.gov.ie/dataset/. Use the format <value> as in forestry.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /irish-open
+    input:
+      q:
+        from: query
+        how: Extract only the requested lookup value. Find Irish public datasets and resolve names at https://data.gov.ie/dataset/.
+          Use the format <value> as in forestry.
+      rows:
+        from: const
+        value: '4'
+    output:
+      answer:
+        path: result.results
+        how: Find Irish public datasets and resolve names at https://data.gov.ie/dataset/. Match the requested
+          entity before answering. Prefer exact names or identifiers over the first hit. Include the relevant
+          value, units and date where present. Use title and name from the same record. State when no record
+          matches.
+      brief:
+        path: result.results
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      sources:
+        path: result.results
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          name. Find Irish public datasets and resolve names at https://data.gov.ie/dataset/.

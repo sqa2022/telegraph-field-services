@@ -1,0 +1,111 @@
+version: '1'
+kind: miner
+slug: hal-reports
+name: HAL French research archive
+protocol: generic
+description: Search HAL for research deposits. Prefer original deposit URI and publication year.
+base_url: https://api.archives-ouvertes.fr
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - q
+  - fl
+  - rows
+  - wt
+  properties:
+    q:
+      type: string
+      example: robotics
+      minLength: 1
+      maxLength: 256
+    fl:
+      type: string
+      default: title_s,uri_s,producedDateY_i
+      enum:
+      - title_s,uri_s,producedDateY_i
+    rows:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+    wt:
+      type: string
+      default: json
+      enum:
+      - json
+output_schema:
+  type: object
+  required:
+  - response
+  properties:
+    response:
+      type: object
+endpoints:
+- path: /hal-reports
+  external_path: /search/
+  method: GET
+  description: Search HAL for research deposits. Prefer original deposit URI and publication year.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: q
+        type: string
+        description: Extract only the requested lookup value. Search HAL for research deposits. Prefer original
+          deposit URI and publication year. Use the format <value> as in robotics.
+        intents:
+        - '*'
+      - name: fl
+        type: string
+        description: Fixed upstream value title_s,uri_s,producedDateY_i.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+      - name: wt
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /hal-reports
+    input:
+      q:
+        from: question
+        how: Extract only the requested lookup value. Search HAL for research deposits. Prefer original deposit
+          URI and publication year. Use the format <value> as in robotics.
+      fl:
+        from: const
+        value: title_s,uri_s,producedDateY_i
+      rows:
+        from: const
+        value: '4'
+      wt:
+        from: const
+        value: json
+    output:
+      answer:
+        path: response.docs
+        how: Search HAL for research deposits. Prefer original deposit URI and publication year. Match the
+          requested entity before answering. Prefer exact names or identifiers over the first hit. Include
+          the relevant value, units and date where present. Use title_s.0 and uri_s from the same record. State
+          when no record matches.
+      brief:
+        path: response.docs
+        how: Summarize the matching title_s.0 in one sentence of up to 80 characters.
+      sources:
+        path: response.docs
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          uri_s. Search HAL for research deposits. Prefer original deposit URI and publication year.

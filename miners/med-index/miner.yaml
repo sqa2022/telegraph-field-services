@@ -1,0 +1,113 @@
+version: '1'
+kind: miner
+slug: med-index
+name: Europe PMC article lookup
+protocol: generic
+description: Search indexed literature on healthcare engineering and imaging.
+base_url: https://www.ebi.ac.uk
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - query
+  - format
+  - pageSize
+  - resultType
+  properties:
+    query:
+      type: string
+      example: digital twin
+      minLength: 1
+      maxLength: 256
+    format:
+      type: string
+      default: json
+      enum:
+      - json
+    pageSize:
+      type: string
+      default: '5'
+      enum:
+      - '5'
+    resultType:
+      type: string
+      default: lite
+      enum:
+      - lite
+output_schema:
+  type: object
+  required:
+  - resultList
+  properties:
+    resultList:
+      type: object
+endpoints:
+- path: /med-index
+  external_path: /europepmc/webservices/rest/search
+  method: GET
+  description: Search indexed literature on healthcare engineering and imaging.
+  intents:
+  - ACADEMIC_SEARCH_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Search indexed literature on healthcare engineering
+          and imaging. Use the format <value> as in digital twin.
+        intents:
+        - '*'
+      - name: format
+        type: string
+        description: Fixed upstream value json.
+        intents:
+        - '*'
+      - name: pageSize
+        type: string
+        description: Fixed upstream value 5.
+        intents:
+        - '*'
+      - name: resultType
+        type: string
+        description: Fixed upstream value lite.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - ACADEMIC_SEARCH_GENERAL
+intent_mapping:
+  ACADEMIC_SEARCH_GENERAL:
+    endpoint: /med-index
+    input:
+      query:
+        from: query
+        how: Extract only the requested lookup value. Search indexed literature on healthcare engineering and
+          imaging. Use the format <value> as in digital twin.
+      format:
+        from: const
+        value: json
+      pageSize:
+        from: const
+        value: '5'
+      resultType:
+        from: const
+        value: lite
+    output:
+      answer:
+        path: resultList.result
+        how: Search indexed literature on healthcare engineering and imaging. Match the requested entity before
+          answering. Prefer exact names or identifiers over the first hit. Include the relevant value, units
+          and date where present. Use title and doi from the same record. State when no record matches.
+      brief:
+        path: resultList.result
+        how: Summarize the matching title in one sentence of up to 80 characters.
+      paper_titles:
+        path: resultList.result[].title
+      dois:
+        path: resultList.result[].doi
+        how: Keep DOI values only, in result order. Omit missing values.
+      total_matches:
+        path: hitCount

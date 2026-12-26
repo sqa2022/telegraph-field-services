@@ -1,0 +1,83 @@
+version: '1'
+kind: miner
+slug: open-funders
+name: Crossref funder registry
+protocol: generic
+description: Disambiguate funding bodies using exact Crossref funder registry names and identifiers.
+base_url: https://api.crossref.org
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - query
+  - rows
+  properties:
+    query:
+      type: string
+      example: National Science Foundation
+      minLength: 1
+      maxLength: 256
+    rows:
+      type: string
+      default: '4'
+      enum:
+      - '4'
+output_schema:
+  type: object
+  required:
+  - message
+  properties:
+    message:
+      type: object
+endpoints:
+- path: /open-funders
+  external_path: /funders
+  method: GET
+  description: Disambiguate funding bodies using exact Crossref funder registry names and identifiers.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        description: Extract only the requested lookup value. Disambiguate funding bodies using exact Crossref
+          funder registry names and identifiers. Use the format <value> as in National Science Foundation.
+        intents:
+        - '*'
+      - name: rows
+        type: string
+        description: Fixed upstream value 4.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /open-funders
+    input:
+      query:
+        from: question
+        how: Extract only the requested lookup value. Disambiguate funding bodies using exact Crossref funder
+          registry names and identifiers. Use the format <value> as in National Science Foundation.
+      rows:
+        from: const
+        value: '4'
+    output:
+      answer:
+        path: message.items
+        how: Disambiguate funding bodies using exact Crossref funder registry names and identifiers. Match
+          the requested entity before answering. Prefer exact names or identifiers over the first hit. Include
+          the relevant value, units and date where present. Use name and uri from the same record. State when
+          no record matches.
+      brief:
+        path: message.items
+        how: Summarize the matching name in one sentence of up to 80 characters.
+      sources:
+        path: message.items
+        how: List the exact source links or identifying record names for the cited hits. Reference field is
+          uri. Disambiguate funding bodies using exact Crossref funder registry names and identifiers.

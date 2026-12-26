@@ -1,0 +1,55 @@
+version: '1'
+kind: miner
+slug: bitstamp-usd
+name: Bitstamp USD trades
+protocol: generic
+description: Last USD trade for a Bitstamp-listed asset.
+base_url: https://www.bitstamp.net
+rate_limit_per_sec: 1
+cache_ttl_sec: 15
+circuit_threshold: 3
+circuit_cooldown_seconds: 60
+input_schema:
+  type: object
+  required:
+  - lookup
+  properties:
+    lookup:
+      type: string
+      example: btcusd
+      minLength: 1
+      maxLength: 256
+      pattern: ^[a-z0-9]{2,12}usd$
+output_schema:
+  type: object
+  description: Last USD trade for a Bitstamp-listed asset.
+endpoints:
+- path: /bitstamp-usd
+  external_path: /api/v2/ticker/{lookup}/
+  method: GET
+  description: Last USD trade for a Bitstamp-listed asset.
+  intents:
+  - CRYPTO_PRICE_USD
+  params:
+    path:
+      required:
+      - name: lookup
+        type: string
+        description: Extract only the requested lookup value. Last USD trade for a Bitstamp-listed asset. Use
+          the format lowercaseusd as in btcusd.
+        intents:
+        - '*'
+semantics:
+  supported_intents:
+  - CRYPTO_PRICE_USD
+intent_mapping:
+  CRYPTO_PRICE_USD:
+    endpoint: /bitstamp-usd
+    input:
+      lookup:
+        from: symbol
+        how: Extract only the requested lookup value. Last USD trade for a Bitstamp-listed asset. Use the format
+          lowercaseusd as in btcusd.
+    output:
+      price_usd:
+        path: last
